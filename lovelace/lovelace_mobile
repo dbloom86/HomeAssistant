@@ -5458,7 +5458,12 @@
                       "icon": "mdi:home-map-marker",
                       "tap_action": {
                         "action": "call-service",
-                        "service": "script.miep_return_to_dock"
+                        "service": "vacuum.return_to_base",
+                        "target": {
+                          "device_id": [
+                            "122a8a65b1a8e6870391ff4dd677c276"
+                          ]
+                        }
                       },
                       "style": {
                         "top": "80%",
@@ -5472,6 +5477,15 @@
               "card_mod": {
                 "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  font-size: 12px !important;\n}\n"
               }
+            },
+            {
+              "type": "custom:mushroom-select-card",
+              "entity": "select.miep_selected_map",
+              "name": "Welke Verdieping?",
+              "fill_container": true,
+              "layout": "horizontal",
+              "secondary_info": "none",
+              "icon_type": "none"
             },
             {
               "type": "conditional",
@@ -5537,10 +5551,10 @@
                     "type": "custom:button-card",
                     "color_type": "label-card",
                     "color": "var(--ha-card-background)",
-                    "name": "Start stofzuigen BG",
+                    "name": "Start stofzuigen",
                     "tap_action": {
                       "action": "call-service",
-                      "service": "script.stofzuig_bg"
+                      "service": "script.stofzuig"
                     },
                     "card_mod": {
                       "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
@@ -5703,30 +5717,6 @@
                         }
                       }
                     ]
-                  }
-                ]
-              }
-            },
-            {
-              "type": "custom:mod-card",
-              "card_mod": {
-                "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  padding: 0.8em;\n}\n"
-              },
-              "card": {
-                "type": "vertical-stack",
-                "cards": [
-                  {
-                    "type": "custom:button-card",
-                    "color_type": "label-card",
-                    "color": "var(--ha-card-background)",
-                    "name": "Start stofzuigen Verdieping",
-                    "tap_action": {
-                      "action": "call-service",
-                      "service": "script.stofzuig_v1"
-                    },
-                    "card_mod": {
-                      "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                    }
                   },
                   {
                     "type": "horizontal-stack",
