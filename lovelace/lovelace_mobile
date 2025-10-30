@@ -1411,7 +1411,7 @@
                       },
                       {
                         "entity": "climate.verwarming_woonkamer",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -1940,7 +1940,7 @@
                       },
                       {
                         "entity": "climate.verwarming_keuken",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -2170,7 +2170,7 @@
                       },
                       {
                         "entity": "climate.verwarming_toilet",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -2400,7 +2400,7 @@
                       },
                       {
                         "entity": "climate.verwarming_hal",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -3080,7 +3080,7 @@
                       },
                       {
                         "entity": "climate.verwarming_slaapkamer",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -3317,7 +3317,7 @@
                       },
                       {
                         "entity": "climate.verwarming_luca",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -3551,7 +3551,7 @@
                       },
                       {
                         "entity": "climate.verwarming_fynn",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -3749,6 +3749,25 @@
               ]
             },
             {
+              "type": "custom:mushroom-climate-card",
+              "entity": "climate.mrc",
+              "name": "Vloerverwarming",
+              "icon": "mdi:heating-coil",
+              "fill_container": false,
+              "show_temperature_control": true,
+              "collapsible_controls": false,
+              "tap_action": {
+                "action": "none"
+              },
+              "hold_action": {
+                "action": "none"
+              },
+              "double_tap_action": {
+                "action": "none"
+              },
+              "layout": "horizontal"
+            },
+            {
               "type": "custom:mod-card",
               "card_mod": {
                 "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
@@ -3902,7 +3921,7 @@
                       },
                       {
                         "entity": "climate.verwarming_badkamer",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
@@ -4319,7 +4338,7 @@
                       },
                       {
                         "entity": "climate.verwarming_kantoor",
-                        "attribute": "current_heating_setpoint",
+                        "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
                         "show_fill": false
