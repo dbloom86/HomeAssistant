@@ -1,3 +1,320 @@
-  #================================
-  # Templates
-  #================================
+#================================
+# Templates
+#================================
+
+#=======================
+# Binary Sensors
+#=======================
+
+- binary_sensor:
+    #=======================
+    # Supervisor
+    #=======================
+
+    - device_class: problem
+      default_entity_id: binary_sensor.updater_supervisor
+      availability: "{{ states('sensor.supervisor_updates') | int(-1) > -1 }}"
+      name: Updater Supervisor
+      state: "{{ state_attr('sensor.supervisor_updates', 'update_available') }}"
+
+  #=======================
+  # Sensors
+  #=======================
+
+- sensor:
+    #=======================
+    # System
+    #=======================
+
+    - default_entity_id: sensor.homeassistant_hardware
+      name: HomeAssistant Hardware
+      state: "{{ 'Synology Virtual Machine Manager OVA' }}"
+
+    - default_entity_id: sensor.homeassistant_os
+      name: HomeAssistant OS
+      state: "{{ 'Hass OS' }} {{state_attr('sensor.home_assistant_versions', 'os')}}"
+
+    - default_entity_id: sensor.supervisor_version
+      name: Supervisor Version
+      state: "{{state_attr('sensor.supervisor_updates', 'current_version')}}"
+
+    #=======================
+    # Uptime
+    #=======================
+
+    - default_entity_id: sensor.ha_uptime
+      name: HA Uptime
+      state:
+        "{% set up_time = as_timestamp(now()) - as_timestamp(states('sensor.uptime'))
+        %}\n{% set minutes = (up_time // 60) | int %} {% set hours = (minutes // 60)
+        %} {% set days = (hours // 24) %} {% set weeks = (days // 7) %}\n{% set minutes
+        = (minutes % 60) %} {% set hours =  (hours % 24) %} {% set days = (days % 7)
+        %}\n{% macro phrase(value, name) %}\n          {%- set value = value %}\n          {%-
+        set end = 's' if value > 1 else '' %}\n          {{- '{} {}{}'.format(value,
+        name, end) if value | int > 0 else '' }}\n{%- endmacro %}\n          \n{% set
+        text = [ phrase(weeks, 'week'), phrase(days, 'day'), phrase(hours, 'hr'), phrase(minutes,
+        'min') ] | select('!=','') | list | join(', ') %} {% set last_comma = text.rfind(',')
+        %} {% if last_comma != -1 %}\n  {% set text = text[:last_comma] + ' and' + text[last_comma
+        + 1:] %}\n{% endif %}\n{{ text }}"
+
+    #=======================
+    # Addons
+    #=======================
+
+    #=======================
+    # Samba Backup
+    #=======================
+
+    - default_entity_id: sensor.local_snapshots
+      name: Local Backups
+      state: "{{ state_attr('sensor.samba_backup', 'backups_local') }}"
+
+    - default_entity_id: sensor.remote_snapshots
+      name: Remote Backups
+      state: "{{ state_attr('sensor.samba_backup', 'backups_remote') }}"
+
+    - default_entity_id: sensor.latest_snapshot
+      name: Latest Backup
+      state: "{{ as_timestamp(state_attr('sensor.samba_backup', 'last_backup'))
+        | timestamp_custom('%d-%m-%Y') }}"
+
+    #================================
+    # Person Tracking
+    #================================
+
+    - default_entity_id: sensor.duncan_presence
+      state:
+        "{% if is_state('device_tracker.telefoon_duncan_2', 'unknown') %}\n    Away\n{%
+        else %}\n    {{ states.device_tracker.telefoon_duncan_2.state}}\n{% endif %}"
+      name: duncan_presence
+
+    - default_entity_id: sensor.sabrine_presence
+      state:
+        "{% if is_state('device_tracker.telefoon_sab', 'unknown') %}\n    Away\n{%
+        else %}\n    {{ states.device_tracker.telefoon_sabrine.state}}\n{% endif %}"
+      name: sabrine_presence
+
+    - default_entity_id: sensor.luca_presence
+      state:
+        "{% if is_state('device_tracker.tablet_luca', 'unknown') %}\n    Away\n{%
+        else %}\n    {{ states.device_tracker.luca_s_tablet.state}}\n{% endif %}"
+      name: luca_presence
+
+    - default_entity_id: sensor.fynn_presence
+      state:
+        "{% if is_state('device_tracker.fynns_tablet', 'unknown') %}\n    Away\n{%
+        else %}\n    {{ states.device_tracker.tablet_fynn.state}}\n{% endif %}"
+      name: fynn_presence
+
+    #=======================
+    # Date & Time
+    #=======================
+
+    - default_entity_id: sensor.simple_date
+      name: Simple Date
+      state: "{{ as_timestamp(now()) | timestamp_custom('%A %d %B %Y') }}"
+
+    - default_entity_id: sensor.simple_tomorrow
+      name: Simple Tomorrow
+      state: "{{(as_timestamp(now())+ (86400)) | timestamp_custom('%A %d %B %Y',true)}}"
+
+    - unit_of_measurement: days
+      default_entity_id: sensor.days_this_month
+      name: Dagen deze maand
+      state:
+        "{% set this = now() %} {% set next = this.month + 1 if this.month + 1
+        <= 12 else 1 %} {% set nextyear = this.year + 1 %} {% set first = this.replace(day=1)
+        %} {% set last = this.replace(month=next, day=1) %} {{ (last.date() - first.date()).days
+        }}"
+
+    - unit_of_measurement: days
+      default_entity_id: sensor.days_this_year
+      name: Dagen dit jaar
+      state:
+        "{% set this = now() %} {% set next = this.year + 1 %} {% set last = this.replace(year=next,
+        day=1) %} {% set first = this.replace(day=1) %} {{(last.date() - first.date()).days}}"
+
+    #=======================
+    # Counters
+    #=======================
+
+    - default_entity_id: sensor.domains_in_use
+      name: Domains in use
+      state:
+        "{%- for d in states | groupby('domain') %} {% if loop.first %}{{loop.length}}  {%
+        endif %} {%- endfor %}"
+
+    - default_entity_id: sensor.total_entities
+      icon: mdi:code-tags
+      name: Entities
+      state: "{{ states | count }}"
+
+    - default_entity_id: sensor.total_automations
+      icon: mdi:robot
+      name: Automations
+      state: "{{ states.automation | list | length }}"
+
+    - default_entity_id: sensor.total_binary_sensors
+      icon: mdi:checkbox-multiple-marked-circle
+      name: Binary Sensors
+      state: "{{ states.binary_sensor | list | length }}"
+
+    - default_entity_id: sensor.total_buttons
+      icon: mdi:button-pointer
+      name: Buttons
+      state: "{{ states.button | list | length }}"
+
+    - default_entity_id: sensor.total_calendars
+      icon: mdi:calendar
+      name: Calendars
+      state: "{{ states.calendar | list | length }}"
+
+    - default_entity_id: sensor.total_cameras
+      icon: mdi:cctv
+      name: Cameras
+      state: "{{ states.camera | list | length }}"
+
+    - default_entity_id: sensor.total_climates
+      icon: mdi:counter
+      name: Thermostaten
+      state: "{{ states.climate | list | length }}"
+
+    - default_entity_id: sensor.total_devicetrackers
+      icon: mdi:cellphone-link
+      name: Devices
+      state: "{{ states.device_tracker | list | length }}"
+
+    - default_entity_id: sensor.total_groups
+      icon: mdi:group
+      name: Groups
+      state: "{{ states.group | list | length }}"
+
+    - default_entity_id: sensor.total_input_booleans
+      icon: mdi:toggle-switch
+      name: Input Booleans
+      state: "{{ states.input_boolean | list | length }}"
+
+    - default_entity_id: sensor.total_input_numbers
+      icon: mdi:numeric
+      name: Input Numbers
+      state: "{{ states.input_number | list | length }}"
+
+    - default_entity_id: sensor.total_input_selects
+      icon: mdi:format-align-justify
+      name: Input Selects
+      state: "{{ states.input_select | list | length }}"
+
+    - default_entity_id: sensor.total_input_texts
+      icon: mdi:alphabetical
+      name: Input Texts
+      state: "{{ states.input_text | list | length }}"
+
+    - default_entity_id: sensor.total_lights
+      icon: mdi:lightbulb-on
+      name: Lights
+      state: "{{ states.light | list | length }}"
+
+    - default_entity_id: sensor.total_locks
+      icon: mdi:lock
+      name: Locks
+      state: "{{ states.lock | list | length }}"
+
+    - default_entity_id: sensor.total_media_players
+      icon: mdi:cast-connected
+      name: Media Players
+      state: "{{ states.media_player | list | length }}"
+
+    - default_entity_id: sensor.total_numbers
+      icon: mdi:numeric
+      name: Numbers
+      state: "{{ states.number | list | length }}"
+
+    - default_entity_id: sensor.total_persons
+      icon: mdi:account-multiple
+      name: Persons
+      state: "{{ states.person | list | length }}"
+
+    - default_entity_id: sensor.total_remotes
+      icon: mdi:remote
+      name: Remotes
+      state: "{{ states.remote | list | length }}"
+
+    - default_entity_id: sensor.total_scenes
+      icon: mdi:palette
+      name: Scenes
+      state: "{{ states.scene | list | length }}"
+
+    - default_entity_id: sensor.total_scripts
+      icon: mdi:script-text-outline
+      name: Scripts
+      state: "{{ states.script | list | length }}"
+
+    - default_entity_id: sensor.total_selects
+      icon: mdi:select
+      name: Selects
+      state: "{{ states.select | list | length }}"
+
+    - default_entity_id: sensor.total_sensors
+      icon: mdi:pulse
+      name: Sensors
+      state: "{{ states.sensor | list | length }}"
+
+    - default_entity_id: sensor.total_suns
+      icon: mdi:sun
+      name: Suns
+      state: "{{ states.sun | list | length }}"
+
+    - default_entity_id: sensor.total_switches
+      icon: mdi:power-socket-us
+      name: Switches
+      state: "{{ states.switch | list | length }}"
+
+    - default_entity_id: sensor.total_updaters
+      icon: mdi:update
+      name: Updaters
+      state: "{{ states.update | list | length }}"
+
+    - default_entity_id: sensor.total_vacuums
+      icon: mdi:robot-vacuum
+      name: Vacuums
+      state: "{{ states.vacuum | list | length }}"
+
+    - default_entity_id: sensor.total_weathers
+      icon: mdi:weather-partly-rain
+      name: Weathers
+      state: "{{ states.weather | list | length }}"
+
+    - default_entity_id: sensor.total_zones
+      icon: mdi:map-marker-radius
+      name: Zones
+      state: "{{ states.zone | list | length }}"
+
+    - default_entity_id: sensor.total_shelly_devices
+      icon: mdi:flash
+      name: Shelly
+      state:
+        "{{states |selectattr('entity_id','in',state_attr('group.shelly','entity_id'))|
+        map(attribute='name') | list|count }}"
+
+    - default_entity_id: sensor.outdated_shelly_devices
+      icon: mdi:flash
+      name: Shelly firmware
+      state:
+        "{% set ns = namespace(count=0) %} {% set iter = states |selectattr('entity_id','in',state_attr('group.shelly','entity_id'))|
+        map(attribute='attributes.has_firmware_update') | list %} {% for name in iter
+        %} {% if 'true' in (name | string).lower() %} {% set ns.count = ns.count +
+        1 %} {% endif %} {% endfor %} {{ ns.count }}"
+
+    - default_entity_id: sensor.total_zigbee_devices
+      icon: mdi:flash
+      name: Zigbee
+      state:
+        "{{states |selectattr('entity_id','in',state_attr('group.zigbee','entity_id'))|
+        map(attribute='name') | list|count }}"
+
+    - default_entity_id: sensor.total_zwave_devices
+      icon: mdi:flash
+      name: Zwave
+      state:
+        "{{states |selectattr('entity_id','in',state_attr('group.zwave','entity_id'))|
+        map(attribute='name') | list|count }}"

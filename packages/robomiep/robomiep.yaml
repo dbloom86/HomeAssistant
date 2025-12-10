@@ -1,16 +1,15 @@
 #================================
 # Robo Miep
-#================================ 
- 
-  #=====================
-  # Input Booleans
-  #=====================
+#================================
+
+#=====================
+# Input Booleans
+#=====================
 
 input_boolean:
-
-    #=====================
-    # Kamers
-    #=====================
+  #=====================
+  # Kamers
+  #=====================
   woonkamer:
     name: Woonkamer
     initial: off
@@ -43,26 +42,24 @@ input_boolean:
     name: Badkamer
     initial: off
 
-   
   #=====================
   # Automations
   #=====================
 
 automation:
-
   #=====================
   # Notifications
   #=====================
 
-    #=====================
-    # Notification clean sensors
-    #=====================
+  #=====================
+  # Notification clean sensors
+  #=====================
 
   - alias: Notification clean sensors
     trigger:
-    - platform: numeric_state
-      entity_id: sensor.roborock_s6_sensor_dirty_left
-      below: 2
+      - platform: numeric_state
+        entity_id: sensor.roborock_s6_sensor_dirty_left
+        below: 2
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -78,7 +75,7 @@ automation:
           actions:
             - action: RESET_MIEP_DIRTY_SENSORS
               title: "Sensors schoongemaakt"
-              icon: 'mdi:check'
+              icon: "mdi:check"
     id: 455a2a32ded547c3hm03e626a5f9ae7d
 
     #=====================
@@ -87,9 +84,9 @@ automation:
 
   - alias: Notification onderhoud zij borstel
     trigger:
-    - platform: numeric_state
-      entity_id: sensor.roborock_s6_side_brush_left
-      below: '0'
+      - platform: numeric_state
+        entity_id: sensor.roborock_s6_side_brush_left
+        below: "0"
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -105,7 +102,7 @@ automation:
           actions:
             - action: RESET_MIEP_SIDE_BRUSH_LEFT
               title: "Zij-borstel vervangen"
-              icon: 'mdi:check'
+              icon: "mdi:check"
     id: 455a2a32dedhj733kn76e626a5f9ae7d
 
     #=====================
@@ -114,9 +111,9 @@ automation:
 
   - alias: Notification onderhoud borstel
     trigger:
-    - platform: numeric_state
-      entity_id: sensor.roborock_s6_main_brush_left
-      below: 2
+      - platform: numeric_state
+        entity_id: sensor.roborock_s6_main_brush_left
+        below: 2
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -132,7 +129,7 @@ automation:
           actions:
             - action: RESET_MIEP_MAIN_BRUSH_LEFT
               title: "Borstel vervangen"
-              icon: 'mdi:check'
+              icon: "mdi:check"
     id: 455a2ku51ed547c3kn76e626a5f9ae7d
 
     #=====================
@@ -141,9 +138,9 @@ automation:
 
   - alias: Notification onderhoud filter
     trigger:
-    - platform: numeric_state
-      entity_id: sensor.roborock_s6_filter_left
-      below: 2
+      - platform: numeric_state
+        entity_id: sensor.roborock_s6_filter_left
+        below: 2
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -159,17 +156,15 @@ automation:
           actions:
             - action: RESET_MIEP_FILTER_LEFT
               title: "Filter vervangen"
-              icon: 'mdi:check'
+              icon: "mdi:check"
     id: 455a2a32ded547c3kn76e626a5f9ae7d
 
   #=====================
   # Reset maintenance sensors
   #=====================
-
-    #=====================
-    # Reset onderhoud filter
-    #=====================
-
+  #=====================
+  # Reset onderhoud filter
+  #=====================
   - alias: "Reset Miep Filter Left"
     trigger:
       platform: event
@@ -177,14 +172,14 @@ automation:
       event_data:
         action: RESET_MIEP_FILTER_LEFT
     action:
-    - action: button.press
-      target:
-        entity_id: button.roborock_s6_reset_air_filter_consumable
-    - service: notify.mobile_app_telefoon_duncan
-      data:
-        message: clear_notification
+      - action: button.press
+        target:
+          entity_id: button.roborock_s6_reset_air_filter_consumable
+      - service: notify.mobile_app_telefoon_duncan
         data:
-          tag: miep
+          message: clear_notification
+          data:
+            tag: miep
     id: 455a2a32ded547hjk876e626a5f9ae7d
 
     #=====================
@@ -198,14 +193,14 @@ automation:
       event_data:
         action: RESET_MIEP_MAIN_BRUSH_LEFT
     action:
-    - action: button.press
-      target:
-        entity_id: button.roborock_s6_reset_main_brush_consumable
-    - service: notify.mobile_app_telefoon_duncan
-      data:
-        message: clear_notification
+      - action: button.press
+        target:
+          entity_id: button.roborock_s6_reset_main_brush_consumable
+      - service: notify.mobile_app_telefoon_duncan
         data:
-          tag: miep
+          message: clear_notification
+          data:
+            tag: miep
     id: 455a2a2h6sd547c3kn76e626a5f9ae7d
 
     #=====================
@@ -219,14 +214,14 @@ automation:
       event_data:
         action: RESET_MIEP_DIRTY_SENSORS
     action:
-    - action: button.press
-      target:
-        entity_id: button.roborock_s6_reset_sensor_consumable
-    - service: notify.mobile_app_telefoon_duncan
-      data:
-        message: clear_notification
+      - action: button.press
+        target:
+          entity_id: button.roborock_s6_reset_sensor_consumable
+      - service: notify.mobile_app_telefoon_duncan
         data:
-          tag: miep
+          message: clear_notification
+          data:
+            tag: miep
     id: 455a2a32ded547c3k1h7k626a5f9ae7d
 
     #=====================
@@ -240,54 +235,53 @@ automation:
       event_data:
         action: RESET_MIEP_SIDE_BRUSH_LEFT
     action:
-    - action: button.press
-      target:
-        entity_id: button.roborock_s6_reset_side_brush_consumable
-    - service: notify.mobile_app_telefoon_duncan
-      data:
-        message: clear_notification
+      - action: button.press
+        target:
+          entity_id: button.roborock_s6_reset_side_brush_consumable
+      - service: notify.mobile_app_telefoon_duncan
         data:
-          tag: miep
+          message: clear_notification
+          data:
+            tag: miep
     id: 455a2a32ded547c3khnk8626a5f9ae7d
 
   #=====================
   # Stofzuigen
   #=====================
 
-    #=====================
-    # Stofzuig Keuken En Woonkamer
-    #=====================
+  #=====================
+  # Stofzuig Keuken En Woonkamer
+  #=====================
   - alias: "Vacuum kitchen and living"
     trigger:
-    - platform: time
-      at: '20:00:00'
+      - platform: time
+        at: "20:00:00"
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
     action:
-#    - action: select.select_option
-#      metadata: {}
-#      data:
-#        option: BG
-#      target:
-#        entity_id: select.miep_selected_map
-#    - delay:
-#        seconds: 10
-    - service: script.vacuum_kitchen_living
+      #    - action: select.select_option
+      #      metadata: {}
+      #      data:
+      #        option: BG
+      #      target:
+      #        entity_id: select.miep_selected_map
+      #    - delay:
+      #        seconds: 10
+      - service: script.vacuum_kitchen_living
     id: 455a2a32ded547c3kn76e626a5fjkngd
 
   #=====================
   # Scripts
   #=====================
 script:
-
-    #=====================
-    # Stofzuig Woonkamer
-    #=====================
+  #=====================
+  # Stofzuig Woonkamer
+  #=====================
   vacuum_living:
     alias: "Vacuum Living"
     sequence:
@@ -298,7 +292,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 18
+              - 18
             repeat: 1
 
     #=====================
@@ -314,7 +308,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
+              - 16
             repeat: 1
 
     #=====================
@@ -330,7 +324,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 17
+              - 17
             repeat: 1
 
     #=====================
@@ -346,8 +340,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 17
-            - 18
+              - 17
+              - 18
             repeat: 1
 
     #=====================
@@ -363,7 +357,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 18
+              - 18
             repeat: 1
 
     #=====================
@@ -379,7 +373,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 20
+              - 20
             repeat: 1
 
     #=====================
@@ -395,7 +389,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 19
+              - 19
             repeat: 1
 
     #=====================
@@ -411,7 +405,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
+              - 16
             repeat: 1
 
     #=====================
@@ -427,7 +421,7 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 17
+              - 17
             repeat: 1
 
     #=====================
@@ -443,10 +437,10 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 18
-            - 19
-            - 20
+              - 16
+              - 18
+              - 19
+              - 20
             repeat: 1
 
     #=====================
@@ -462,8 +456,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 18
-            - 19
+              - 18
+              - 19
             repeat: 1
 
     #=====================
@@ -479,8 +473,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 18
-            - 20
+              - 18
+              - 20
             repeat: 1
 
     #=====================
@@ -496,8 +490,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 18
+              - 16
+              - 18
             repeat: 1
 
     #=====================
@@ -513,8 +507,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 19
-            - 20
+              - 19
+              - 20
             repeat: 1
 
     #=====================
@@ -530,8 +524,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 19
+              - 16
+              - 19
             repeat: 1
 
     #=====================
@@ -547,8 +541,8 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 20
+              - 16
+              - 20
             repeat: 1
 
     #=====================
@@ -564,9 +558,9 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 19
-            - 20
+              - 16
+              - 19
+              - 20
             repeat: 1
 
     #=====================
@@ -582,9 +576,9 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 18
-            - 19
-            - 20
+              - 18
+              - 19
+              - 20
             repeat: 1
 
     #=====================
@@ -600,9 +594,9 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 18
-            - 19
+              - 16
+              - 18
+              - 19
             repeat: 1
 
     #=====================
@@ -618,9 +612,9 @@ script:
         command: app_segment_clean
         params:
           - segments:
-            - 16
-            - 18
-            - 20
+              - 16
+              - 18
+              - 20
             repeat: 1
 
     #=====================
@@ -629,710 +623,398 @@ script:
   stofzuig:
     alias: "Stofzuig Begane Grond"
     sequence:
-#    - action: select.select_option
-#      metadata: {}
-#      data:
-#        option: BG
-#      target:
-#        entity_id: select.miep_selected_map
-#    - delay:
-#        seconds: 10
-    - choose:
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.woonkamer
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.keuken
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.hal
-              state: "off"
-          sequence:
-            - service: script.vacuum_kitchen_living
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.woonkamer
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.keuken
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.hal
-              state: "off"
-          sequence:
-            - service: script.vacuum_living
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.woonkamer
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.keuken
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.hal
-              state: "off"
-          sequence:
-            - service: script.vacuum_kitchen
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.woonkamer
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.keuken
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.hal
-              state: "on"
-          sequence: 
-            - service: script.vacuum_hall
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_floor1
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_overloop
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_luca
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_fynn
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_kantoor
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "on"
-          sequence:
-            - service: script.vacuum_bathroom
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_overloop_luca
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_overloop_fynn
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_overloop_kantoor
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_luca_fynn
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_luca_kantoor
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_fynn_kantoor
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_slaapkamers_kantoor
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_kids_overloop
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_luca_kantoor_overloop
-        - conditions:
-            - condition: state
-              entity_id: input_boolean.overloop
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kamer_luca
-              state: "off"
-            - condition: state
-              entity_id: input_boolean.kamer_fynn
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.kantoor
-              state: "on"
-            - condition: state
-              entity_id: input_boolean.badkamer
-              state: "off"
-          sequence:
-            - service: script.vacuum_fynn_kantoor_overloop
-      default:
-        - service: browser_mod.toast
-          data:
-            message: "Wat je wil kan niet. Probeer de schoon te maken ruimtes aan te passen."
-    - service: homeassistant.turn_off
-      entity_id: group.cleaning_rooms
-
-    #=====================
-    # Stofzuigen Verdieping
-    #=====================
-# stofzuig_v1:
-#    alias: "Stofzuig Verdieping"
-#    sequence:
-#    - action: select.select_option
-#      metadata: {}
-#      data:
-#        option: Verdieping
-#      target:
-#        entity_id: select.miep_selected_map
-#    - delay:
-#        seconds: 10
-#    - choose:
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_floor1
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_overloop
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_luca
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_fynn
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_kantoor
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "on"
-#          sequence:
-#            - service: script.vacuum_bathroom
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_overloop_luca
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_overloop_fynn
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_overloop_kantoor
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_luca_fynn
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_luca_kantoor
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_fynn_kantoor
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_slaapkamers_kantoor
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_kids_overloop
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_luca_kantoor_overloop
-#        - conditions:
-#            - condition: state
-#              entity_id: input_boolean.overloop
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kamer_luca
-#              state: "off"
-#            - condition: state
-#              entity_id: input_boolean.kamer_fynn
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.kantoor
-#              state: "on"
-#            - condition: state
-#              entity_id: input_boolean.badkamer
-#              state: "off"
-#          sequence:
-#            - service: script.vacuum_fynn_kantoor_overloop
-#      default:
-#        - service: browser_mod.toast
-#          data:
-#            message: "Wat je wil kan niet. Probeer de schoon te maken ruimtes aan te passen."
-#    - service: homeassistant.turn_off
-#      entity_id: group.cleaning_rooms
-
-    #=====================
-    # Return to Dock
-    #=====================
-#  miep_return_to_dock:
-#    alias: "Miep Return to Dock"
-#    sequence:
-#    - action: select.select_option
-#      metadata: {}
-#      data:
-#        option: BG
-#      target:
-#        entity_id: select.miep_selected_map
-#    - delay:
-#        seconds: 10
-#    - action: vacuum.return_to_base
-#      target:
-#        device_id: 122a8a65b1a8e6870391ff4dd677c276
+      - choose:
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.woonkamer
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.keuken
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.hal
+                state: "off"
+            sequence:
+              - service: script.vacuum_kitchen_living
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.woonkamer
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.keuken
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.hal
+                state: "off"
+            sequence:
+              - service: script.vacuum_living
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.woonkamer
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.keuken
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.hal
+                state: "off"
+            sequence:
+              - service: script.vacuum_kitchen
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.woonkamer
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.keuken
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.hal
+                state: "on"
+            sequence:
+              - service: script.vacuum_hall
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_floor1
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_overloop
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_luca
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_fynn
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_kantoor
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "on"
+            sequence:
+              - service: script.vacuum_bathroom
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_overloop_luca
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_overloop_fynn
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_overloop_kantoor
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_luca_fynn
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_luca_kantoor
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_fynn_kantoor
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_slaapkamers_kantoor
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_kids_overloop
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_luca_kantoor_overloop
+          - conditions:
+              - condition: state
+                entity_id: input_boolean.overloop
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kamer_luca
+                state: "off"
+              - condition: state
+                entity_id: input_boolean.kamer_fynn
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.kantoor
+                state: "on"
+              - condition: state
+                entity_id: input_boolean.badkamer
+                state: "off"
+            sequence:
+              - service: script.vacuum_fynn_kantoor_overloop
+        default:
+          - service: browser_mod.toast
+            data:
+              message: "Wat je wil kan niet. Probeer de schoon te maken ruimtes aan te passen."
+      - service: homeassistant.turn_off
+        entity_id: group.cleaning_rooms
 
 #=====================
-# Sensors
+# Templates
 #=====================
 
-sensor:
+template:
+  - sensor:
+      - default_entity_id: sensor.miep_main_brush_left
+        name: Miep Main Brush Left
+        state:
+          "{{ (states.sensor.roborock_s6_main_brush_time_left.state | float / 3600)
+          | round(0) }}"
 
-    #=====================
-    # Value templates
-    #=====================
-  - platform: template
-    sensors:
+      - default_entity_id: sensor.miep_side_brush_left
+        name: Miep Side Brush Left
+        state:
+          "{{ (states.sensor.roborock_s6_side_brush_time_left.state | float / 3600)
+          | round(0) }}"
 
-      miep_main_brush_left:
-        friendly_name: Miep Main Brush Left
-        value_template: "{{ (states.sensor.roborock_s6_main_brush_time_left.state | float / 3600) | round(0) }}"
+      - default_entity_id: sensor.miep_filter_left
+        name: Miep Filter Left
+        state:
+          "{{ (states.sensor.roborock_s6_filter_time_left.state | float / 3600) |
+          round(0) }}"
 
-      miep_side_brush_left:
-        friendly_name: Miep Side Brush Left
-        value_template: "{{ (states.sensor.roborock_s6_side_brush_time_left.state | float / 3600) | round(0) }}"
+      - default_entity_id: sensor.miep_dirty_sensorst
+        name: Miep Dirty Sensors
+        state:
+          "{{ (states.sensor.roborock_s6_sensor_time_left.state | float / 3600) |
+          round(0) }}"
 
-      miep_filter_left:
-        friendly_name: Miep Filter Left
-        value_template: "{{ (states.sensor.roborock_s6_filter_time_left.state | float / 3600) | round(0) }}"
+        #=====================
+        # Value templates
+        #=====================
+#  - platform: template
+#    sensors:
 
-      miep_dirty_sensorst:
-        friendly_name: Miep Dirty Sensors
-        value_template: "{{ (states.sensor.roborock_s6_sensor_time_left.state | float / 3600) | round(0) }}"
+#      miep_main_brush_left:
+#        friendly_name: Miep Main Brush Left
+#        value_template: "{{ (states.sensor.roborock_s6_main_brush_time_left.state | float / 3600) | round(0) }}"
+
+#      miep_side_brush_left:
+#        friendly_name: Miep Side Brush Left
+#        value_template: "{{ (states.sensor.roborock_s6_side_brush_time_left.state | float / 3600) | round(0) }}"
+
+#      miep_filter_left:
+#        friendly_name: Miep Filter Left
+#        value_template: "{{ (states.sensor.roborock_s6_filter_time_left.state | float / 3600) | round(0) }}"
+
+#      miep_dirty_sensorst:
+#        friendly_name: Miep Dirty Sensors
+#        value_template: "{{ (states.sensor.roborock_s6_sensor_time_left.state | float / 3600) | round(0) }}"
