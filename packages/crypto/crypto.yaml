@@ -1,40 +1,77 @@
 #================================
 # Crypto
-#================================ 
+#================================
 
-  #================================
-  # Sensors
-  #================================ 
-  
-sensor:
-  - platform: template
-    sensors:
-      value_ankr:
-        friendly_name: 'Value ANKR'
-        value_template: "{{ state_attr('sensor.coinbase_ankr_portemonnee', 'Balance in native currency')|replace(' EUR','') }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
+#================================
+# Templates
+#================================
 
-  - platform: template
-    sensors:
-      value_atom:
-        friendly_name: 'Value ATOM'
-        value_template: "{{ state_attr('sensor.coinbase_staked_atom', 'Balance in native currency')|replace(' EUR','') }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
+template:
+  - sensor:
+      - unit_of_measurement: €
+        default_entity_id: sensor.value_ankr
+        icon: mdi:currency-eur
+        name: Value ANKR
+        state:
+          "{{ state_attr('sensor.coinbase_ankr_portemonnee', 'Balance in native
+          currency')|replace(' EUR','') }}"
 
-  - platform: template
-    sensors:
-      value_doge:
-        friendly_name: 'Value Doge'
-        value_template: "{{ state_attr('sensor.coinbase_doge_wallet', 'Balance in native currency')|replace(' EUR','') }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
+      - unit_of_measurement: €
+        default_entity_id: sensor.value_atom
+        icon: mdi:currency-eur
+        name: Value ATOM
+        state:
+          "{{ state_attr('sensor.coinbase_staked_atom', 'Balance in native currency')|replace('
+          EUR','') }}"
 
-  - platform: template
-    sensors:
-      value_xrp:
-        friendly_name: 'Value Ripple'
-        value_template: "{{ state_attr('sensor.coinbase_xrp_wallet', 'Balance in native currency')|replace(' EUR','') }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
+      - unit_of_measurement: €
+        default_entity_id: sensor.value_doge
+        icon: mdi:currency-eur
+        name: Value Doge
+        state:
+          "{{ state_attr('sensor.coinbase_doge_wallet', 'Balance in native currency')|replace('
+          EUR','') }}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.value_xrp
+        icon: mdi:currency-eur
+        name: Value Ripple
+        state:
+          "{{ state_attr('sensor.coinbase_xrp_wallet', 'Balance in native currency')|replace('
+          EUR','') }}"
+
+    #================================
+    # Sensors
+    #================================
+#sensor:
+#  - platform: template
+#    sensors:
+#      value_ankr:
+#        friendly_name: 'Value ANKR'
+#        value_template: "{{ state_attr('sensor.coinbase_ankr_portemonnee', 'Balance in native currency')|replace(' EUR','') }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
+
+#  - platform: template
+#    sensors:
+#      value_atom:
+#        friendly_name: 'Value ATOM'
+#        value_template: "{{ state_attr('sensor.coinbase_staked_atom', 'Balance in native currency')|replace(' EUR','') }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
+
+#  - platform: template
+#    sensors:
+#      value_doge:
+#        friendly_name: 'Value Doge'
+#        value_template: "{{ state_attr('sensor.coinbase_doge_wallet', 'Balance in native currency')|replace(' EUR','') }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
+
+#  - platform: template
+#    sensors:
+#      value_xrp:
+#        friendly_name: 'Value Ripple'
+#        value_template: "{{ state_attr('sensor.coinbase_xrp_wallet', 'Balance in native currency')|replace(' EUR','') }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur

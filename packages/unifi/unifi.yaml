@@ -1,63 +1,112 @@
 #================================
 # Unifi
-#================================ 
+#================================
 
-  #================================
-  # Sensors
-  #================================
+#================================
+# Templates
+#================================
+
+template:
+  - sensor:
+      - default_entity_id: sensor.ap_woonkamer_firmware
+        name: AP Woonkamer Firmware
+        state: "{{state_attr('update.ap_woonkamer', 'installed_version')}}"
+
+      - default_entity_id: sensor.ap_zolder_firmware
+        name: AP Zolder Firmware
+        state: "{{state_attr('update.ap_zolder', 'installed_version')}}"
+
+      - default_entity_id: sensor.usg_firmware
+        name: USG Firmware
+        state: "{{state_attr('update.usg_3p', 'installed_version')}}"
+
+      - unit_of_measurement: "%"
+        default_entity_id: sensor.ap_woonkamer_ram_usage
+        name: AP Woonkamer RAM usage
+        state:
+          "{{ (((states.sensor.ap_woonkamer_total_memory.state | float) - (states.sensor.ap_woonkamer_free_memory.state
+          | float)) / (states.sensor.ap_woonkamer_total_memory.state | float ) * 100)
+          | round(0) }}"
+
+      - unit_of_measurement: "%"
+        default_entity_id: sensor.ap_zolder_ram_usage
+        name: AP Zolder RAM usage
+        state:
+          "{{ (((states.sensor.ap_zolder_total_memory.state | float) - (states.sensor.ap_zolder_free_memory.state
+          | float)) / (states.sensor.ap_zolder_total_memory.state | float ) * 100) | round(0)
+          }}"
+
+      - unit_of_measurement: "%"
+        default_entity_id: sensor.usg_ram_usage
+        name: USG RAM usage
+        state:
+          "{{ (((states.sensor.usg_total_memory.state | float) - (states.sensor.usg_free_memory.state
+          | float)) / (states.sensor.usg_total_memory.state | float ) * 100) | round(0)
+          }}"
+
+      - unit_of_measurement: "%"
+        default_entity_id: sensor.usg_cpu_usage
+        name: USG CPU usage
+        state:
+          "{{ (((states.sensor.usg_cpu1_usage.state | float) + (states.sensor.usg_cpu2_usage.state
+          | float)) / 2) | round(0) }}"
+
+    #================================
+    # Sensors
+    #================================
 
 sensor:
-  - platform: template
-    sensors:    
-      ap_woonkamer_firmware:
-          friendly_name: "AP Woonkamer Firmware"
-          value_template: "{{state_attr('update.ap_woonkamer', 'installed_version')}}"
+  #  - platform: template
+  #    sensors:
+  #      ap_woonkamer_firmware:
+  #          friendly_name: "AP Woonkamer Firmware"
+  #          value_template: "{{state_attr('update.ap_woonkamer', 'installed_version')}}"
 
-      ap_zolder_firmware:
-          friendly_name: "AP Zolder Firmware"
-          value_template: "{{state_attr('update.ap_zolder', 'installed_version')}}"
+  #      ap_zolder_firmware:
+  #          friendly_name: "AP Zolder Firmware"
+  #          value_template: "{{state_attr('update.ap_zolder', 'installed_version')}}"
 
-      usg_firmware:
-          friendly_name: "USG Firmware"
-          value_template: "{{state_attr('update.usg_3p', 'installed_version')}}"
+  #      usg_firmware:
+  #          friendly_name: "USG Firmware"
+  #          value_template: "{{state_attr('update.usg_3p', 'installed_version')}}"
 
-      ap_woonkamer_ram_usage:
-          friendly_name: AP Woonkamer RAM usage
-          unit_of_measurement: '%'
-          value_template: "{{ (((states.sensor.ap_woonkamer_total_memory.state | float) - (states.sensor.ap_woonkamer_free_memory.state | float)) / (states.sensor.ap_woonkamer_total_memory.state | float ) * 100) | round(0) }}"
+  #      ap_woonkamer_ram_usage:
+  #          friendly_name: AP Woonkamer RAM usage
+  #          unit_of_measurement: '%'
+  #          value_template: "{{ (((states.sensor.ap_woonkamer_total_memory.state | float) - (states.sensor.ap_woonkamer_free_memory.state | float)) / (states.sensor.ap_woonkamer_total_memory.state | float ) * 100) | round(0) }}"
 
-      ap_zolder_ram_usage:
-          friendly_name: AP Zolder RAM usage
-          unit_of_measurement: '%'
-          value_template: "{{ (((states.sensor.ap_zolder_total_memory.state | float) - (states.sensor.ap_zolder_free_memory.state | float)) / (states.sensor.ap_zolder_total_memory.state | float ) * 100) | round(0) }}"
+  #      ap_zolder_ram_usage:
+  #          friendly_name: AP Zolder RAM usage
+  #          unit_of_measurement: '%'
+  #          value_template: "{{ (((states.sensor.ap_zolder_total_memory.state | float) - (states.sensor.ap_zolder_free_memory.state | float)) / (states.sensor.ap_zolder_total_memory.state | float ) * 100) | round(0) }}"
 
-      usg_ram_usage:
-          friendly_name: USG RAM usage
-          unit_of_measurement: '%'
-          value_template: "{{ (((states.sensor.usg_total_memory.state | float) - (states.sensor.usg_free_memory.state | float)) / (states.sensor.usg_total_memory.state | float ) * 100) | round(0) }}"
+  #      usg_ram_usage:
+  #          friendly_name: USG RAM usage
+  #          unit_of_measurement: '%'
+  #          value_template: "{{ (((states.sensor.usg_total_memory.state | float) - (states.sensor.usg_free_memory.state | float)) / (states.sensor.usg_total_memory.state | float ) * 100) | round(0) }}"
 
-      usg_cpu_usage:
-          friendly_name: USG CPU usage
-          unit_of_measurement: '%'
-          value_template: "{{ (((states.sensor.usg_cpu1_usage.state | float) + (states.sensor.usg_cpu2_usage.state | float)) / 2) | round(0) }}"
+  #      usg_cpu_usage:
+  #          friendly_name: USG CPU usage
+  #          unit_of_measurement: '%'
+  #          value_template: "{{ (((states.sensor.usg_cpu1_usage.state | float) + (states.sensor.usg_cpu2_usage.state | float)) / 2) | round(0) }}"
 
   - platform: snmp
-    name: 'AP Woonkamer Model'
+    name: "AP Woonkamer Model"
     host: 192.168.2.43
     baseoid: 1.3.6.1.4.1.41112.1.6.3.3.0
 
   - platform: snmp
-    name: 'AP Zolder Model'
+    name: "AP Zolder Model"
     host: 192.168.2.116
     baseoid: 1.3.6.1.4.1.41112.1.6.3.3.0
 
   - platform: snmp
-    name: 'USG Model'
+    name: "USG Model"
     host: 192.168.2.254
     baseoid: .1.3.6.1.2.1.1.5.0
 
   - platform: snmp
-    name: 'AP Woonkamer Uptime'
+    name: "AP Woonkamer Uptime"
     host: 192.168.2.43
     baseoid: 1.3.6.1.4.1.41112.1.6.3.5.0
     value_template: >
@@ -71,7 +120,7 @@ sensor:
       {{ 'Less than 1 min' if time < 60 else days + hours + minutes }}
 
   - platform: snmp
-    name: 'AP Zolder Uptime'
+    name: "AP Zolder Uptime"
     host: 192.168.2.116
     baseoid: 1.3.6.1.4.1.41112.1.6.3.5.0
     value_template: >
@@ -85,7 +134,7 @@ sensor:
       {{ 'Less than 1 min' if time < 60 else days + hours + minutes }}
 
   - platform: snmp
-    name: 'USG Uptime'
+    name: "USG Uptime"
     host: 192.168.2.254
     baseoid: .1.3.6.1.2.1.1.3.0
     value_template: >
@@ -98,71 +147,71 @@ sensor:
       {%- set days = '{}d '.format(days) if days > 0 else '' %}
 
   - platform: snmp
-    name: 'AP Woonkamer Total Memory'
+    name: "AP Woonkamer Total Memory"
     host: 192.168.2.43
     baseoid: 1.3.6.1.4.1.10002.1.1.1.1.1.0
 
   - platform: snmp
-    name: 'AP Woonkamer Free Memory'
+    name: "AP Woonkamer Free Memory"
     host: 192.168.2.43
     baseoid: 1.3.6.1.4.1.10002.1.1.1.1.2.0
 
   - platform: snmp
-    name: 'USG Total Memory'
+    name: "USG Total Memory"
     host: 192.168.2.254
     baseoid: .1.3.6.1.4.1.2021.4.5.0
 
   - platform: snmp
-    name: 'AP Zolder Total Memory'
+    name: "AP Zolder Total Memory"
     host: 192.168.2.116
     baseoid: 1.3.6.1.4.1.10002.1.1.1.1.1.0
 
   - platform: snmp
-    name: 'AP Zolder Free Memory'
+    name: "AP Zolder Free Memory"
     host: 192.168.2.116
     baseoid: 1.3.6.1.4.1.10002.1.1.1.1.2.0
 
   - platform: snmp
-    name: 'USG Free Memory'
+    name: "USG Free Memory"
     host: 192.168.2.254
     baseoid: .1.3.6.1.4.1.2021.4.11.0
 
   - platform: snmp
-    name: 'USG CPU1 Usage'
+    name: "USG CPU1 Usage"
     host: 192.168.2.254
     baseoid: .1.3.6.1.2.1.25.3.3.1.2.196608
 
   - platform: snmp
-    name: 'USG CPU2 Usage'
+    name: "USG CPU2 Usage"
     host: 192.168.2.254
     baseoid: .1.3.6.1.2.1.25.3.3.1.2.196609
 
   - platform: snmp
-    name: 'AP Woonkamer CPU Usage'
+    name: "AP Woonkamer CPU Usage"
     host: 192.168.2.43
     baseoid: 1.3.6.1.4.1.10002.1.1.1.4.2.1.3.1
 
   - platform: snmp
-    name: 'AP Zolder CPU Usage'
+    name: "AP Zolder CPU Usage"
     host: 192.168.2.116
     baseoid: 1.3.6.1.4.1.10002.1.1.1.4.2.1.3.1
 
   - platform: snmp
-    name: 'AP Woonkamer IP'
+    name: "AP Woonkamer IP"
     host: 192.168.2.43
     baseoid: .1.3.6.1.4.1.41112.1.6.3.1.0
 
   - platform: snmp
-    name: 'AP Zolder IP'
+    name: "AP Zolder IP"
     host: 192.168.2.116
     baseoid: .1.3.6.1.4.1.41112.1.6.3.1.0
 
   - platform: snmp
-    name: 'USG Private IP'
+    name: "USG Private IP"
     host: 192.168.2.254
     baseoid: .1.3.6.1.2.1.4.20.1.1.192.168.2.254
 
   - platform: snmp
-    name: 'USG Public IP'
+    name: "USG Public IP"
     host: 192.168.2.254
     baseoid: ..1.3.6.1.2.1.4.20.1.1.82.170.187.67

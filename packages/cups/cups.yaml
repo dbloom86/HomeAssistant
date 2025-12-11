@@ -2,36 +2,73 @@
 # CUPS
 #================================
 
-  #===============
-  # Sensors
-  #===============
-sensor:
+#===============
+# Templates
+#===============
 
-  - platform: template
-    sensors:
-        printserver_os:
-            friendly_name: Printserver OS
-            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'ux_release') }} {{ state_attr('sensor.rpi_monitor_printserver', 'ux_version') }}"
+template:
+  - sensor:
+      - default_entity_id: sensor.printserver_os
+        name: Printserver OS
+        state: "{{ state_attr('sensor.rpi_monitor_printserver', 'ux_release') }} {{ state_attr('sensor.rpi_monitor_printserver', 'ux_version') }}"
 
-        printserver_model:
-            friendly_name: Printserver Model
-            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'rpi_model') }}"
+      - default_entity_id: sensor.printserver_model
+        name: Printserver Model
+        state: "{{ state_attr('sensor.rpi_monitor_printserver', 'rpi_model') }}"
 
-        printserver_ram_usage:
-            friendly_name: Printserver RAM usage
-            unit_of_measurement: '%'
-            value_template: "{{ (((state_attr('sensor.rpi_monitor_printserver', 'memory').size_mb | float) - (state_attr('sensor.rpi_monitor_printserver', 'memory').free_mb | float)) / (state_attr('sensor.rpi_monitor_printserver', 'memory').size_mb | float ) * 100) | round(0) }}"
+      - unit_of_measurement: "%"
+        default_entity_id: sensor.printserver_ram_usage
+        name: Printserver RAM usage
+        state:
+          "{{ (((state_attr('sensor.rpi_monitor_printserver', 'memory').size_mb
+          | float) - (state_attr('sensor.rpi_monitor_printserver', 'memory').free_mb
+          | float)) / (state_attr('sensor.rpi_monitor_printserver', 'memory').size_mb
+          | float ) * 100) | round(0) }}"
 
-        printserver_last_update:
-            friendly_name: Printserver Last Update
-            value_template: >
-              {% set last_update = (as_timestamp(state_attr('sensor.rpi_monitor_printserver', 'last_update'))) %}
-              {{ last_update | timestamp_custom('%d-%m-%Y')}}
+      - default_entity_id: sensor.printserver_last_update
+        name: Printserver Last Update
+        state:
+          "{% set last_update = (as_timestamp(state_attr('sensor.rpi_monitor_printserver',
+          'last_update'))) %} {{ last_update | timestamp_custom('%d-%m-%Y')}}"
 
-        printserver_uptime:
-            friendly_name: Printserver Uptime
-            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'up_time') }}"
+      - default_entity_id: sensor.printserver_uptime
+        name: Printserver Uptime
+        state: "{{ state_attr('sensor.rpi_monitor_printserver', 'up_time') }}"
 
-        printserver_ip:
-            friendly_name: Printserver IP
-            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'networking').eth0.IP }}"
+      - default_entity_id: sensor.printserver_ip
+        name: Printserver IP
+        state: "{{ state_attr('sensor.rpi_monitor_printserver', 'networking').eth0.IP }}"
+
+    #===============
+    # Sensors
+    #===============
+#sensor:
+
+#  - platform: template
+#    sensors:
+#        printserver_os:
+#            friendly_name: Printserver OS
+#            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'ux_release') }} {{ state_attr('sensor.rpi_monitor_printserver', 'ux_version') }}"
+
+#        printserver_model:
+#            friendly_name: Printserver Model
+#            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'rpi_model') }}"
+
+#        printserver_ram_usage:
+#            friendly_name: Printserver RAM usage
+#            unit_of_measurement: '%'
+#            value_template: "{{ (((state_attr('sensor.rpi_monitor_printserver', 'memory').size_mb | float) - (state_attr('sensor.rpi_monitor_printserver', 'memory').free_mb | float)) / (state_attr('sensor.rpi_monitor_printserver', 'memory').size_mb | float ) * 100) | round(0) }}"
+
+#        printserver_last_update:
+#            friendly_name: Printserver Last Update
+#            value_template: >
+#              {% set last_update = (as_timestamp(state_attr('sensor.rpi_monitor_printserver', 'last_update'))) %}
+#              {{ last_update | timestamp_custom('%d-%m-%Y')}}
+
+#        printserver_uptime:
+#            friendly_name: Printserver Uptime
+#            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'up_time') }}"
+
+#        printserver_ip:
+#            friendly_name: Printserver IP
+#            value_template: "{{ state_attr('sensor.rpi_monitor_printserver', 'networking').eth0.IP }}"

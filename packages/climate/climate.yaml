@@ -3,7 +3,6 @@
 #================================
 
 climate:
-
   - platform: toon_climate
     name: TOON Thermostat
     host: !secret toon_ip
@@ -15,21 +14,20 @@ climate:
   #===============
 
 automation:
-
   - alias: Set Climate to Vacation when away for more than a day
     trigger:
-    - platform: state
-      entity_id: group.ouders
-      to: not_home
-      for: 
-        hours: 24
+      - platform: state
+        entity_id: group.ouders
+        to: not_home
+        for:
+          hours: 24
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
     action:
       - service: climate.set_preset_mode
         data:
@@ -66,20 +64,20 @@ automation:
 
   - alias: Set Climate to Comfort when back from vacation
     trigger:
-    - platform: numeric_state
-      entity_id: sensor.fam_bloom_nearest_distance
-      below: 20
+      - platform: numeric_state
+        entity_id: sensor.fam_bloom_nearest_distance
+        below: 20
     condition:
-    - condition: state
-      entity_id: group.ouders
-      state: not_home
-      for: 
-        hours: 24
-    - condition: state
-      entity_id: sensor.fam_bloom_nearest_direction_of_travel
-      state: towards
-      for:
-        minutes: 10
+      - condition: state
+        entity_id: group.ouders
+        state: not_home
+        for:
+          hours: 24
+      - condition: state
+        entity_id: sensor.fam_bloom_nearest_direction_of_travel
+        state: towards
+        for:
+          minutes: 10
     action:
       - service: climate.set_preset_mode
         data:
@@ -111,24 +109,23 @@ automation:
             - 60227a650a897b7ed18df83d4d826556
     id: 5b9d4568a9c449258a3a9502cd0a116a
 
-
     #================================
     # Radiatoren
     #================================
 
   - alias: Set Radiator Slaapkamer aan
     trigger:
-    - platform: time
-      at: '06:00'
-    - platform: time
-      at: '22:00'
+      - platform: time
+        at: "06:00"
+      - platform: time
+        at: "22:00"
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
     action:
       - service: climate.set_temperature
         data:
@@ -140,10 +137,10 @@ automation:
 
   - alias: Set Radiator Slaapkamer uit
     trigger:
-    - platform: time
-      at: '08:30'
-    - platform: time
-      at: '23:30'
+      - platform: time
+        at: "08:30"
+      - platform: time
+        at: "23:30"
     action:
       - service: climate.set_temperature
         data:
@@ -154,17 +151,17 @@ automation:
 
   - alias: Set Radiator Luca en Fynn aan
     trigger:
-    - platform: time
-      at: '06:00'
-    - platform: time
-      at: '18:00'
+      - platform: time
+        at: "06:00"
+      - platform: time
+        at: "18:00"
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
     action:
       - service: climate.set_temperature
         data:
@@ -184,10 +181,10 @@ automation:
 
   - alias: Set Radiator Luca en Fynn uit
     trigger:
-    - platform: time
-      at: '08:00'
-    - platform: time
-      at: '20:30'
+      - platform: time
+        at: "08:00"
+      - platform: time
+        at: "20:30"
     action:
       - service: climate.set_temperature
         data:
@@ -200,22 +197,22 @@ automation:
 
   - alias: Set Radiator Kantoor aan
     trigger:
-    - platform: time
-      at: '06:30'
+      - platform: time
+        at: "06:30"
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
-    - condition: time
-      weekday:
-        - mon
-        - tue
-        - wed
-        - thu
-        - fri
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
+      - condition: time
+        weekday:
+          - mon
+          - tue
+          - wed
+          - thu
+          - fri
     action:
       - service: climate.set_temperature
         data:
@@ -227,8 +224,8 @@ automation:
 
   - alias: Set Radiator Kantoor uit
     trigger:
-    - platform: time
-      at: '18:00'
+      - platform: time
+        at: "18:00"
     action:
       - service: climate.set_temperature
         data:
@@ -239,15 +236,15 @@ automation:
 
   - alias: Set Radiator Toilet en Gang aan
     trigger:
-    - platform: time
-      at: '06:30'
+      - platform: time
+        at: "06:30"
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
     action:
       - service: climate.set_temperature
         data:
@@ -267,8 +264,8 @@ automation:
 
   - alias: Set Radiator Toilet en Gang uit
     trigger:
-    - platform: time
-      at: '23:00'
+      - platform: time
+        at: "23:00"
     action:
       - service: climate.set_temperature
         data:
@@ -281,17 +278,17 @@ automation:
 
   - alias: Set Radiator Badkamer aan
     trigger:
-    - platform: time
-      at: '06:10'
-    - platform: time
-      at: '18:30'
+      - platform: time
+        at: "06:10"
+      - platform: time
+        at: "18:30"
     condition:
-    - condition: not
-      conditions:
-      - condition: state
-        entity_id: climate.toon_thermostat
-        attribute: preset_modes
-        state: eco
+      - condition: not
+        conditions:
+          - condition: state
+            entity_id: climate.toon_thermostat
+            attribute: preset_modes
+            state: eco
     action:
       - service: climate.set_temperature
         data:
@@ -303,10 +300,10 @@ automation:
 
   - alias: Set Radiator Badkamer uit
     trigger:
-    - platform: time
-      at: '09:00'
-    - platform: time
-      at: '23:30'
+      - platform: time
+        at: "09:00"
+      - platform: time
+        at: "23:30"
     action:
       - service: climate.set_temperature
         data:
@@ -315,46 +312,46 @@ automation:
           device_id: d55f1bb2b8d94cc025dac16e2a45be91
     id: 5b9dkal097n6tf258a3a9502cd0a116a
 
-    #================================  
+    #================================
     # Batteries
     #================================
 
   - alias: Replace Radiator Valve Batteries Notification
     trigger:
-    - platform: state
-      entity_id: binary_sensor.verwarming_badkamer_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_fynn_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_hal_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_keuken_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_luca_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_slaapkamer_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_toilet_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_woonkamer_battery_low
-      to: "on"
-    - platform: state
-      entity_id: binary_sensor.verwarming_kantoor_battery_low
-      to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_badkamer_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_fynn_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_hal_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_keuken_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_luca_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_slaapkamer_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_toilet_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_woonkamer_battery_low
+        to: "on"
+      - platform: state
+        entity_id: binary_sensor.verwarming_kantoor_battery_low
+        to: "on"
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
         message: >-
-            Vervang batterijen van de radiatorknoppen in de volgende kamers:<br>
-            {% set x = expand('binary_sensor.verwarming_badkamer_battery_low', 'binary_sensor.verwarming_fynn_battery_low', 'binary_sensor.verwarming_hal_battery_low', 'binary_sensor.verwarming_keuken_battery_low', 'binary_sensor.verwarming_luca_battery_low', 'binary_sensor.verwarming_slaapkamer_battery_low', 'binary_sensor.verwarming_toilet_battery_low', 'binary_sensor.verwarming_woonkamer_battery_low', 'binary_sensor.verwarming_zolder_battery_low') | selectattr('state','eq','on') | map(attribute='object_id') | list %}
-            {{ 'none' if x | count == 0 else x | join('<br>') | replace('verwarming_badkamer_battery_low', '- Badkamer') | replace('verwarming_fynn_battery_low', '- Slaapkamer Fynn') | replace('verwarming_hal_battery_low', '- Hal') | replace('verwarming_keuken_battery_low', '- Keuken') | replace('verwarming_luca_battery_low', '- Slaapkamer Luca') | replace('verwarming_slaapkamer_battery_low', '- Slaapkamer') | replace('verwarming_toilet_battery_low', '- Toilet') | replace('verwarming_woonkamer_battery_low', '- Woonkamer') | replace('verwarming_kantoor_battery_low', '- Kantoor') }}
+          Vervang batterijen van de radiatorknoppen in de volgende kamers:<br>
+          {% set x = expand('binary_sensor.verwarming_badkamer_battery_low', 'binary_sensor.verwarming_fynn_battery_low', 'binary_sensor.verwarming_hal_battery_low', 'binary_sensor.verwarming_keuken_battery_low', 'binary_sensor.verwarming_luca_battery_low', 'binary_sensor.verwarming_slaapkamer_battery_low', 'binary_sensor.verwarming_toilet_battery_low', 'binary_sensor.verwarming_woonkamer_battery_low', 'binary_sensor.verwarming_zolder_battery_low') | selectattr('state','eq','on') | map(attribute='object_id') | list %}
+          {{ 'none' if x | count == 0 else x | join('<br>') | replace('verwarming_badkamer_battery_low', '- Badkamer') | replace('verwarming_fynn_battery_low', '- Slaapkamer Fynn') | replace('verwarming_hal_battery_low', '- Hal') | replace('verwarming_keuken_battery_low', '- Keuken') | replace('verwarming_luca_battery_low', '- Slaapkamer Luca') | replace('verwarming_slaapkamer_battery_low', '- Slaapkamer') | replace('verwarming_toilet_battery_low', '- Toilet') | replace('verwarming_woonkamer_battery_low', '- Woonkamer') | replace('verwarming_kantoor_battery_low', '- Kantoor') }}
         data:
           group: radiators
           icon_url: /local/Custom_Icons/battery-empty-ico.png
@@ -363,17 +360,127 @@ automation:
           tag: "replace-radiator-valve-batteries"
     id: 455a2a3la962a7c086c3e626a5f9ae7d
 
-
-
   #===============
-  # Sensors
+  # Templates
   #===============
+
+template:
+  - sensor:
+      #================================
+      # Gas en Elektra
+      #================================
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.energy_cost_today
+        icon: mdi:currency-eur
+        name: Energie Kosten Vandaag
+        state:
+          "{{ ((states('sensor.dagelijks_energie_verbruik_laag')|float + states('sensor.dagelijks_energie_verbruik_hoog')|float)
+          * ( states('sensor.energieprijs_oxxio')|float) + states('input_number.energy_cost_daily')|float
+          )|round(2)}}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.gas_cost_today
+        icon: mdi:currency-eur
+        name: Gas Kosten Vandaag
+        state:
+          "{{ (states('sensor.dagelijks_gas_verbruik')|float * states('sensor.gasprijs_oxxio')|float
+          + states('input_number.gas_cost_daily')|float)|round(2) }}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.total_cost_today
+        icon: mdi:currency-eur
+        name: Totale Kosten Vandaag
+        state:
+          "{{ (states('sensor.energy_cost_today')|float + states('sensor.gas_cost_today')|float
+          )|round(2) }}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.energy_cost_this_month
+        icon: mdi:currency-eur
+        name: Energie Kosten Deze Maand
+        state:
+          "{{ (((states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float)
+          * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float)
+          * (states('sensor.days_this_month')|float)) )|round(2)}}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.energy_cost_this_year
+        icon: mdi:currency-eur
+        name: Energie Kosten Dit Jaar
+        state:
+          "{{ (((states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float)
+          * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float)
+          * (states('sensor.days_this_year')|float)) )|round(2)}}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.gas_cost_this_month
+        icon: mdi:currency-eur
+        name: Gas Kosten Deze Maand
+        state:
+          "{{ ((states('sensor.maandelijks_gas_verbruik')|float ) * ( states('sensor.gasprijs_oxxio')|float)
+          + (states('input_number.gas_cost_daily')|float) * (states('sensor.days_this_month')|float)
+          )|round(2)}}"
+
+      - unit_of_measurement: €
+        default_entity_id: sensor.total_cost_this_month
+        icon: mdi:currency-eur
+        name: Totale Kosten Deze Maand
+        state:
+          "{{ (states('sensor.energy_cost_this_month')|float + states('sensor.gas_cost_this_month')|float
+          )|round(2) }}"
+
+      - unit_of_measurement: W
+        default_entity_id: sensor.power_usage
+        icon: mdi:flash-outline
+        name: Energie Gebruik
+        state:
+          "{{ (states('sensor.toon_p1_power_use_high_2')|float + states('sensor.toon_p1_power_use_low_2')|float
+          )|round(2) }}"
+
+      - unit_of_measurement: kWh
+        default_entity_id: sensor.total_energy_this_month
+        icon: mdi:flash-outline
+        name: Energie Verbruik Deze Maand
+        state:
+          "{{ (states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float
+          )|round(2) }}"
+
+      - unit_of_measurement: kWh
+        default_entity_id: sensor.total_energy_this_year
+        icon: mdi:flash-outline
+        name: Energie Verbruik Dit Jaar
+        state:
+          "{{ (states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float
+          )|round(2) }}"
+
+      #================================
+      # Empty Entities
+      #================================
+
+      - default_entity_id: sensor.kosten
+        icon: mdi:currency-eur
+        name: Kosten
+        state: ""
+
+      - default_entity_id: sensor.daily_usage
+        icon: mdi:clock-outline
+        name: Dagelijks Verbruik
+        state: ""
+
+      - default_entity_id: sensor.monthly_usage
+        icon: mdi:calendar-month
+        name: Maandelijks Verbruik
+        state: ""
+
+    #===============
+    # Sensors
+    #===============
 
 sensor:
-
-    #================================
-    # Toon smartmeter
-    #================================
+  #================================
+  # Toon smartmeter
+  #================================
   - platform: toon_smartmeter
     host: !secret toon_ip
     port: !secret toon_poort
@@ -413,109 +520,108 @@ sensor:
 
     #================================
     # Gas en Elektra
-    #================================ 
-
-  - platform: template
-    sensors:
-      energy_cost_today:
-        friendly_name: 'Energie Kosten Vandaag'
-        value_template: "{{ ((states('sensor.dagelijks_energie_verbruik_laag')|float + states('sensor.dagelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float) + states('input_number.energy_cost_daily')|float )|round(2)}}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      gas_cost_today:
-        friendly_name: 'Gas Kosten Vandaag'
-        value_template: "{{ (states('sensor.dagelijks_gas_verbruik')|float * states('sensor.gasprijs_oxxio')|float + states('input_number.gas_cost_daily')|float)|round(2) }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      total_cost_today:
-        friendly_name: 'Totale Kosten Vandaag'
-        value_template: "{{ (states('sensor.energy_cost_today')|float + states('sensor.gas_cost_today')|float )|round(2) }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      energy_cost_this_month:
-        friendly_name: 'Energie Kosten Deze Maand'
-        value_template: "{{ (((states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_month')|float)) )|round(2)}}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      energy_cost_this_year:
-        friendly_name: 'Energie Kosten Dit Jaar'
-        value_template: "{{ (((states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_year')|float)) )|round(2)}}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      gas_cost_this_month:
-        friendly_name: 'Gas Kosten Deze Maand'
-        value_template: "{{ ((states('sensor.maandelijks_gas_verbruik')|float ) * ( states('sensor.gasprijs_oxxio')|float) + (states('input_number.gas_cost_daily')|float) * (states('sensor.days_this_month')|float) )|round(2)}}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      total_cost_this_month:
-        friendly_name: 'Totale Kosten Deze Maand'
-        value_template: "{{ (states('sensor.energy_cost_this_month')|float + states('sensor.gas_cost_this_month')|float )|round(2) }}"
-        unit_of_measurement: "€"
-        icon_template: mdi:currency-eur
-
-  - platform: template
-    sensors:
-      power_usage:
-        friendly_name: 'Energie Gebruik'
-        value_template: "{{ (states('sensor.toon_p1_power_use_high_2')|float + states('sensor.toon_p1_power_use_low_2')|float )|round(2) }}"
-        unit_of_measurement: "W"
-        icon_template: mdi:flash-outline
-
-  - platform: template
-    sensors:
-      total_energy_this_month:
-        friendly_name: 'Energie Verbruik Deze Maand'
-        value_template: "{{ (states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float )|round(2) }}"
-        unit_of_measurement: "kWh"
-        icon_template: mdi:flash-outline
-
-  - platform: template
-    sensors:
-      total_energy_this_year:
-        friendly_name: 'Energie Verbruik Dit Jaar'
-        value_template: "{{ (states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float )|round(2) }}"
-        unit_of_measurement: "kWh"
-        icon_template: mdi:flash-outline
-
-    #================================
-    # Empty Entities
     #================================
 
-  - platform: template
-    sensors:
-        kosten:
-            friendly_name: Kosten
-            icon_template: mdi:currency-eur
-            value_template: " "
+  #  - platform: template
+  #    sensors:
+  #      energy_cost_today:
+  #        friendly_name: 'Energie Kosten Vandaag'
+  #        value_template: "{{ ((states('sensor.dagelijks_energie_verbruik_laag')|float + states('sensor.dagelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float) + states('input_number.energy_cost_daily')|float )|round(2)}}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
 
-  - platform: template
-    sensors:
-        daily_usage:
-            friendly_name: Dagelijks Verbruik
-            icon_template: mdi:clock-outline
-            value_template: " "
-            
-  - platform: template
-    sensors:
-        monthly_usage:
-            friendly_name: Maandelijks Verbruik
-            icon_template: mdi:calendar-month
-            value_template: " "
+  #  - platform: template
+  #    sensors:
+  #      gas_cost_today:
+  #        friendly_name: 'Gas Kosten Vandaag'
+  #        value_template: "{{ (states('sensor.dagelijks_gas_verbruik')|float * states('sensor.gasprijs_oxxio')|float + states('input_number.gas_cost_daily')|float)|round(2) }}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
+
+  #  - platform: template
+  #    sensors:
+  #      total_cost_today:
+  #        friendly_name: 'Totale Kosten Vandaag'
+  #        value_template: "{{ (states('sensor.energy_cost_today')|float + states('sensor.gas_cost_today')|float )|round(2) }}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
+
+  #  - platform: template
+  #    sensors:
+  #      energy_cost_this_month:
+  #        friendly_name: 'Energie Kosten Deze Maand'
+  #        value_template: "{{ (((states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_month')|float)) )|round(2)}}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
+
+  #  - platform: template
+  #    sensors:
+  #      energy_cost_this_year:
+  #        friendly_name: 'Energie Kosten Dit Jaar'
+  #        value_template: "{{ (((states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_year')|float)) )|round(2)}}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
+
+  #  - platform: template
+  #    sensors:
+  #      gas_cost_this_month:
+  #        friendly_name: 'Gas Kosten Deze Maand'
+  #        value_template: "{{ ((states('sensor.maandelijks_gas_verbruik')|float ) * ( states('sensor.gasprijs_oxxio')|float) + (states('input_number.gas_cost_daily')|float) * (states('sensor.days_this_month')|float) )|round(2)}}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
+
+  #  - platform: template
+  #    sensors:
+  #      total_cost_this_month:
+  #        friendly_name: 'Totale Kosten Deze Maand'
+  #        value_template: "{{ (states('sensor.energy_cost_this_month')|float + states('sensor.gas_cost_this_month')|float )|round(2) }}"
+  #        unit_of_measurement: "€"
+  #        icon_template: mdi:currency-eur
+
+  #  - platform: template
+  #    sensors:
+  #      power_usage:
+  #        friendly_name: 'Energie Gebruik'
+  #        value_template: "{{ (states('sensor.toon_p1_power_use_high_2')|float + states('sensor.toon_p1_power_use_low_2')|float )|round(2) }}"
+  #        unit_of_measurement: "W"
+  #        icon_template: mdi:flash-outline
+
+  #  - platform: template
+  #    sensors:
+  #      total_energy_this_month:
+  #        friendly_name: 'Energie Verbruik Deze Maand'
+  #        value_template: "{{ (states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float )|round(2) }}"
+  #        unit_of_measurement: "kWh"
+  #        icon_template: mdi:flash-outline
+
+  #  - platform: template
+  #    sensors:
+  #      total_energy_this_year:
+  #        friendly_name: 'Energie Verbruik Dit Jaar'
+  #        value_template: "{{ (states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float )|round(2) }}"
+  #        unit_of_measurement: "kWh"
+  #        icon_template: mdi:flash-outline
+
+  #================================
+  # Empty Entities
+  #================================
+#  - platform: template
+#    sensors:
+#      kosten:
+#        friendly_name: Kosten
+#        icon_template: mdi:currency-eur
+#        value_template: " "
+
+#  - platform: template
+#    sensors:
+#      daily_usage:
+#        friendly_name: Dagelijks Verbruik
+#        icon_template: mdi:clock-outline
+#        value_template: " "
+
+#  - platform: template
+#    sensors:
+#      monthly_usage:
+#        friendly_name: Maandelijks Verbruik
+#        icon_template: mdi:calendar-month
+#        value_template: " "

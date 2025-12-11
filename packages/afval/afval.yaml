@@ -2,15 +2,39 @@
 # Afval
 #================================
 
+#===============
+# Templates
+#===============
+
+template:
+  - sensor:
+      #================================
+      # Afvalkalender
+      #================================
+
+      - default_entity_id: sensor.trash_color
+        name: afvalkleur
+        state:
+          "{% if is_state('sensor.circulus_afval_vandaag', 'GFT') %}\n    green\n{%
+          elif is_state('sensor.circulus_afval_vandaag', 'Papier') %}\n    blue\n{% elif
+          is_state('sensor.circulus_afval_vandaag', 'PMD') %}\n    orange\n{% else %}\n
+          \   grey\n{% endif %}"
+
+      - default_entity_id: sensor.trash_color_tomorrow
+        name: afvalkleur
+        state:
+          "{% if is_state('sensor.afval_morgen', 'GFT') %}\n    green\n{% elif is_state('sensor.afval_morgen',
+          'Papier') %}\n    blue\n{% elif is_state('sensor.afval_morgen', 'PMD') %}\n
+          \   orange\n{% else %}\n    grey\n{% endif %}"
+
   #===============
   # Sensors
   #===============
 
 sensor:
-
-    #================================
-    # Afvalkalender
-    #================================      
+  #================================
+  # Afvalkalender
+  #================================
 
   - platform: afvalbeheer
     wastecollector: Circulus
@@ -20,63 +44,62 @@ sensor:
       - pmd
     postcode: !secret postcode
     streetnumber: !secret huisnummer
-    upcomingsensor: 1 
-    dateformat: '%d %B %Y' 
+    upcomingsensor: 1
+    dateformat: "%d %B %Y"
     dateonly: 1
-    name: "afval" 
+    name: "afval"
     nameprefix: 1
-    builtinicons: 0       
+    builtinicons: 0
     dutch: 1
     disableicons: 0
-    
-  - platform: template
-    sensors:
-      trash_color:
-        friendly_name: afvalkleur
-        value_template: >-
-            {% if is_state('sensor.circulus_afval_vandaag', 'GFT') %}
-                green
-            {% elif is_state('sensor.circulus_afval_vandaag', 'Papier') %}
-                blue
-            {% elif is_state('sensor.circulus_afval_vandaag', 'PMD') %}
-                orange
-            {% else %}
-                grey
-            {% endif %}
-            
-  - platform: template
-    sensors:
-      trash_color_tomorrow:
-        friendly_name: afvalkleur
-        value_template: >-
-            {% if is_state('sensor.afval_morgen', 'GFT') %}
-                green
-            {% elif is_state('sensor.afval_morgen', 'Papier') %}
-                blue
-            {% elif is_state('sensor.afval_morgen', 'PMD') %}
-                orange
-            {% else %}
-                grey
-            {% endif %}
 
-  #===============
-  # Automations
-  #===============
+#  - platform: template
+#    sensors:
+#      trash_color:
+#        friendly_name: afvalkleur
+#        value_template: >-
+#            {% if is_state('sensor.circulus_afval_vandaag', 'GFT') %}
+#                green
+#            {% elif is_state('sensor.circulus_afval_vandaag', 'Papier') %}
+#                blue
+#            {% elif is_state('sensor.circulus_afval_vandaag', 'PMD') %}
+#                orange
+#            {% else %}
+#                grey
+#            {% endif %}
+
+#  - platform: template
+#    sensors:
+#      trash_color_tomorrow:
+#        friendly_name: afvalkleur
+#        value_template: >-
+#            {% if is_state('sensor.afval_morgen', 'GFT') %}
+#                green
+#            {% elif is_state('sensor.afval_morgen', 'Papier') %}
+#                blue
+#            {% elif is_state('sensor.afval_morgen', 'PMD') %}
+#                orange
+#            {% else %}
+#                grey
+#            {% endif %}
+
+#===============
+# Automations
+#===============
 
 automation:
-
-  #================================  
+  #================================
   # Notifications
   #================================
 
   - alias: PMD wordt opgehaald
     trigger:
-    - platform: time
-      at: '19:00:00'
+      - platform: time
+        at: "19:00:00"
     condition:
-    - condition: state
-      entity_id: sensor.afval_morgen
-      state: PMD
+      - condition: state
+        entity_id: sensor.afval_morgen
+        state: PMD
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -92,12 +115,12 @@ automation:
 
   - alias: GFT wordt opgehaald
     trigger:
-    - platform: time
-      at: '19:00:00'
+      - platform: time
+        at: "19:00:00"
     condition:
-    - condition: state
-      entity_id: sensor.afval_morgen
-      state: GFT
+      - condition: state
+        entity_id: sensor.afval_morgen
+        state: GFT
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -113,12 +136,12 @@ automation:
 
   - alias: Papier wordt opgehaald
     trigger:
-    - platform: time
-      at: '19:00:00'
+      - platform: time
+        at: "19:00:00"
     condition:
-    - condition: state
-      entity_id: sensor.afval_morgen
-      state: Papier
+      - condition: state
+        entity_id: sensor.afval_morgen
+        state: Papier
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
@@ -134,20 +157,20 @@ automation:
 
   - alias: Verwijderen afval notification
     trigger:
-    - platform: time
-      at: 07:30:00
+      - platform: time
+        at: 07:30:00
     condition:
       condition: or
       conditions:
-      - condition: state
-        entity_id: sensor.afval_vandaag
-        state: PMD
-      - condition: state
-        entity_id: sensor.afval_vandaag
-        state: GFT
-      - condition: state
-        entity_id: sensor.afval_vandaag
-        state: Papier
+        - condition: state
+          entity_id: sensor.afval_vandaag
+          state: PMD
+        - condition: state
+          entity_id: sensor.afval_vandaag
+          state: GFT
+        - condition: state
+          entity_id: sensor.afval_vandaag
+          state: Papier
     action:
       service: notify.mobile_app_telefoon_duncan
       data:
