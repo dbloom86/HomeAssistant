@@ -2,16 +2,16 @@
 # Toon climate
 #================================
 
-climate:
-  - platform: toon_climate
-    name: TOON Thermostat
-    host: !secret toon_ip
-    port: !secret toon_poort
-    scan_interval: 60
+#climate:
+#  - platform: toon_climate
+#    name: TOON Thermostat
+#    host: !secret toon_ip
+#    port: !secret toon_poort
+#    scan_interval: 60
 
-  #===============
-  # Automations
-  #===============
+#===============
+# Automations
+#===============
 
 automation:
   - alias: Set Climate to Vacation when away for more than a day
@@ -505,106 +505,106 @@ sensor:
     #================================
     # Toon boilerstatus
     #================================
-  - platform: toon_boilerstatus
-    host: !secret toon_ip
-    port: !secret toon_poort
-    scan_interval: 10
-    resources:
-      - boilersetpoint
-      - boilerintemp
-      - boilerouttemp
-      - boilerpressure
-      - boilermodulationlevel
-      - roomtemp
-      - roomtempsetpoint
+#  - platform: toon_boilerstatus
+#    host: !secret toon_ip
+#    port: !secret toon_poort
+#    scan_interval: 10
+#    resources:
+#      - boilersetpoint
+#      - boilerintemp
+#      - boilerouttemp
+#      - boilerpressure
+#      - boilermodulationlevel
+#      - roomtemp
+#      - roomtempsetpoint
 
-    #================================
-    # Gas en Elektra
-    #================================
+#================================
+# Gas en Elektra
+#================================
 
-  #  - platform: template
-  #    sensors:
-  #      energy_cost_today:
-  #        friendly_name: 'Energie Kosten Vandaag'
-  #        value_template: "{{ ((states('sensor.dagelijks_energie_verbruik_laag')|float + states('sensor.dagelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float) + states('input_number.energy_cost_daily')|float )|round(2)}}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      energy_cost_today:
+#        friendly_name: 'Energie Kosten Vandaag'
+#        value_template: "{{ ((states('sensor.dagelijks_energie_verbruik_laag')|float + states('sensor.dagelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float) + states('input_number.energy_cost_daily')|float )|round(2)}}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      gas_cost_today:
-  #        friendly_name: 'Gas Kosten Vandaag'
-  #        value_template: "{{ (states('sensor.dagelijks_gas_verbruik')|float * states('sensor.gasprijs_oxxio')|float + states('input_number.gas_cost_daily')|float)|round(2) }}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      gas_cost_today:
+#        friendly_name: 'Gas Kosten Vandaag'
+#        value_template: "{{ (states('sensor.dagelijks_gas_verbruik')|float * states('sensor.gasprijs_oxxio')|float + states('input_number.gas_cost_daily')|float)|round(2) }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      total_cost_today:
-  #        friendly_name: 'Totale Kosten Vandaag'
-  #        value_template: "{{ (states('sensor.energy_cost_today')|float + states('sensor.gas_cost_today')|float )|round(2) }}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      total_cost_today:
+#        friendly_name: 'Totale Kosten Vandaag'
+#        value_template: "{{ (states('sensor.energy_cost_today')|float + states('sensor.gas_cost_today')|float )|round(2) }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      energy_cost_this_month:
-  #        friendly_name: 'Energie Kosten Deze Maand'
-  #        value_template: "{{ (((states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_month')|float)) )|round(2)}}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      energy_cost_this_month:
+#        friendly_name: 'Energie Kosten Deze Maand'
+#        value_template: "{{ (((states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_month')|float)) )|round(2)}}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      energy_cost_this_year:
-  #        friendly_name: 'Energie Kosten Dit Jaar'
-  #        value_template: "{{ (((states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_year')|float)) )|round(2)}}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      energy_cost_this_year:
+#        friendly_name: 'Energie Kosten Dit Jaar'
+#        value_template: "{{ (((states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float) * ( states('sensor.energieprijs_oxxio')|float)) + ((states('input_number.energy_cost_daily')|float) * (states('sensor.days_this_year')|float)) )|round(2)}}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      gas_cost_this_month:
-  #        friendly_name: 'Gas Kosten Deze Maand'
-  #        value_template: "{{ ((states('sensor.maandelijks_gas_verbruik')|float ) * ( states('sensor.gasprijs_oxxio')|float) + (states('input_number.gas_cost_daily')|float) * (states('sensor.days_this_month')|float) )|round(2)}}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      gas_cost_this_month:
+#        friendly_name: 'Gas Kosten Deze Maand'
+#        value_template: "{{ ((states('sensor.maandelijks_gas_verbruik')|float ) * ( states('sensor.gasprijs_oxxio')|float) + (states('input_number.gas_cost_daily')|float) * (states('sensor.days_this_month')|float) )|round(2)}}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      total_cost_this_month:
-  #        friendly_name: 'Totale Kosten Deze Maand'
-  #        value_template: "{{ (states('sensor.energy_cost_this_month')|float + states('sensor.gas_cost_this_month')|float )|round(2) }}"
-  #        unit_of_measurement: "€"
-  #        icon_template: mdi:currency-eur
+#  - platform: template
+#    sensors:
+#      total_cost_this_month:
+#        friendly_name: 'Totale Kosten Deze Maand'
+#        value_template: "{{ (states('sensor.energy_cost_this_month')|float + states('sensor.gas_cost_this_month')|float )|round(2) }}"
+#        unit_of_measurement: "€"
+#        icon_template: mdi:currency-eur
 
-  #  - platform: template
-  #    sensors:
-  #      power_usage:
-  #        friendly_name: 'Energie Gebruik'
-  #        value_template: "{{ (states('sensor.toon_p1_power_use_high_2')|float + states('sensor.toon_p1_power_use_low_2')|float )|round(2) }}"
-  #        unit_of_measurement: "W"
-  #        icon_template: mdi:flash-outline
+#  - platform: template
+#    sensors:
+#      power_usage:
+#        friendly_name: 'Energie Gebruik'
+#        value_template: "{{ (states('sensor.toon_p1_power_use_high_2')|float + states('sensor.toon_p1_power_use_low_2')|float )|round(2) }}"
+#        unit_of_measurement: "W"
+#        icon_template: mdi:flash-outline
 
-  #  - platform: template
-  #    sensors:
-  #      total_energy_this_month:
-  #        friendly_name: 'Energie Verbruik Deze Maand'
-  #        value_template: "{{ (states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float )|round(2) }}"
-  #        unit_of_measurement: "kWh"
-  #        icon_template: mdi:flash-outline
+#  - platform: template
+#    sensors:
+#      total_energy_this_month:
+#        friendly_name: 'Energie Verbruik Deze Maand'
+#        value_template: "{{ (states('sensor.maandelijks_energie_verbruik_laag')|float + states('sensor.maandelijks_energie_verbruik_hoog')|float )|round(2) }}"
+#        unit_of_measurement: "kWh"
+#        icon_template: mdi:flash-outline
 
-  #  - platform: template
-  #    sensors:
-  #      total_energy_this_year:
-  #        friendly_name: 'Energie Verbruik Dit Jaar'
-  #        value_template: "{{ (states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float )|round(2) }}"
-  #        unit_of_measurement: "kWh"
-  #        icon_template: mdi:flash-outline
+#  - platform: template
+#    sensors:
+#      total_energy_this_year:
+#        friendly_name: 'Energie Verbruik Dit Jaar'
+#        value_template: "{{ (states('sensor.jaarlijks_energie_verbruik_laag')|float + states('sensor.jaarlijks_energie_verbruik_hoog')|float )|round(2) }}"
+#        unit_of_measurement: "kWh"
+#        icon_template: mdi:flash-outline
 
-  #================================
-  # Empty Entities
-  #================================
+#================================
+# Empty Entities
+#================================
 #  - platform: template
 #    sensors:
 #      kosten:
