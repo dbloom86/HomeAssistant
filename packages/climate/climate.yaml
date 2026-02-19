@@ -476,35 +476,34 @@ template:
     #===============
     # Sensors
     #===============
+#sensor:
+#================================
+# Toon smartmeter
+#================================
+#  - platform: toon_smartmeter
+#    host: !secret toon_ip
+#    port: !secret toon_poort
+#    scan_interval: 10
+#    resources:
+#      - gasused
+#      - gasusedcnt
+#      - elecusageflowpulse
+#      - elecusagecntpulse
+#      - elecusageflowlow
+#      - elecusagecntlow
+#      - elecusageflowhigh
+#      - elecusagecnthigh
+#      - elecprodflowlow
+#      - elecprodcntlow
+#      - elecprodflowhigh
+#      - elecprodcnthigh
+#      - elecsolar
+#      - elecsolarcnt
+#      - heat
 
-sensor:
-  #================================
-  # Toon smartmeter
-  #================================
-  - platform: toon_smartmeter
-    host: !secret toon_ip
-    port: !secret toon_poort
-    scan_interval: 10
-    resources:
-      - gasused
-      - gasusedcnt
-      - elecusageflowpulse
-      - elecusagecntpulse
-      - elecusageflowlow
-      - elecusagecntlow
-      - elecusageflowhigh
-      - elecusagecnthigh
-      - elecprodflowlow
-      - elecprodcntlow
-      - elecprodflowhigh
-      - elecprodcnthigh
-      - elecsolar
-      - elecsolarcnt
-      - heat
-
-    #================================
-    # Toon boilerstatus
-    #================================
+#================================
+# Toon boilerstatus
+#================================
 #  - platform: toon_boilerstatus
 #    host: !secret toon_ip
 #    port: !secret toon_poort
