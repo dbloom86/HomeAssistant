@@ -31,21 +31,11 @@ Shelly:
 
 Zigbee:
     entities:
-        - light.lamp_hoekje
-        - sensor.switch_lamp_hoekje_click
         - light.lamp_achterdeur
         - light.lamp_bank_hoek
         - light.lamp_haard
         - light.lamp_trap
-        - climate.verwarming_woonkamer
-        - climate.verwarming_hal
-        - climate.verwarming_toilet
-        - climate.verwarming_keuken
-        - climate.verwarming_slaapkamer
-        - climate.verwarming_luca
-        - climate.verwarming_fynn
-        - climate.verwarming_badkamer
-        - climate.verwarming_zolder
+
 
 Zwave:
     entities:
@@ -76,8 +66,7 @@ Woonkamer:
         - light.lamp_bank_hoek
         - light.lamp_haard
         - light.lamp_trap
-        - light.lamp_achterdeur
-        - climate.verwarming_woonkamer
+
 
 Hal:
     entities:

@@ -1,69 +1,51 @@
 # Configure a default setup of Home Assistant (frontend, api, etc)
 default_config:
 logbook:
-    include: !include includes/logbook_include.yaml
+  include: !include includes/logbook_include.yaml
 
 history:
-    include: !include includes/history_include.yaml
+  include: !include includes/history_include.yaml
 
 recorder:
-    db_url: !secret maria_db_url
-    purge_keep_days: 30
-    commit_interval: 30
-    auto_purge: false
-    include: !include includes/recorder_include.yaml
-    exclude: !include includes/recorder_exclude.yaml
+  db_url: !secret maria_db_url
+  purge_keep_days: 30
+  commit_interval: 30
+  auto_purge: false
+  include: !include includes/recorder_include.yaml
+  exclude: !include includes/recorder_exclude.yaml
 
 logger:
   default: warn
   logs:
     homeassistant.components.recorder: debug
 
-# InfluxDB for long term stats
-#influxdb:
-#  api_version: 2
-#  ssl: false
-#  host: !secret influxdb_host
-#  port: !secret influxdb_port
-#  token: !secret influxdb_token
-#  organization: Home
-#  bucket: HomeAssistant
-#  tags:
-#    source: HA
-#  tags_attributes:
-#    - friendly_name
-#  include: !include includes/influxdb_include.yaml
-#  exclude: !include includes/influxdb_exclude.yaml
-
 # Uncomment this if you are using SSL/TLS, running in Docker container, etc.
 http:
-    ssl_certificate: /ssl/fullchain.pem
-    ssl_key: /ssl/privkey.pem
-    server_port: 8123
-    use_x_forwarded_for: true
-    trusted_proxies:
-      - 192.168.2.201
-      - 192.168.2.200
-      - 192.168.2.220
+  ssl_certificate: /ssl/fullchain.pem
+  ssl_key: /ssl/privkey.pem
+  server_port: 8123
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 192.168.2.201
+    - 192.168.2.200
+    - 192.168.2.220
 
 frontend:
   themes: !include_dir_merge_named themes
   extra_module_url:
     - /hacsfiles/hass-bha-icons/hass-bha-icons.js
 
-#================================  
+#================================
 # Customize UI
 #================================
 homeassistant:
-  country: NL
-  external_url: https://ha.bloomlan.nl
   packages: !include_dir_named packages
   customize: !include includes/customize.yaml
   customize_glob:
     "*.*":
       custom_ui_state_card: state-card-custom-ui
-      
-#================================  
+
+#================================
 # Text to speech
 #================================
 tts:
@@ -79,9 +61,9 @@ sensor: !include includes/sensors.yaml
 input_number: !include includes/input_numbers.yaml
 light: !include includes/lights.yaml
 notify: !include includes/notify.yaml
-binary_sensor: !include  includes/binary_sensors.yaml
-input_boolean: !include  includes/input_booleans.yaml
+binary_sensor: !include includes/binary_sensors.yaml
+input_boolean: !include includes/input_booleans.yaml
 shell_command: !include includes/shell_commands.yaml
 input_text: !include includes/input_texts.yaml
 command_line: !include includes/command_line.yaml
-template: !include  includes/template.yaml
+template: !include includes/template.yaml

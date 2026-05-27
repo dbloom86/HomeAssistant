@@ -1,19 +1,19 @@
-#================================  
+#================================
 # Afval
 #================================
 
 sensor.afval_gft:
   entity_picture: /local/Custom_Icons/gft-400px.png
-  
+
 sensor.afval_papier:
   entity_picture: /local/Custom_Icons/papier-en-karton-400px.png
-  
+
 sensor.afval_pmd:
   entity_picture: /local/Custom_Icons/pbd-400px.png
 
-#================================  
+#================================
 # Counters
-#================================  
+#================================
 
 sensor.domains_in_use:
   unit_of_measurement: " "
@@ -21,10 +21,10 @@ sensor.domains_in_use:
 
 sensor.total_entities:
   entity_picture: /local/Custom_Icons/entity-icon.png
-  
+
 sensor.total_automations:
   entity_picture: /local/Custom_Icons/auto-icon.png
-  
+
 sensor.total_binary_sensors:
   entity_picture: /local/Custom_Icons/binary-ico.png
 
@@ -33,64 +33,64 @@ sensor.total_buttons:
 
 sensor.total_calendars:
   entity_picture: /local/Custom_Icons/calendar-ico.png
-  
+
 sensor.total_cameras:
   entity_picture: /local/Custom_Icons/camera-ico.png
-  
+
 sensor.total_devicetrackers:
   entity_picture: /local/Custom_Icons/devices-ico.png
-  
+
 sensor.total_groups:
   entity_picture: /local/Custom_Icons/group-ico.png
-  
+
 sensor.total_input_booleans:
   entity_picture: /local/Custom_Icons/boolean-ico.png
-   
+
 sensor.total_input_numbers:
   entity_picture: /local/Custom_Icons/numbers-ico.png
-  
+
 sensor.total_input_selects:
   entity_picture: /local/Custom_Icons/selects-ico.png
-  
+
 sensor.total_input_texts:
   entity_picture: /local/Custom_Icons/texts-ico.png
-  
+
 sensor.total_lights:
   entity_picture: /local/Custom_Icons/lights-ico.png
 
 sensor.total_locks:
   entity_picture: /local/Custom_Icons/locks-ico.png
-  
+
 sensor.total_media_players:
   entity_picture: /local/Custom_Icons/player-ico.png
 
 sensor.total_numbers:
   entity_picture: /local/Custom_Icons/numbers2-ico.png
-  
+
 sensor.total_persons:
   entity_picture: /local/Custom_Icons/people-ico.png
 
 sensor.total_proximities:
   entity_picture: /local/Custom_Icons/proximities-ico.png
-  
+
 sensor.total_remotes:
   entity_picture: /local/Custom_Icons/remote-ico.png
-  
+
 sensor.total_scenes:
   entity_picture: /local/Custom_Icons/scenes-ico.png
-  
+
 sensor.total_scripts:
   entity_picture: /local/Custom_Icons/script-ico.png
 
 sensor.total_selects:
   entity_picture: /local/Custom_Icons/selects2-ico.png
-  
+
 sensor.total_sensors:
   entity_picture: /local/Custom_Icons/sensor-ico.png
 
 sensor.total_suns:
   entity_picture: /local/Custom_Icons/suns-ico.png
-  
+
 sensor.total_switches:
   entity_picture: /local/Custom_Icons/switch-ico.png
 
@@ -105,88 +105,88 @@ sensor.total_vacuums:
 
 sensor.total_weathers:
   entity_picture: /local/Custom_Icons/weathers-ico.png
-  
+
 sensor.total_zones:
   entity_picture: /local/Custom_Icons/Zone-ico.png
-  
+
 sensor.total_shelly_devices:
   entity_picture: /local/Custom_Icons/shelly-ico.png
-  
-sensor.outdated_shelly_devices:  
+
+sensor.outdated_shelly_devices:
   entity_picture: /local/Custom_Icons/shelly-ico.png
 
-sensor.total_zigbee_devices:  
+sensor.total_zigbee_devices:
   entity_picture: /local/Pictures/addons/zigbee-ico.png
 
-sensor.total_zwave_devices:  
+sensor.total_zwave_devices:
   entity_picture: /local/Pictures/addons/zwave-ico.png
 
-#================================  
+#================================
 # PrintServer
 #================================
-  
+
 sensor.canonmg2555:
   entity_picture: /local/Custom_Icons/canon-mg2555s-ico.png
-  
-#================================  
+
+#================================
 # Firmware
-#================================  
+#================================
 
 sensor.sonoff_newest_version:
   entity_picture: /local/Custom_Icons/Tasmota-3d-icon.png
-  
+
 switch.upgrade_tasmota_firmware:
   entity_picture: /local/Custom_Icons/upgrade-ico.png
   assumed_state: false
-  
+
 sensor.bureaulamp_1_firmware:
-  entity_picture: /local/Custom_Icons/bureaulamp-ico.png  
-  
+  entity_picture: /local/Custom_Icons/bureaulamp-ico.png
+
 sensor.bureaulamp_2_firmware:
-  entity_picture: /local/Custom_Icons/bureaulamp-ico.png  
-  
+  entity_picture: /local/Custom_Icons/bureaulamp-ico.png
+
 sensor.bureaulamp_3_firmware:
   entity_picture: /local/Custom_Icons/bureaulamp-ico.png
-  
+
 switch.shelly_shplg_s_9d9823_firmware_update:
   icon: mdi:package-up
   entity_picture: /local/Custom_Icons/upgrade-ico.png
-  
+
 switch.shelly_shplg_s_9a5381_firmware_update:
   icon: mdi:package-up
   entity_picture: /local/Custom_Icons/upgrade-ico.png
-  
+
 switch.shelly_shsw_1_40f52000c449_firmware_update:
   icon: mdi:package-up
   entity_picture: /local/Custom_Icons/upgrade-ico.png
-  
+
 switch.shelly_shplg_s_9a53ab_firmware_update:
-  icon: mdi:package-up  
+  icon: mdi:package-up
   entity_picture: /local/Custom_Icons/upgrade-ico.png
 
 switch.shelly_shsw_1_40f520009959_firmware_update:
-  icon: mdi:package-up  
+  icon: mdi:package-up
   entity_picture: /local/Custom_Icons/upgrade-ico.png
 
 switch.shelly_shsw_pm_98cdac1f389e_firmware_update:
-  icon: mdi:package-up  
+  icon: mdi:package-up
   entity_picture: /local/Custom_Icons/upgrade-ico.png
-  
-#================================  
-# Zones
-#================================  
 
-zone.home:
-  radius: 25
-  
-#================================  
+#================================
+# Zones
+#================================
+
+#zone.home:
+#  radius: 25
+
+#================================
 # Pihole
 #================================
 
 input_select.pihole_time:
   entity_picture: /local/Custom_Icons/pihole-ico.png
 
-#================================  
+#================================
 # Github
 #================================
 
@@ -205,7 +205,7 @@ sensor.dbloom86_homeassistant_stars:
 sensor.dbloom86_homeassistant_watchers:
   unit_of_measurement: ""
 
-#================================  
+#================================
 # Network
 #================================
 
@@ -217,7 +217,7 @@ device_tracker.shellyplug_s_9d9823:
 
 device_tracker.shelly1_40f520009959:
   entity_picture: /local/Custom_Icons/spotjes-dakkapel-ico.png
-  
+
 device_tracker.unifi_8e_24_3c_bb_82_9a_default:
   entity_picture: /local/Custom_Icons/oneplus_nord-ico.png
 
@@ -302,7 +302,7 @@ device_tracker.pixel_7:
 device_tracker.usg_3p:
   entity_picture: /local/Custom_Icons/unifi_usg-ico.png
 
-#================================  
+#================================
 # Uptime Kuma
 #================================
 
