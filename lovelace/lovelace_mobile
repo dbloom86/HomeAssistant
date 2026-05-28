@@ -43,25 +43,53 @@
           "badges": [],
           "cards": [
             {
-              "card_mod": {
-                "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-              },
-              "type": "custom:simple-thermostat",
-              "entity": "climate.toon_thermostat",
-              "header": {
-                "name": "Thermostaat",
-                "icon": "mdi:fire"
-              },
-              "step_size": "0.5",
-              "layout": {
-                "step": "column"
-              },
-              "control": {
-                "preset": {
-                  "mode": null,
-                  "_name": "Mode"
+              "type": "custom:vertical-stack-in-card",
+              "cards": [
+                {
+                  "type": "custom:layout-card",
+                  "layout_type": "custom:grid-layout",
+                  "layout": {
+                    "margin": "4px 0px 0px 0px;"
+                  },
+                  "cards": null
+                },
+                {
+                  "type": "custom:layout-card",
+                  "layout_type": "custom:grid-layout",
+                  "layout": {
+                    "margin": "-15px 0px 0px 0px;"
+                  },
+                  "cards": [
+                    {
+                      "type": "custom:mushroom-title-card",
+                      "title": "{% set time = now().hour %}\n{% if (time >= 18) %} \n Goedenavond {{ user}}!\n{% elif (time >= 12) %}\n Goedemiddag {{ user}}!\n{% elif (time >= 5) %}\n Goedemorgen {{ user }}!\n{% else %}\n Hallo {{ user }}!\n{% endif %}",
+                      "subtitle": "De weersverwachting van vandaag:"
+                    },
+                    {
+                      "type": "custom:layout-card",
+                      "layout_type": "custom:grid-layout",
+                      "layout": {
+                        "margin": "-20px 0px -10px 0px;"
+                      },
+                      "cards": [
+                        {
+                          "show_current": true,
+                          "show_forecast": true,
+                          "type": "weather-forecast",
+                          "entity": "weather.fam_bloom",
+                          "name": "Max/Min",
+                          "forecast_type": "daily",
+                          "round_temperature": true,
+                          "forecast_slots": 5,
+                          "card_mod": {
+                            "style": "ha-card {\n  box-shadow: none;\n  background: none;\n  --ha-card-border-width: 0;\n}\n.temp-attribute .temp {\n  font-size: 25px !important;\n}\n.temp-attribute .temp span {\n  font-size: 25px !important;\n}\n.temp-attribute .attribute {\n  font-size: 13px;\n}\n.forecast .templow {\n  font-size: 12px;\n}\n"
+                          }
+                        }
+                      ]
+                    }
+                  ]
                 }
-              }
+              ]
             },
             {
               "type": "custom:button-card",
@@ -260,6 +288,20 @@
               ]
             },
             {
+              "type": "custom:button-card",
+              "name": "Kantoor",
+              "icon": "mdi:briefcase",
+              "aspect_ratio": "3/1",
+              "show_label": true,
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/lovelace-mobile/kantoor"
+              },
+              "card_mod": {
+                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
+              }
+            },
+            {
               "type": "horizontal-stack",
               "cards": [
                 {
@@ -305,20 +347,6 @@
                   }
                 }
               ]
-            },
-            {
-              "type": "custom:button-card",
-              "name": "Kantoor",
-              "icon": "mdi:briefcase",
-              "aspect_ratio": "3/1",
-              "show_label": true,
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/lovelace-mobile/kantoor"
-              },
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
             },
             {
               "type": "horizontal-stack",

@@ -151,26 +151,6 @@
               ]
             },
             {
-              "type": "custom:mushroom-climate-card",
-              "entity": "climate.toon_thermostat",
-              "name": "Thermostaat",
-              "icon": "",
-              "fill_container": true,
-              "hvac_modes": [],
-              "show_temperature_control": true,
-              "collapsible_controls": false,
-              "tap_action": {
-                "action": "more-info"
-              },
-              "hold_action": {
-                "action": "none"
-              },
-              "double_tap_action": {
-                "action": "none"
-              },
-              "layout": "horizontal"
-            },
-            {
               "type": "horizontal-stack",
               "cards": [
                 {
@@ -536,7 +516,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "Verlichting_hal",
                       "icon": "mdi:key",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -620,7 +600,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "Verlichting_overloop",
                       "icon": "mdi:stairs",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -703,7 +683,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "Verlichting_slaapkamer",
                       "icon": "mdi:bed-double",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -792,7 +772,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "group.verlichting_luca",
                       "icon": "mdi:bed",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -876,7 +856,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "group.verlichting_fynn",
                       "icon": "mdi:bed",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -960,7 +940,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "light.lampen_badkamer",
                       "icon": "mdi:shower",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -1049,7 +1029,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "light.lampen_kantoor",
                       "icon": "mdi:briefcase",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -1138,7 +1118,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "group.verlichting_achtertuin",
                       "icon": "mdi:shovel",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -1235,7 +1215,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "group.verlichting_oprit",
                       "icon": "mdi:car",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
@@ -1319,7 +1299,7 @@
                   "type": "custom:vertical-stack-in-card",
                   "cards": [
                     {
-                      "type": "custom:mushroom-template-card",
+                      "type": "custom:mushroom-legacy-template-card",
                       "entity": "group.verlichting_schuur",
                       "icon": "mdi:barn",
                       "icon_color": "{% if is_state(entity, 'on') %}\n  #03A9F4\n{% else %}  \n  grey\n{% endif %}\n",
