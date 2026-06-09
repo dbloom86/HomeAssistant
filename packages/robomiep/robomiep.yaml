@@ -256,13 +256,13 @@ automation:
     trigger:
       - platform: time
         at: "20:00:00"
-    condition:
-      - condition: not
-        conditions:
-          - condition: state
-            entity_id: climate.toon_thermostat
-            attribute: preset_modes
-            state: eco
+    #    condition:
+    #      - condition: not
+    #        conditions:
+    #          - condition: state
+    #            entity_id: climate.toon_thermostat
+    #            attribute: preset_modes
+    #            state: eco
     action:
       #    - action: select.select_option
       #      metadata: {}
@@ -272,7 +272,11 @@ automation:
       #        entity_id: select.miep_selected_map
       #    - delay:
       #        seconds: 10
-      - service: script.vacuum_kitchen_living
+      - service: vacuum.start
+        metadata: {}
+        target:
+          device_id: 122a8a65b1a8e6870391ff4dd677c276
+        data: {}
     id: 455a2a32ded547c3kn76e626a5fjkngd
 
   #=====================

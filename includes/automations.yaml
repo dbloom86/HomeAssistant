@@ -224,7 +224,7 @@
       state: "on"
   action:
     service: light.turn_off
-    entity_id: light.woonkamer_lampen
+    entity_id: light.lampen_woonkamer
   id: 110c40loj06e4a8u8t59e29092c7d334
 
 - alias: Turn on Lamp Bank Hoek in the morning

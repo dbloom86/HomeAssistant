@@ -4222,7 +4222,7 @@
                 "cards": [
                   {
                     "type": "custom:simple-thermostat",
-                    "entity": "climate.verwarming_kantoor",
+                    "entity": "climate.kantoor",
                     "header": {
                       "name": "Verwarming",
                       "icon": false
@@ -4233,7 +4233,7 @@
                     },
                     "sensors": [
                       {
-                        "entity": "climate.verwarming_kantoor",
+                        "entity": "climate.kantoor",
                         "attribute": "system_mode",
                         "name": "Mode",
                         "icon": "mdi:radiator"
@@ -4261,7 +4261,7 @@
                     "cards": [
                       {
                         "type": "custom:button-card",
-                        "entity": "lock.verwarming_kantoor_child_lock",
+                        "entity": "switch.vanne_kantoor_child_lock",
                         "name": "Kinderslot",
                         "aspect_ratio": "2/1",
                         "tap_action": {
@@ -4276,12 +4276,12 @@
                         },
                         "state": [
                           {
-                            "value": "unlocked",
+                            "value": "off",
                             "icon": "mdi:lock-open",
                             "color": "#ff4d4d"
                           },
                           {
-                            "value": "locked",
+                            "value": "on",
                             "icon": "mdi:lock",
                             "color": "#00e64d"
                           }
@@ -4292,7 +4292,7 @@
                       },
                       {
                         "type": "custom:button-card",
-                        "entity": "switch.verwarming_kantoor_window_detection",
+                        "entity": "switch.kantoor_open_window",
                         "name": "Open Raam Detectie",
                         "aspect_ratio": "2/1",
                         "tap_action": {
@@ -4307,13 +4307,13 @@
                         },
                         "state": [
                           {
-                            "value": "off",
-                            "icon": "mdi:window-closed-variant",
+                            "value": "on",
+                            "icon": "mdi:window-open-variant",
                             "color": "#ff4d4d"
                           },
                           {
-                            "value": "on",
-                            "icon": "mdi:window-open-variant",
+                            "value": "off",
+                            "icon": "mdi:window-closed-variant",
                             "color": "#00e64d"
                           }
                         ],
@@ -4358,14 +4358,14 @@
                     "type": "custom:mini-graph-card",
                     "entities": [
                       {
-                        "entity": "climate.verwarming_kantoor",
+                        "entity": "climate.kantoor",
                         "attribute": "current_temperature",
                         "name": "Temperatuur",
                         "smoothing": true,
                         "show_fill": true
                       },
                       {
-                        "entity": "climate.verwarming_kantoor",
+                        "entity": "climate.kantoor",
                         "attribute": "temperature",
                         "name": "Ingesteld",
                         "smoothing": false,
@@ -5470,7 +5470,12 @@
                       "icon": "mdi:play",
                       "tap_action": {
                         "action": "call-service",
-                        "service": "script.vacuum_kitchen_living"
+                        "service": "vacuum.start",
+                        "target": {
+                          "device_id": [
+                            "122a8a65b1a8e6870391ff4dd677c276"
+                          ]
+                        }
                       },
                       "style": {
                         "top": "80%",
@@ -5526,514 +5531,18 @@
               }
             },
             {
-              "type": "custom:mushroom-select-card",
-              "entity": "select.miep_selected_map",
-              "name": "Welke Verdieping?",
-              "fill_container": true,
-              "layout": "horizontal",
-              "secondary_info": "none",
-              "icon_type": "none"
-            },
-            {
-              "type": "conditional",
-              "conditions": [
-                {
-                  "condition": "state",
-                  "entity": "select.miep_selected_map",
-                  "state": "BG"
-                }
-              ],
-              "card": {
-                "show_state": false,
-                "show_name": true,
-                "camera_view": "auto",
-                "type": "picture-entity",
-                "entity": "image.roborock_s6_bg",
-                "tap_action": {
-                  "action": "none"
-                },
-                "hold_action": {
-                  "action": "none"
-                }
+              "show_state": false,
+              "show_name": true,
+              "camera_view": "auto",
+              "fit_mode": "cover",
+              "type": "picture-entity",
+              "entity": "image.miep_woonkamer_en_keuken",
+              "name": "Woonkamer en Keuken",
+              "tap_action": {
+                "action": "none"
               },
-              "card_mod": {
-                "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-              }
-            },
-            {
-              "type": "conditional",
-              "conditions": [
-                {
-                  "condition": "state",
-                  "entity": "select.miep_selected_map",
-                  "state": "Verdieping"
-                }
-              ],
-              "card": {
-                "show_state": false,
-                "show_name": true,
-                "camera_view": "auto",
-                "type": "picture-entity",
-                "entity": "image.roborock_s6_verdieping",
-                "tap_action": {
-                  "action": "none"
-                },
-                "hold_action": {
-                  "action": "none"
-                }
-              },
-              "card_mod": {
-                "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-              }
-            },
-            {
-              "type": "custom:mod-card",
-              "card_mod": {
-                "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  padding: 0.8em;\n}\n"
-              },
-              "card": {
-                "type": "vertical-stack",
-                "cards": [
-                  {
-                    "type": "custom:button-card",
-                    "color_type": "label-card",
-                    "color": "var(--ha-card-background)",
-                    "name": "Start stofzuigen",
-                    "tap_action": {
-                      "action": "call-service",
-                      "service": "script.stofzuig"
-                    },
-                    "card_mod": {
-                      "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                    }
-                  },
-                  {
-                    "type": "horizontal-stack",
-                    "cards": [
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.woonkamer",
-                        "name": "Woonkamer",
-                        "entity_picture": "/local/Pictures/clean_living.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      },
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.keuken",
-                        "name": "Keuken",
-                        "entity_picture": "/local/Pictures/clean_kitchen.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      },
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.hal",
-                        "name": "Hal",
-                        "entity_picture": "/local/Pictures/clean_hall.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "horizontal-stack",
-                    "cards": [
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.overloop",
-                        "name": "Overloop",
-                        "entity_picture": "/local/Pictures/clean_overloop.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      },
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.kamer_fynn",
-                        "name": "Fynn",
-                        "entity_picture": "/local/Pictures/clean_fynn.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      },
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.kamer_luca",
-                        "name": "Luca",
-                        "entity_picture": "/local/Pictures/clean_luca.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "type": "horizontal-stack",
-                    "cards": [
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.kantoor",
-                        "name": "Kantoor",
-                        "entity_picture": "/local/Pictures/kantoor.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      },
-                      {
-                        "type": "custom:button-card",
-                        "aspect_ratio": "1/1",
-                        "entity": "input_boolean.badkamer",
-                        "name": "Badkamer",
-                        "entity_picture": "/local/Pictures/clean_bad.png",
-                        "size": "50%",
-                        "show_entity_picture": true,
-                        "styles": {
-                          "card": [
-                            {
-                              "background-color": "var(--ha-card-background)"
-                            }
-                          ],
-                          "name": [
-                            {
-                              "justify-self": "center"
-                            },
-                            {
-                              "font-size": "15px"
-                            },
-                            {
-                              "align-items": "middle"
-                            }
-                          ]
-                        },
-                        "state": [
-                          {
-                            "value": "off",
-                            "styles": {
-                              "card": [
-                                {
-                                  "filter": "opacity(50%)"
-                                }
-                              ],
-                              "icon": [
-                                {
-                                  "filter": "grayscale(100%)"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "value": "on",
-                            "styles": null
-                          }
-                        ],
-                        "card_mod": {
-                          "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                        }
-                      },
-                      {
-                        "type": "custom:gap-card"
-                      }
-                    ]
-                  }
-                ]
+              "hold_action": {
+                "action": "none"
               }
             }
           ]
