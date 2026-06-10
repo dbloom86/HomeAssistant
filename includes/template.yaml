@@ -134,6 +134,24 @@
         "{% set this = now() %} {% set next = this.year + 1 %} {% set last = this.replace(year=next,
         day=1) %} {% set first = this.replace(day=1) %} {{(last.date() - first.date()).days}}"
 
+    - name: "Dag van de week"
+      state: >
+        {% set dagen = [
+          'Maandag', 'Dinsdag', 'Woensdag',
+          'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'
+        ] %}
+        {{ dagen[now().weekday()] }}
+
+    - name: "Datum"
+      state: >
+        {% set maanden = [
+          'januari', 'februari', 'maart', 'april',
+          'mei', 'juni', 'juli', 'augustus',
+          'september', 'oktober', 'november', 'december'
+        ] %}
+        {% set now_dt = now() %}
+        {{ now_dt.day }} {{ maanden[now_dt.month - 1] }} {{ now_dt.year }}
+
     #=======================
     # Counters
     #=======================

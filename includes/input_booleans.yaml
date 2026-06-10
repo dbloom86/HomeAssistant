@@ -29,3 +29,11 @@ standaard_scene:
 knippen_scene:
   name: Knippen sfeer
   initial: off
+
+#================================
+# Stofzuig Popup
+#================================
+
+stofzuig_popup:
+  name: Stofzuig Popup
+  initial: off

@@ -1,5 +1,5 @@
 #=====================
-# Zolder
+# Slaapkamer
 #=====================
 
   - platform: group
@@ -44,5 +44,77 @@
 
   - platform: group
     name: Lampen Badkamer
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Keuken
+#=====================
+
+  - platform: group
+    name: Lampen Keuken
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Slaapkamer Luca
+#=====================
+
+  - platform: group
+    name: Lampen Luca
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Slaapkamer Fynn
+#=====================
+
+  - platform: group
+    name: Lampen Fynn
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Gang
+#=====================
+
+  - platform: group
+    name: Lampen Gang
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Toilet
+#=====================
+
+  - platform: group
+    name: Lampen Toilet
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Overloop
+#=====================
+
+  - platform: group
+    name: Lampen Overloop
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Overloop Zolder
+#=====================
+
+  - platform: group
+    name: Lampen Overloop Zolder
+    entities:
+      - light.verlichting_douche
+
+#=====================
+# Waskamer
+#=====================
+
+  - platform: group
+    name: Lampen Waskamer
     entities:
       - light.verlichting_douche
