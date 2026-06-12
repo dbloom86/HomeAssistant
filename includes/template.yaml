@@ -3,9 +3,41 @@
 #================================
 
 #=======================
-# Binary Sensors
+# Triggers
 #=======================
 
+#=======================
+# Weather forecast
+#=======================
+
+- trigger:
+    - platform: homeassistant
+      event: start
+
+    - platform: time_pattern
+      hours: "1"
+
+    - platform: state
+      entity_id: weather.fam_bloom
+
+  action:
+    - service: weather.get_forecasts
+      target:
+        entity_id: weather.fam_bloom
+      data:
+        type: daily
+      response_variable: daily
+
+  sensor:
+    - name: Weather Forecast Daily
+      unique_id: weather_forecast_daily
+      state: "{{ now().isoformat() }}"
+      attributes:
+        forecast: "{{ daily['weather.fam_bloom'].forecast }}"
+
+#=======================
+# Binary Sensors
+#=======================
 - binary_sensor:
     #=======================
     # Supervisor

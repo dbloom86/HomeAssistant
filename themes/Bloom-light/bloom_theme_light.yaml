@@ -8,8 +8,8 @@ bloom-theme-light:
   background-image: "center / cover no-repeat fixed url('/local/Wallpapers/light.jpg')"
   lovelace-background: var(--background-image)
   primary-color: "#0066cc"
-  light-primary-color: "#2c2c2e"  # light gray (icons on left menu)
-  primary-background-color: "#e5e5ea"  # systemGray5 dark mode
+  light-primary-color: "#2c2c2e" # light gray (icons on left menu)
+  primary-background-color: "#e5e5eaff" # systemGray5 dark mode
   secondary-background-color: rgba(255, 255, 255, 0.7)
   divider-color: "#0066cc"
   accent-color: rgba(255, 159, 9, 1)
@@ -45,7 +45,7 @@ bloom-theme-light:
   primary-text-color: "#464a47"
   secondary-text-color: "#000000"
   text-primary-color: "#464a47"
-  disabled-text-color: "#232323"  # XXX: https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/2
+  disabled-text-color: "#232323" # XXX: https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/2
   text-dark-color: "#464a47"
   # Sidebar Menu
   sidebar-background-color: var(--primary-background-color)
@@ -58,9 +58,9 @@ bloom-theme-light:
   text-divider-color: var(--primary-color)
   text-divider-font-size: 25px
   text-divider-line-size: 1px
-  text-divider-font-weight: bold   # normal or bold
-  text-divider-margin-top: 0.1em       # margin on top of the row
-  text-divider-margin-bottom: 0em    # margin at the bottom of the row
+  text-divider-font-weight: bold # normal or bold
+  text-divider-margin-top: 0.1em # margin on top of the row
+  text-divider-margin-bottom: 0em # margin at the bottom of the row
   text-divider-text: "#464a47"
   text-devider-margin: 1em 0
   # States and Badges
@@ -72,7 +72,7 @@ bloom-theme-light:
   paper-slider-knob-color: "#FFF"
   paper-slider-knob-start-color: var(--paper-slider-knob-color)
   paper-slider-pin-color: var(--paper-slider-knob-color)
-  paper-slider-active-color: "#007aff"  # from Apple systemBlue dark mode
+  paper-slider-active-color: "#007aff" # from Apple systemBlue dark mode
   paper-slider-secondary-color: var(--paper-slider-knob-color)
   paper-slider-container-color: rgba(255, 255, 255, 0.5)
   paper-slider-font-color: "#000"
@@ -80,12 +80,12 @@ bloom-theme-light:
   # Labels
   label-badge-background-color: "#23232E"
   label-badge-text-color: "#F1F1F1"
-  label-badge-red: rgba(255, 159, 9, 0.7)  # from Apple systemOrange dark mode
+  label-badge-red: rgba(255, 159, 9, 0.7) # from Apple systemOrange dark mode
   # Cards
-  card-background-color: var(--secondary-background-color)  # Unused entities table background
+  card-background-color: var(--secondary-background-color) # Unused entities table background
   paper-listbox-background-color: var(--primary-background-color)
   ha-card-border-radius: 10px
-  ha-card-background: rgba(245, 245, 245, 0.4)
+  ha-card-background: rgba(245, 245, 245, 0.6)
   paper-card-background-color: var(--ha-card-background)
   ha-card-border: solid 2px var(--primary-color)
   # Banner Cards
@@ -99,14 +99,14 @@ bloom-theme-light:
   table-row-background-color: var(--primary-background-color)
   table-row-alternative-background-color: var(--secondary-background-color)
   # Switches
-  switch-checked-color: "#30d257"  # XXX: remove when https://github.com/home-assistant/home-assistant-polymer/pull/4203 is in HA
-  switch-checked-track-color: "#30d158"  # from Apple systemGreen dark mode
+  switch-checked-color: "#30d257" # XXX: remove when https://github.com/home-assistant/home-assistant-polymer/pull/4203 is in HA
+  switch-checked-track-color: "#30d158" # from Apple systemGreen dark mode
   switch-checked-button-color: "#FFF"
   # Other
-  paper-dialog-background-color: rgba(200, 200, 200, 0.8)  # e.g., background of more-info
-  paper-item-icon-color: "#333333"  # also should mini-media-player icon white (but doesn't work by itself)
+  paper-dialog-background-color: rgba(200, 200, 200, 0.8) # e.g., background of more-info
+  paper-item-icon-color: "#333333" # also should mini-media-player icon white (but doesn't work by itself)
   more-info-header-background: rgba(230, 230, 230, 0.5)
-  lumo-body-text-color: var(--primary-text-color)  # see https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/42
+  lumo-body-text-color: var(--primary-text-color) # see https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/42
   app-header-background-color: rgba(155, 155, 155, 0.8)
   markdown-code-background-color: "#d6d6d6"
   input-fill-color: rgba(0, 0, 0, 0)
