@@ -84,166 +84,174 @@ template:
       # Verbruik
       #================================
 
-      - unit_of_measurement: EUR
-        default_entity_id: sensor.waterprijs_per_dag
-        icon: mdi:currency-eur
-        name: Kosten Waterverbruik Vandaag
-        state:
-          "{% set a = states('sensor.waterverbruik_vandaag') | float %} {% set
-          b = states('input_number.waterprijs_per_liter') | float %} {% set c = states('input_number.belasting_op_leidingwater')
-          | float  %} {% set d = states('input_number.vastrecht_water') | float / 365
-          %} {{ (((a * b) + a * c) + d) | round(2) }}"
+      - name: "Kosten Waterverbruik Vandaag"
+        unique_id: waterprijs_per_dag
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_vandaag') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 365 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
-      - unit_of_measurement: EUR
-        default_entity_id: sensor.waterprijs_per_week
-        icon: mdi:currency-eur
-        name: Kosten Waterverbruik Deze Week
-        state:
-          "{% set a = states('sensor.waterverbruik_deze_week') | float %} {% set
-          b = states('input_number.waterprijs_per_liter') | float %} {% set c = states('input_number.belasting_op_leidingwater')
-          | float  %} {% set d = states('input_number.vastrecht_water') | float / 52
-          %} {{ (((a * b) + a * c) + d) | round(2) }}"
+      - name: "Kosten Waterverbruik Deze Week"
+        unique_id: waterprijs_per_week
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_deze_week') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 52 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
-      - unit_of_measurement: EUR
-        default_entity_id: sensor.waterprijs_per_maand
-        icon: mdi:currency-eur
-        name: Kosten Waterverbruik Deze Maand
-        state:
-          "{% set a = states('sensor.waterverbruik_deze_maand') | float %} {% set
-          b = states('input_number.waterprijs_per_liter') | float %} {% set c = states('input_number.belasting_op_leidingwater')
-          | float  %} {% set d = states('input_number.vastrecht_water') | float /12
-          %} {{ (((a * b) + a * c) + d) | round(2) }}"
+      - name: "Kosten Waterverbruik Deze Maand"
+        unique_id: waterprijs_per_maand
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_deze_maand') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 12 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
-      - unit_of_measurement: EUR
-        default_entity_id: sensor.waterprijs_per_kwartaal
-        icon: mdi:currency-eur
-        name: Kosten Waterverbruik Dit Kwartaal
-        state:
-          "{% set a = states('sensor.waterverbruik_dit_kwartaal') | float %} {%
-          set b = states('input_number.waterprijs_per_liter') | float %} {% set c =
-          states('input_number.belasting_op_leidingwater') | float  %} {% set d = states('input_number.vastrecht_water')
-          | float / 4 %} {{ (((a * b) + a * c) + d) | round(2) }}"
+      - name: "Kosten Waterverbruik Dit Kwartaal"
+        unique_id: waterprijs_per_kwartaal
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_dit_kwartaal') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 4 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
-      - unit_of_measurement: EUR
-        default_entity_id: sensor.waterprijs_per_jaar
-        icon: mdi:currency-eur
-        name: Kosten Waterverbruik Dit Jaar
-        state:
-          "{% set a = states('sensor.waterverbruik_dit_jaar') | float %} {% set
-          b = states('input_number.waterprijs_per_liter') | float %} {% set c = states('input_number.belasting_op_leidingwater')
-          | float  %} {% set d = states('input_number.vastrecht_water') | float  %}
-          {{ (((a * b) + a * c) + d) | round(2) }}"
+      - name: "Kosten Waterverbruik Dit Jaar"
+        unique_id: waterprijs_per_jaar
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_dit_jaar') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
         #================================
         # Verbruik geschiedenis
         #================================
 
-      - unit_of_measurement: L
-        default_entity_id: sensor.waterverbruik_gisteren
-        icon: mdi:water
-        name: Waterverbruik Gisteren
-        state: "{{ state_attr('sensor.waterverbruik_vandaag','last_period') }}"
+      - name: "Waterverbruik Gisteren"
+        unique_id: waterverbruik_gisteren
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_vandaag', 'last_period') }}"
 
-      - unit_of_measurement: L
-        default_entity_id: sensor.waterverbruik_vorige_week
-        icon: mdi:water
-        name: Waterverbruik Vorige Week
-        state: "{{ state_attr('sensor.waterverbruik_deze_week','last_period') }}"
+      - name: "Waterverbruik Vorige Week"
+        unique_id: waterverbruik_vorige_week
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_deze_week', 'last_period') }}"
 
-      - unit_of_measurement: L
-        default_entity_id: sensor.waterverbruik_vorige_maand
-        icon: mdi:water
-        name: Waterverbruik Vorige Maand
-        state: "{{ state_attr('sensor.waterverbruik_deze_maand','last_period') }}"
+      - name: "Waterverbruik Vorige Maand"
+        unique_id: waterverbruik_vorige_maand
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_deze_maand', 'last_period') }}"
 
-      - unit_of_measurement: L
-        default_entity_id: sensor.waterverbruik_vorig_jaar
-        icon: mdi:water
-        name: Waterverbruik Vorig Jaar
-        state: "{{ state_attr('sensor.waterverbruik_dit_jaar','last_period') }}"
+      - name: "Waterverbruik Vorig Jaar"
+        unique_id: waterverbruik_vorig_jaar
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_dit_jaar', 'last_period') }}"
 
         #================================
         # Verbruik
         #================================
 
-#sensor:
-#  - platform: template
-#    sensors:
-#      waterprijs_per_dag:
-#        friendly_name: "Kosten Waterverbruik Vandaag"
-#        unit_of_measurement: "EUR"
-#        icon_template: "mdi:currency-eur"
-#        value_template: >-
-#          {% set a = states('sensor.waterverbruik_vandaag') | float %}
-#          {% set b = states('input_number.waterprijs_per_liter') | float %}
-#          {% set c = states('input_number.belasting_op_leidingwater') | float  %}
-#          {% set d = states('input_number.vastrecht_water') | float / 365 %}
-#          {{ (((a * b) + a * c) + d) | round(2) }}
-#      waterprijs_per_week:
-#        friendly_name: "Kosten Waterverbruik Deze Week"
-#        unit_of_measurement: "EUR"
-#        icon_template: "mdi:currency-eur"
-#        value_template: >-
-#          {% set a = states('sensor.waterverbruik_deze_week') | float %}
-#          {% set b = states('input_number.waterprijs_per_liter') | float %}
-#          {% set c = states('input_number.belasting_op_leidingwater') | float  %}
-#          {% set d = states('input_number.vastrecht_water') | float / 52 %}
-#          {{ (((a * b) + a * c) + d) | round(2) }}
-#      waterprijs_per_maand:
-#        friendly_name: "Kosten Waterverbruik Deze Maand"
-#        unit_of_measurement: "EUR"
-#        icon_template: "mdi:currency-eur"
-#        value_template: >-
-#          {% set a = states('sensor.waterverbruik_deze_maand') | float %}
-#          {% set b = states('input_number.waterprijs_per_liter') | float %}
-#          {% set c = states('input_number.belasting_op_leidingwater') | float  %}
-#          {% set d = states('input_number.vastrecht_water') | float /12 %}
-#          {{ (((a * b) + a * c) + d) | round(2) }}
-#      waterprijs_per_kwartaal:
-#        friendly_name: "Kosten Waterverbruik Dit Kwartaal"
-#        unit_of_measurement: "EUR"
-#        icon_template: "mdi:currency-eur"
-#        value_template: >-
-#          {% set a = states('sensor.waterverbruik_dit_kwartaal') | float %}
-#          {% set b = states('input_number.waterprijs_per_liter') | float %}
-#          {% set c = states('input_number.belasting_op_leidingwater') | float  %}
-#          {% set d = states('input_number.vastrecht_water') | float / 4 %}
-#          {{ (((a * b) + a * c) + d) | round(2) }}
-#      waterprijs_per_jaar:
-#        friendly_name: "Kosten Waterverbruik Dit Jaar"
-#        unit_of_measurement: "EUR"
-#        icon_template: "mdi:currency-eur"
-#        value_template: >-
-#          {% set a = states('sensor.waterverbruik_dit_jaar') | float %}
-#          {% set b = states('input_number.waterprijs_per_liter') | float %}
-#          {% set c = states('input_number.belasting_op_leidingwater') | float  %}
-#          {% set d = states('input_number.vastrecht_water') | float  %}
-#          {{ (((a * b) + a * c) + d) | round(2) }}
+      - name: "Kosten Waterverbruik Vandaag"
+        unique_id: kosten_waterverbruik_vandaag
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_vandaag') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 365 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
-#================================
-# Sensors Verbruik geschiedenis
-#================================
+      - name: "Kosten Waterverbruik Deze Week"
+        unique_id: waterprijs_per_week
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_deze_week') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 52 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
 
-#      waterverbruik_gisteren:
-#        friendly_name: Waterverbruik Gisteren
-#        unit_of_measurement: L
-#        icon_template: "mdi:water"
-#        value_template: "{{ state_attr('sensor.waterverbruik_vandaag','last_period') }}"
-#      waterverbruik_vorige_week:
-#        friendly_name: Waterverbruik Vorige Week
-#        unit_of_measurement: L
-#        icon_template: "mdi:water"
-#        value_template: "{{ state_attr('sensor.waterverbruik_deze_week','last_period') }}"
-#      waterverbruik_vorige_maand:
-#        friendly_name: Waterverbruik Vorige Maand
-#        unit_of_measurement: L
-#        icon_template: "mdi:water"
-#        value_template: "{{ state_attr('sensor.waterverbruik_deze_maand','last_period') }}"
-#      waterverbruik_vorig_jaar:
-#        friendly_name: Waterverbruik Vorig Jaar
-#        unit_of_measurement: L
-#        icon_template: "mdi:water"
-#        value_template: "{{ state_attr('sensor.waterverbruik_dit_jaar','last_period') }}"
+      - name: "Kosten Waterverbruik Deze Maand"
+        unique_id: waterprijs_per_maand
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_deze_maand') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 12 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
+
+      - name: "Kosten Waterverbruik Dit Kwartaal"
+        unique_id: waterprijs_per_kwartaal
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_dit_kwartaal') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) / 4 %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
+
+      - name: "Kosten Waterverbruik Dit Jaar"
+        unique_id: waterprijs_per_jaar
+        unit_of_measurement: "EUR"
+        icon: "mdi:currency-eur"
+        state: >-
+          {% set a = states('sensor.waterverbruik_dit_jaar') | float(default=0) %}
+          {% set b = states('input_number.waterprijs_per_liter') | float(default=0) %}
+          {% set c = states('input_number.water_belasting') | float(default=0) %}
+          {% set d = states('input_number.water_vastrecht') | float(default=0) %}
+          {{ (((a * b) + a * c) + d) | round(2) }}
+
+      #================================
+      # Sensors Verbruik geschiedenis
+      #================================
+
+      - name: "Waterverbruik Gisteren"
+        unique_id: waterverbruik_gisteren
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_vandaag', 'last_period') }}"
+
+      - name: "Waterverbruik Vorige Week"
+        unique_id: waterverbruik_vorige_week
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_deze_week', 'last_period') }}"
+
+      - name: "Waterverbruik Vorige Maand"
+        unique_id: waterverbruik_vorige_maand
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_deze_maand', 'last_period') }}"
+      - name: "Waterverbruik Vorig Jaar"
+        unique_id: waterverbruik_vorig_jaar
+        unit_of_measurement: "L"
+        icon: "mdi:water"
+        state: "{{ state_attr('sensor.waterverbruik_dit_jaar', 'last_period') }}"
 
 #================================
 # Helpers
@@ -252,24 +260,24 @@ template:
 input_number:
   water_belasting:
     name: Water - Belasting
-    min: 0.000416
-    max: 1
+    min: 0.000000
+    max: 1.000000
     step: 0.000001
     unit_of_measurement: €/Liter
     icon: mdi:currency-eur
 
   waterprijs_per_liter:
     name: Water - Prijs per liter
-    min: 0.00085
-    max: 1
+    min: 0.000000
+    max: 1.000000
     step: 0.000001
     unit_of_measurement: €/Liter
     icon: mdi:currency-eur
 
   water_vastrecht:
     name: Water - Vastrecht
-    min: 54.50
-    max: 100
+    min: 0.00
+    max: 100.00
     step: 0.01
     unit_of_measurement: €/Jaar
     icon: mdi:currency-eur
