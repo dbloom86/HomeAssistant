@@ -41,7 +41,7 @@ mqtt:
     - name: "connectix_watermeter_totaal"
       unique_id: watermeter_smart_gateways_current_value
       state_topic: "homeassistant/watermeter/reading/current_value"
-      unit_of_measurement: "L"
+      unit_of_measurement: "m³"
       icon: mdi:water
       force_update: true
       state_class: total_increasing
@@ -80,6 +80,12 @@ mqtt:
 
 template:
   - sensor:
+      - name: "Watermeter IP Address"
+        unique_id: watermeter_ip_address
+        icon: mdi:IP
+        state: >-
+          {{ states['device_tracker.smartgatewayswatermet'].attributes.ip }}
+
       #================================
       # Verbruik
       #================================
@@ -260,17 +266,17 @@ template:
 input_number:
   water_belasting:
     name: Water - Belasting
-    min: 0.000000
-    max: 1.000000
-    step: 0.000001
+    min: 0.000
+    max: 1.000
+    step: 0.001
     unit_of_measurement: €/Liter
     icon: mdi:currency-eur
 
   waterprijs_per_liter:
     name: Water - Prijs per liter
-    min: 0.000000
-    max: 1.000000
-    step: 0.000001
+    min: 0.000
+    max: 3.000
+    step: 0.001
     unit_of_measurement: €/Liter
     icon: mdi:currency-eur
 
