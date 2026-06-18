@@ -323,7 +323,7 @@
                     "rows": 1
                   },
                   "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
                   }
                 },
                 {
@@ -527,6 +527,96 @@
                       }
                     ],
                     "exclude": []
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "open_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_on",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "close_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_off",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Scenes",
+              "icon": "mdi:palette-outline",
+              "hash": "#scenes",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Standaard",
+                  "icon": "mdi:standard-definition",
+                  "features_position": "bottom",
+                  "entity": "input_boolean.standaard_scene",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "color": "green",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Knippen",
+                  "icon": "mdi:scissors-cutting",
+                  "features_position": "bottom",
+                  "entity": "input_boolean.knippen_scene",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Romantisch",
+                  "icon": "mdi:heart-multiple",
+                  "features_position": "bottom",
+                  "entity": "input_boolean.romantic_scene",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "color": "red",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
                   }
                 }
               ],
@@ -982,96 +1072,6 @@
                   }
                 }
               }
-            },
-            {
-              "type": "custom:bubble-card",
-              "card_type": "pop-up",
-              "name": "Scenes",
-              "icon": "mdi:palette-outline",
-              "hash": "#scenes",
-              "cards": [
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Standaard",
-                  "icon": "mdi:standard-definition",
-                  "features_position": "bottom",
-                  "entity": "input_boolean.standaard_scene",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "grid_options": {
-                    "columns": "full"
-                  },
-                  "color": "green",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Knippen",
-                  "icon": "mdi:scissors-cutting",
-                  "features_position": "bottom",
-                  "entity": "input_boolean.knippen_scene",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "grid_options": {
-                    "columns": "full"
-                  },
-                  "color": "orange",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Romantisch",
-                  "icon": "mdi:heart-multiple",
-                  "features_position": "bottom",
-                  "entity": "input_boolean.romantic_scene",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "grid_options": {
-                    "columns": "full"
-                  },
-                  "color": "red",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                }
-              ],
-              "sub_button": {
-                "main": [],
-                "bottom": []
-              },
-              "show_header": true,
-              "show_close_button": true,
-              "show_previous_button": false,
-              "show_icon": true,
-              "show_name": true,
-              "open_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_on",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "close_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_off",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "button_type": "name",
-              "popup_mode": "adaptive-dialog",
-              "with_bottom_offset": true,
-              "card_layout": "large",
-              "bg_color": "var(--ha-card-background)",
-              "bg_opacity": "50",
-              "hide_backdrop": false
             },
             {
               "type": "horizontal-stack",
@@ -1842,7 +1842,7 @@
                     {
                       "type": "template",
                       "icon": "mdi:home",
-                      "icon_color": "{{ 'var(--disabled-text-color)' if is_state('input_boolean.stofzuig_popup', 'on') else 'blue' }}",
+                      "icon_color": "{{ 'var(--disabled-text-color)' if is_state('input_boolean.stofzuig_popup', 'on') else\n'blue' }}",
                       "tap_action": {
                         "action": "navigate",
                         "navigation_path": "/lovelace-mobile/home_mobile"
@@ -1851,14 +1851,14 @@
                     {
                       "type": "template",
                       "icon": "mdi:robot-vacuum",
-                      "icon_color": "{{ 'blue' if is_state('input_boolean.stofzuig_popup', 'on') else 'var(--disabled-text-color)' }}",
+                      "icon_color": "{{ 'blue' if is_state('input_boolean.stofzuig_popup', 'on') else\n'var(--disabled-text-color)' }}",
                       "tap_action": {
                         "action": "navigate",
                         "navigation_path": "#vacuum"
                       }
                     },
                     {
-                      "type": "action",
+                      "type": "template",
                       "icon": "mdi:server",
                       "icon_color": "var(--disabled-text-color)",
                       "tap_action": {
@@ -1909,7 +1909,7 @@
                 }
               ],
               "card_mod": {
-                "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n\n  padding: 12px 24px !important;\n\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n\n  width: calc(100% - 40px);\n  max-width: 420px;\n\n  z-index: 999;\n\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
+                "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n  padding: 12px 24px !important;\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: calc(100% - 40px);\n  max-width: 420px;\n  z-index: 999;\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
               }
             }
           ]
@@ -2034,6 +2034,112 @@
                 "target": {
                   "entity_id": "input_boolean.stofzuig_popup"
                 }
+              },
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "System",
+              "icon": "mdi:server-network",
+              "hash": "#system",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "icon": "mdi:home-assistant",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.popup_navigatie_reset",
+                    "data": {
+                      "doel_url": "/lovelace-mobile/system"
+                    }
+                  },
+                  "primary": "Home Assistant",
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "\nha-card {\n\n  border-radius: 40px !important;\n\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "icon": "mdi:devices",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.popup_navigatie_reset",
+                    "data": {
+                      "doel_url": "/lovelace-mobile/devices"
+                    },
+                    "target": {}
+                  },
+                  "primary": "Devices",
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "\nha-card {\n\n  border-radius: 40px !important;\n\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "icon": "mdi:network-outline",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "script.popup_navigatie_reset",
+                    "data": {
+                      "doel_url": "/lovelace-mobile/netwerk"
+                    },
+                    "target": {}
+                  },
+                  "primary": "Netwerk",
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "\nha-card {\n\n  border-radius: 40px !important;\n\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "open_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_on",
+                "target": {
+                  "entity_id": "input_boolean.system_popup"
+                },
+                "data": {}
+              },
+              "close_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_off",
+                "target": {
+                  "entity_id": "input_boolean.system_popup"
+                },
+                "data": {}
               },
               "button_type": "name",
               "popup_mode": "adaptive-dialog",
@@ -2281,22 +2387,22 @@
             {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 40px;\n}\n"
+                "style": "\nha-card {\n\n  background-color: var(--ha-card-background);\n\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n\n  border: 1px solid var(--primary-color);\n\n  border-radius: 40px;\n\n}\n"
               },
               "cards": [
                 {
                   "type": "entities",
                   "card_mod": {
                     "style": {
-                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
+                      "hui-divider-row$": "\ndiv {\n\n  margin-left: 10px !important;\n\n  margin-right: 10px !important;\n\n}\n",
+                      ".": "\nha-card {\n\n  --mush-title-padding: 0px 10px 0px;\n\n  --mush-subtitle-font-size: 15px;\n\n  background: none;\n\n}  \n"
                     }
                   },
                   "entities": [
                     {
                       "type": "custom:mushroom-title-card",
                       "title": "Apparaat Updates",
-                      "subtitle": "{# Telt live alle openstaande updates voor ZHA, Z-Wave en Shelly samen #} {% set ns = namespace(count=0) %} {% for s in states.update if is_state(s.entity_id, 'on') %}\n  {% if 'shelly' in s.entity_id or 'zha' in s.entity_id or 'zwave' in s.entity_id %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
+                      "subtitle": "\n{# Telt live alle openstaande updates voor ZHA, Z-Wave en Shelly samen\n#} {% set ns = namespace(count=0) %} {% for s in states.update if\nis_state(s.entity_id, 'on') %}\n\n  {% if 'shelly' in s.entity_id or 'zha' in s.entity_id or 'zwave' in s.entity_id %}\n\n    {% set ns.count = ns.count + 1 %}\n\n  {% endif %}\n\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{%\nelse %}Updates beschikbaar{% endif %}"
                     },
                     {
                       "type": "divider"
@@ -2308,7 +2414,7 @@
                   "card": {
                     "type": "entities",
                     "card_mod": {
-                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 350px;\n    overflow-y: scroll;\n}\n"
+                      "style": "\nha-card {\n\n  border-style: none;\n\n  background: none;\n\n}\n\ndiv.card-content {\n\n  padding: 15px;\n\n}\n\n.card-content {\n\n    max-height: 350px;\n\n    overflow-y: scroll;\n\n}\n"
                     }
                   },
                   "filter": {
@@ -2436,822 +2542,6 @@
               ],
               "card_mod": {
                 "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n\n  padding: 12px 24px !important;\n\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n\n  width: calc(100% - 40px);\n  max-width: 420px;\n\n  z-index: 999;\n\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
-              }
-            }
-          ]
-        },
-        {
-          "title": "System Mobile",
-          "path": "system_mobile",
-          "icon": "mdi:server",
-          "visible": [
-            {
-              "user": "edf6650cd84b44ba853cfd5ba02fa72c"
-            },
-            {
-              "user": "914ff3c93def4ff6a59b7eb6296ef2d3"
-            },
-            {
-              "user": "13dccb69229d47919faec8fa377f33c9"
-            }
-          ],
-          "badges": [],
-          "cards": [
-            {
-              "type": "custom:button-card",
-              "color_type": "label-card",
-              "color": "var(--ha-card-background)",
-              "name": "Home",
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/lovelace-mobile/mobile"
-              },
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "custom:banner-card",
-              "heading": "🖥 System",
-              "entities": null,
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.bloom_data_safety",
-                  "name": "Bloom-Data Safety",
-                  "aspect_ratio": "3/1",
-                  "state": [
-                    {
-                      "value": "Unsafe",
-                      "icon": "mdi:alert",
-                      "color": "#ff4d4d"
-                    },
-                    {
-                      "value": "Safe",
-                      "icon": "mdi:shield-check",
-                      "color": "#00e64d"
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card {\n  box-shadow: none;\n  background: none;\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.cert_expiry_days_bloom_data",
-                  "name": "Bloom-Data Certificate",
-                  "aspect_ratio": "3/1",
-                  "state": [
-                    {
-                      "value": "expired",
-                      "icon": "mdi:alert",
-                      "color": "#ff4d4d"
-                    },
-                    {
-                      "operator": "default",
-                      "icon": "mdi:shield-check",
-                      "color": "#00e64d"
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card {\n  box-shadow: none;\n  background: none;\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.bloom_data_safety_disk_1",
-                  "name": "Disk 1",
-                  "aspect_ratio": "2/1",
-                  "styles": {
-                    "card": [
-                      {
-                        "font-size": "15px"
-                      }
-                    ]
-                  },
-                  "state": [
-                    {
-                      "value": "Unsafe",
-                      "icon": "mdi:alert",
-                      "color": "#ff4d4d"
-                    },
-                    {
-                      "value": "Safe",
-                      "icon": "mdi:shield-check",
-                      "color": "#00e64d"
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.bloom_data_safety_disk_2",
-                  "name": "Disk 2",
-                  "aspect_ratio": "2/1",
-                  "styles": {
-                    "card": [
-                      {
-                        "font-size": "15px"
-                      }
-                    ]
-                  },
-                  "state": [
-                    {
-                      "value": "Unsafe",
-                      "icon": "mdi:alert",
-                      "color": "#ff4d4d"
-                    },
-                    {
-                      "value": "Safe",
-                      "icon": "mdi:shield-check",
-                      "color": "#00e64d"
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.bloom_data_safety_disk_3",
-                  "name": "Disk 3",
-                  "aspect_ratio": "2/1",
-                  "styles": {
-                    "card": [
-                      {
-                        "font-size": "15px"
-                      }
-                    ]
-                  },
-                  "state": [
-                    {
-                      "value": "Unsafe",
-                      "icon": "mdi:alert",
-                      "color": "#ff4d4d"
-                    },
-                    {
-                      "value": "Safe",
-                      "icon": "mdi:shield-check",
-                      "color": "#00e64d"
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.bloom_data_safety_disk_4",
-                  "name": "Disk 4",
-                  "aspect_ratio": "2/1",
-                  "styles": {
-                    "card": [
-                      {
-                        "font-size": "15px"
-                      }
-                    ]
-                  },
-                  "state": [
-                    {
-                      "value": "Unsafe",
-                      "icon": "mdi:alert",
-                      "color": "#ff4d4d"
-                    },
-                    {
-                      "value": "Safe",
-                      "icon": "mdi:shield-check",
-                      "color": "#00e64d"
-                    }
-                  ],
-                  "card_mod": {
-                    "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "entities",
-              "entities": [
-                {
-                  "entity": "sensor.outdated_shelly_devices",
-                  "name": "Shelly Devices Needing Upgrade"
-                },
-                {
-                  "type": "custom:auto-entities",
-                  "card": {
-                    "type": "entities",
-                    "show_header_toggle": false,
-                    "card_mod": {
-                      "style": {
-                        ".": "#states > * {\n  margin: -1px -15px !important;\n}\nha-card {\n  height: 100%;\n  box-shadow: none;\n  background-color: rgba(255, 255, 255, 0);\n  background: none;\n  border: none;\n}\n"
-                      }
-                    }
-                  },
-                  "filter": {
-                    "include": [
-                      {
-                        "entity_id": "switch.shelly*firmware*"
-                      }
-                    ]
-                  },
-                  "sort": "entity_id"
-                }
-              ],
-              "show_header_toggle": false,
-              "card_mod": {
-                "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "custom:flex-table-card",
-              "strict": true,
-              "sort_by": "name+",
-              "entities": {
-                "include": "sensor.docker*state"
-              },
-              "columns": [
-                {
-                  "name": "Container",
-                  "data": "name"
-                },
-                {
-                  "name": "State",
-                  "data": "state"
-                }
-              ],
-              "align": "left",
-              "css": {
-                "tbody tr:nth-child(even)": "background-color: rgb(255,255,255,0);",
-                "tbody tr:nth-child(odd)": "background-color: rgb(217,217,217,0.3);",
-                "thead th": "background-color: rgb(217,217,217,0.7)"
-              },
-              "card_mod": {
-                "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "entities",
-              "entities": [
-                {
-                  "entity": "input_select.pihole_time",
-                  "name": "Disable Bloomhole Time (seconds)"
-                }
-              ],
-              "show_header_toggle": false,
-              "card_mod": {
-                "style": "ha-card {\n  box-shadow: none;\n  border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "custom:button-card",
-              "name": "Settings",
-              "icon": "mdi:cog",
-              "aspect_ratio": "3/1",
-              "show_label": true,
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/config/dashboard"
-              },
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            }
-          ]
-        },
-        {
-          "title": "home security",
-          "path": "home-security",
-          "icon": "mdi:security",
-          "visible": [
-            {
-              "user": "edf6650cd84b44ba853cfd5ba02fa72c"
-            },
-            {
-              "user": "914ff3c93def4ff6a59b7eb6296ef2d3"
-            },
-            {
-              "user": "13dccb69229d47919faec8fa377f33c9"
-            }
-          ],
-          "badges": [],
-          "cards": [
-            {
-              "type": "custom:button-card",
-              "color_type": "label-card",
-              "color": "var(--ha-card-background)",
-              "name": "Home",
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/lovelace-mobile/mobile"
-              },
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "custom:banner-card",
-              "heading": "🛡 Security",
-              "entities": null,
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "horizontal-stack",
-              "cards": [
-                {
-                  "type": "custom:button-card",
-                  "entity": "sensor.carbon_monoxide_sensor_carbon_monoxide_co_level",
-                  "aspect_ratio": "1/1",
-                  "name": "CO level",
-                  "entity_picture": "/local/Custom_Icons/co-sensor-ico.png",
-                  "size": "50%",
-                  "show_entity_picture": true,
-                  "styles": {
-                    "card": [
-                      {
-                        "background-color": "var(--ha-card-background)"
-                      }
-                    ],
-                    "grid": [
-                      {
-                        "grid-template-areas": "\"i i verbruik\" \"n n n\""
-                      },
-                      {
-                        "grid-template-columns": "50% 25% 25%"
-                      },
-                      {
-                        "grid-template-rows": "85% 15%"
-                      }
-                    ],
-                    "name": [
-                      {
-                        "justify-self": "center"
-                      },
-                      {
-                        "font-size": "15px"
-                      },
-                      {
-                        "align-items": "middle"
-                      }
-                    ],
-                    "img_cell": [
-                      {
-                        "justify-content": "start"
-                      },
-                      {
-                        "align-items": "middle"
-                      },
-                      {
-                        "grid-column-start": 1
-                      },
-                      {
-                        "grid-column-end": 4
-                      }
-                    ],
-                    "custom_fields": {
-                      "verbruik": [
-                        {
-                          "align-self": "center"
-                        },
-                        {
-                          "justify-self": "end"
-                        },
-                        {
-                          "font-size": "12px"
-                        },
-                        {
-                          "padding-right": "10px"
-                        },
-                        {
-                          "paddin-top": "50px"
-                        }
-                      ]
-                    }
-                  },
-                  "custom_fields": {
-                    "verbruik": "[[[\n  return `<span><span style=\"color: var(--text-color-sensor);\">${states['sensor.carbon_monoxide_sensor_carbon_monoxide_co_level'].state} ppm</span></span>`\n]]]\n"
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "entity": "binary_sensor.carbon_monoxide_sensor_co_alarm_carbon_monoxide_detected",
-                  "aspect_ratio": "1/1",
-                  "name": "CO Alert",
-                  "size": "50%",
-                  "show_entity_picture": true,
-                  "styles": {
-                    "card": [
-                      {
-                        "background-color": "var(--ha-card-background)"
-                      }
-                    ],
-                    "grid": [
-                      {
-                        "grid-template-areas": "\"i i verbruik\" \"n n n\""
-                      },
-                      {
-                        "grid-template-columns": "50% 25% 25%"
-                      },
-                      {
-                        "grid-template-rows": "85% 15%"
-                      }
-                    ],
-                    "name": [
-                      {
-                        "justify-self": "center"
-                      },
-                      {
-                        "font-size": "15px"
-                      },
-                      {
-                        "align-items": "middle"
-                      }
-                    ],
-                    "img_cell": [
-                      {
-                        "justify-content": "start"
-                      },
-                      {
-                        "align-items": "middle"
-                      },
-                      {
-                        "grid-column-start": 1
-                      },
-                      {
-                        "grid-column-end": 4
-                      }
-                    ],
-                    "custom_fields": {
-                      "verbruik": [
-                        {
-                          "align-self": "center"
-                        },
-                        {
-                          "justify-self": "end"
-                        },
-                        {
-                          "font-size": "12px"
-                        },
-                        {
-                          "padding-right": "10px"
-                        },
-                        {
-                          "paddin-top": "50px"
-                        }
-                      ]
-                    }
-                  },
-                  "state": [
-                    {
-                      "value": "off",
-                      "entity_picture": "/local/Custom_Icons/shield-ok-ico.png"
-                    },
-                    {
-                      "value": "on",
-                      "entity_picture": "/local/Custom_Icons/co-alarm-ico.png",
-                      "styles": {
-                        "card": [
-                          {
-                            "animation": "blink 2s ease infinite"
-                          }
-                        ]
-                      }
-                    }
-                  ],
-                  "custom_fields": {
-                    "verbruik": "[[[\n  return `<span><span style=\"color: var(--text-color-sensor);\">${states['sensor.co_alarm'].state}</span></span>`\n]]]\n"
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:gap-card"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Schoonmaken",
-          "path": "schoonmaken",
-          "icon": "mdi:robot-vacuum",
-          "badges": [],
-          "cards": [
-            {
-              "type": "custom:button-card",
-              "color_type": "label-card",
-              "color": "var(--ha-card-background)",
-              "name": "Home",
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/lovelace-mobile/mobile"
-              },
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "custom:button-card",
-              "aspect_ratio": "6/1",
-              "entity": "automation.vacuum_kitchen_and_living",
-              "name": "Automatisch Stofzuigen",
-              "entity_picture": "/local/Custom_Icons/miep.png",
-              "size": "20%",
-              "layout": "icon_name_state",
-              "show_state": true,
-              "show_entity_picture": true,
-              "styles": {
-                "card": [
-                  {
-                    "background-color": "var(--ha-card-background)"
-                  }
-                ],
-                "name": [
-                  {
-                    "justify-self": "start"
-                  },
-                  {
-                    "font-size": "15px"
-                  },
-                  {
-                    "align-items": "middle"
-                  },
-                  {
-                    "margin-left": "-15%"
-                  }
-                ],
-                "entity_picture": [
-                  {
-                    "margin-left": "-20%"
-                  }
-                ]
-              },
-              "state": [
-                {
-                  "value": "off",
-                  "styles": {
-                    "card": [
-                      {
-                        "filter": "opacity(50%)"
-                      }
-                    ],
-                    "icon": [
-                      {
-                        "filter": "grayscale(100%)"
-                      }
-                    ]
-                  }
-                },
-                {
-                  "value": "on",
-                  "styles": null
-                }
-              ],
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
-            },
-            {
-              "type": "custom:layout-card",
-              "cards": [
-                {
-                  "type": "picture-elements",
-                  "image": "/local/Pictures/Robomiep.jpg",
-                  "elements": [
-                    {
-                      "type": "state-label",
-                      "entity": "vacuum.roborock_s6",
-                      "attribute": "friendly_name",
-                      "style": {
-                        "top": "15%",
-                        "left": "49%",
-                        "font-size": "1.3vw",
-                        "color": "white",
-                        "font-weight": "bold"
-                      }
-                    },
-                    {
-                      "type": "state-icon",
-                      "entity": "vacuum.roborock_s6",
-                      "style": {
-                        "transform": "translate(0,0)",
-                        "top": "20%",
-                        "left": "5%",
-                        "--paper-item-icon-color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "vacuum.roborock_s6",
-                      "style": {
-                        "transform": "translate(0,0)",
-                        "top": "20%",
-                        "left": "12%",
-                        "font-size": "1.0vw",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-icon",
-                      "entity": "sensor.roborock_s6_battery",
-                      "icon": "mdi:battery-charging-100",
-                      "state_color": false,
-                      "style": {
-                        "transform": "translate(0,0)",
-                        "top": "35%",
-                        "left": "5%",
-                        "--paper-item-icon-color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "sensor.roborock_s6_battery",
-                      "style": {
-                        "transform": "translate(0,0)",
-                        "top": "35%",
-                        "left": "12%",
-                        "font-size": "1.0vw",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-icon",
-                      "entity": "vacuum.roborock_s6",
-                      "attribute": "fan_speed",
-                      "icon": "mdi:fan",
-                      "style": {
-                        "transform": "translate(0,0)",
-                        "top": "50%",
-                        "left": "5%",
-                        "--paper-item-icon-color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "vacuum.roborock_s6",
-                      "attribute": "fan_speed",
-                      "style": {
-                        "transform": "translate(0,0)",
-                        "top": "50%",
-                        "left": "12%",
-                        "font-size": "1.0vw",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "sensor.miep_main_brush_left",
-                      "prefix": "Main Brush: ",
-                      "suffix": " h",
-                      "style": {
-                        "position": "absolute",
-                        "transform": "translate(0,0)",
-                        "top": "17%",
-                        "right": "5%",
-                        "font-size": "1.0vm",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "sensor.miep_side_brush_left",
-                      "prefix": "Side Brush: ",
-                      "suffix": " h",
-                      "style": {
-                        "position": "absolute",
-                        "transform": "translate(0,0)",
-                        "top": "28%",
-                        "right": "5%",
-                        "font-size": "1.0vm",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "sensor.miep_filter_left",
-                      "prefix": "Filter: ",
-                      "suffix": " h",
-                      "style": {
-                        "position": "absolute",
-                        "transform": "translate(0,0)",
-                        "top": "39%",
-                        "right": "5%",
-                        "font-size": "1.0vm",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-label",
-                      "entity": "sensor.miep_dirty_sensorst",
-                      "prefix": "Sensor: ",
-                      "suffix": " h",
-                      "style": {
-                        "position": "absolute",
-                        "transform": "translate(0,0)",
-                        "top": "50%",
-                        "right": "5%",
-                        "font-size": "1.0vm",
-                        "color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-icon",
-                      "entity": "script.vacuum_kitchen_living",
-                      "title": "Start",
-                      "icon": "mdi:play",
-                      "tap_action": {
-                        "action": "call-service",
-                        "service": "vacuum.start",
-                        "target": {
-                          "device_id": [
-                            "122a8a65b1a8e6870391ff4dd677c276"
-                          ]
-                        }
-                      },
-                      "style": {
-                        "top": "80%",
-                        "left": "20%",
-                        "--paper-item-icon-color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-icon",
-                      "entity": "script.vacuum_kitchen_living",
-                      "title": "Pause",
-                      "icon": "mdi:pause",
-                      "tap_action": {
-                        "action": "call-service",
-                        "service": "vacuum.pause",
-                        "target": {
-                          "device_id": [
-                            "122a8a65b1a8e6870391ff4dd677c276"
-                          ]
-                        }
-                      },
-                      "style": {
-                        "top": "80%",
-                        "left": "50%",
-                        "--paper-item-icon-color": "white"
-                      }
-                    },
-                    {
-                      "type": "state-icon",
-                      "entity": "script.miep_return_to_dock",
-                      "title": "Dock",
-                      "icon": "mdi:home-map-marker",
-                      "tap_action": {
-                        "action": "call-service",
-                        "service": "vacuum.return_to_base",
-                        "target": {
-                          "device_id": [
-                            "122a8a65b1a8e6870391ff4dd677c276"
-                          ]
-                        }
-                      },
-                      "style": {
-                        "top": "80%",
-                        "left": "80%",
-                        "--paper-item-icon-color": "white"
-                      }
-                    }
-                  ]
-                }
-              ],
-              "card_mod": {
-                "style": "ha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  font-size: 12px !important;\n}\n"
-              }
-            },
-            {
-              "show_state": false,
-              "show_name": true,
-              "camera_view": "auto",
-              "fit_mode": "cover",
-              "type": "picture-entity",
-              "entity": "image.miep_woonkamer_en_keuken",
-              "name": "Woonkamer en Keuken",
-              "tap_action": {
-                "action": "none"
-              },
-              "hold_action": {
-                "action": "none"
               }
             }
           ]

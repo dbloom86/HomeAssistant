@@ -110,3 +110,4 @@ entities:
   - sensor.toon_p1_power_prod_cnt_low_2_compensation
   - sensor.toon_p1_power_use_cnt_high_2_cost
   - sensor.watermeter_totaal
+  - sensor.watermeter_totaal_cost

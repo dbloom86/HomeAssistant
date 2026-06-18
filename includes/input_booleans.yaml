@@ -31,9 +31,13 @@ knippen_scene:
   initial: off
 
 #================================
-# Stofzuig Popup
+# Popups
 #================================
 
 stofzuig_popup:
   name: Stofzuig Popup
+  initial: off
+
+system_popup:
+  name: System Popup
   initial: off

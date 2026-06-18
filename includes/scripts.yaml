@@ -1,0 +1,24 @@
+#=================================
+# Popup navigatie reset
+#=================================
+
+popup_navigatie_reset:
+  alias: popup_navigatie_reset
+  sequence:
+    - action: input_boolean.turn_off
+      target:
+        entity_id:
+          - input_boolean.stofzuig_popup
+          - input_boolean.system_popup
+      data: {}
+    - action: browser_mod.navigate
+      data:
+        path: "{{ doel_url }}"
+  description: Zet popups uit en navigeert daarna veilig door
+  fields:
+    doel_url:
+      name: Doel URL
+      description: De pagina waar je naartoe wilt navigeren
+      required: true
+      selector:
+        text: {}
