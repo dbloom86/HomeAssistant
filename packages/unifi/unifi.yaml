@@ -23,33 +23,26 @@ template:
       - unit_of_measurement: "%"
         default_entity_id: sensor.ap_woonkamer_ram_usage
         name: AP Woonkamer RAM usage
-        state:
-          "{{ (((states.sensor.ap_woonkamer_total_memory.state | float) - (states.sensor.ap_woonkamer_free_memory.state
-          | float)) / (states.sensor.ap_woonkamer_total_memory.state | float ) * 100)
-          | round(0) }}"
+        state: >-
+          {% set total = states('sensor.ap_woonkamer_total_memory') | float(0) %}
+          {% set free = states('sensor.ap_woonkamer_free_memory') | float(0) %}
+          {% if total > 0 %}
+            {{ ((total - free) / total * 100) | round(0) }}
+          {% else %}
+            0
+          {% endif %}
 
       - unit_of_measurement: "%"
         default_entity_id: sensor.ap_zolder_ram_usage
         name: AP Zolder RAM usage
-        state:
-          "{{ (((states.sensor.ap_zolder_total_memory.state | float) - (states.sensor.ap_zolder_free_memory.state
-          | float)) / (states.sensor.ap_zolder_total_memory.state | float ) * 100) | round(0)
-          }}"
-
-      - unit_of_measurement: "%"
-        default_entity_id: sensor.usg_ram_usage
-        name: USG RAM usage
-        state:
-          "{{ (((states.sensor.usg_total_memory.state | float) - (states.sensor.usg_free_memory.state
-          | float)) / (states.sensor.usg_total_memory.state | float ) * 100) | round(0)
-          }}"
-
-      - unit_of_measurement: "%"
-        default_entity_id: sensor.usg_cpu_usage
-        name: USG CPU usage
-        state:
-          "{{ (((states.sensor.usg_cpu1_usage.state | float) + (states.sensor.usg_cpu2_usage.state
-          | float)) / 2) | round(0) }}"
+        state: >-
+          {% set total = states('sensor.ap_zolder_total_memory') | float(0) %}
+          {% set free = states('sensor.ap_zolder_free_memory') | float(0) %}
+          {% if total > 0 %}
+            {{ ((total - free) / total * 100) | round(0) }}
+          {% else %}
+            0
+          {% endif %}
 
     #================================
     # Sensors

@@ -58,38 +58,25 @@ template:
       - unit_of_measurement: kB/s
         default_entity_id: sensor.docker_network_up
         name: Docker Network Up
-        state:
-          "{{ (states.sensor.docker_bazarr_network_speed_up.state | float) + (states.sensor.docker_deluge_network_speed_up.state
-          | float) + (states.sensor.docker_dockerproxy_network_speed_up.state | float)
-          + (states.sensor.docker_grafana_network_speed_up.state | float) + (states.sensor.docker_ha_influxdb_network_speed_up.state
-          | float) + (states.sensor.docker_harepository_network_speed_up.state | float)
-          + (states.sensor.docker_jackett_network_speed_up.state | float) + (states.sensor.docker_phpmyadmin_network_speed_up.state
-          | float) + (states.sensor.docker_portainer_network_speed_up.state | float) +
-          (states.sensor.docker_radarr_network_speed_up.state | float) + (states.sensor.docker_watchtower_network_speed_up.state
-          | float) + (states.sensor.docker_wordpress_network_speed_up.state | float) +
-          (states.sensor.docker_wordpressdb_network_speed_up.state | float) + (states.sensor.docker_uptime_kuma_network_speed_up.state
-          | float) + (states.sensor.docker_zwavejs2mqtt_network_speed_up.state | float)
-          | round(0) }}"
+        state: >-
+          {{ states.sensor 
+            | selectattr('entity_id', 'search', '^sensor\.docker_.*_network_speed_up$')
+            | rejectattr('entity_id', 'eq', 'sensor.docker_network_up') 
+            | map(attribute='state') | map('float', 0) | sum | round(0) }}
 
       - unit_of_measurement: kB/s
         default_entity_id: sensor.docker_network_down
         name: Docker Network Down
-        state:
-          "{{ (states.sensor.docker_bazarr_network_speed_down.state | float) + (states.sensor.docker_deluge_network_speed_down.state
-          | float) + (states.sensor.docker_dockerproxy_network_speed_down.state | float)
-          + (states.sensor.docker_grafana_network_speed_down.state | float) + (states.sensor.docker_ha_influxdb_network_speed_down.state
-          | float) + (states.sensor.docker_harepository_network_speed_down.state | float)
-          + (states.sensor.docker_jackett_network_speed_down.state | float) + (states.sensor.docker_phpmyadmin_network_speed_down.state
-          | float) + (states.sensor.docker_portainer_network_speed_down.state | float)
-          + (states.sensor.docker_radarr_network_speed_down.state | float) + (states.sensor.docker_watchtower_network_speed_down.state
-          | float) + (states.sensor.docker_wordpress_network_speed_down.state | float)
-          + (states.sensor.docker_wordpressdb_network_speed_down.state | float) + (states.sensor.docker_uptime_kuma_network_speed_down.state
-          | float) + (states.sensor.docker_zwavejs2mqtt_network_speed_down.state | float)
-          | round(0) }}"
+        state: >-
+          {{ states.sensor 
+          | selectattr('entity_id', 'search', '^sensor\.docker_.*_network_speed_down$')
+          | rejectattr('entity_id', 'eq', 'sensor.docker_network_down')
+          | map(attribute='state') | map('float', 0) | sum | round(0) }}
 
   #================================
   # Sensors
   #================================
+
 #sensor:
 #  - platform: template
 #    sensors:

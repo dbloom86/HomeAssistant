@@ -14,16 +14,25 @@ template:
 
       - unit_of_measurement: days
         default_entity_id: sensor.cert_expiry_days_bloom_data
-        picture:
-          "{% if states('sensor.cert_expiry_days_bloom_data')|float > 10 %}\n  /local/Custom_Icons/certificate-ok-ico.png\n{%
-          else %}\n  /local/Custom_Icons/certificate-nok-ico.png\n{% endif %}"
+        picture: >-
+          {% set days = states('sensor.cert_expiry_days_bloom_data') | float(0) %}
+          {% if days > 10 %}
+            /local/Custom_Icons/certificate-ok-ico.png
+          {% else %}
+            /local/Custom_Icons/certificate-nok-ico.png
+          {% endif %}
         name: Certificate Expiry Bloom-Data
-        state:
-          "{% set expiration_date = (as_timestamp(states.sensor.cert_expiry_timestamp_bloom_data_synology_me.state)
-          | int) %} {% set todays_date = (now().strftime(\"%s\") | int ) %} {% if todays_date
-          > expiration_date %}\n  {% set countdown = \"Expired\" %}\n{% else %}\n  {%
-          set countdown = ((expiration_date - todays_date | int) / 24 / 60 / 60) | round(0)
-          %}\n{% endif %} {{countdown}}"
+        state: >-
+          {% set expiry_state = states('sensor.cert_expiry_days_bloom_data_synology_me') %}
+          {% set expiry_ts = as_timestamp(expiry_state, 0) %}
+          {% if expiry_state not in ['unknown', 'unavailable'] and expiry_ts > 0 %}
+            {% set expiration_date = expiry_ts | int %}
+            {% set todays_date = now().strftime("%s") | int %}
+            {% set countdown = ((expiration_date - todays_date) / 24 / 60 / 60) | round(0) %}
+            {{ 'Expired' if countdown <= 0 else countdown }}
+          {% else %}
+            Onbekend
+          {% endif %}
 
         #================================
         # Security

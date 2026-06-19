@@ -107,35 +107,40 @@
 
     - default_entity_id: sensor.latest_snapshot
       name: Latest Backup
-      state: "{{ as_timestamp(state_attr('sensor.samba_backup', 'last_backup'))
-        | timestamp_custom('%d-%m-%Y') }}"
+      state: >
+        {% set last_backup = state_attr('sensor.samba_backup', 'last_backup') %}
+        {% if last_backup is not none %}
+          {{ as_timestamp(last_backup, 0) | timestamp_custom('%d-%m-%Y') }}
+        {% else %}
+          Geen back-up beschikbaar
+        {% endif %}
 
     #================================
     # Person Tracking
     #================================
 
     - default_entity_id: sensor.duncan_presence
-      state:
-        "{% if is_state('device_tracker.telefoon_duncan_2', 'unknown') %}\n    Away\n{%
-        else %}\n    {{ states.device_tracker.telefoon_duncan_2.state}}\n{% endif %}"
+      state: >
+        {% set status = states('device_tracker.telefoon_duncan_2') %}
+        {{ 'Away' if status in ['unknown', 'unavailable'] else status }}
       name: duncan_presence
 
     - default_entity_id: sensor.sabrine_presence
-      state:
-        "{% if is_state('device_tracker.telefoon_sab', 'unknown') %}\n    Away\n{%
-        else %}\n    {{ states.device_tracker.telefoon_sabrine.state}}\n{% endif %}"
+      state: >
+        {% set status = states('device_tracker.telefoon_sab') %}
+        {{ 'Away' if status in ['unknown', 'unavailable'] else status }}
       name: sabrine_presence
 
     - default_entity_id: sensor.luca_presence
-      state:
-        "{% if is_state('device_tracker.tablet_luca', 'unknown') %}\n    Away\n{%
-        else %}\n    {{ states.device_tracker.luca_s_tablet.state}}\n{% endif %}"
+      state: >
+        {% set status = states('device_tracker.tablet_luca') %}
+        {{ 'Away' if status in ['unknown', 'unavailable'] else status }}
       name: luca_presence
 
     - default_entity_id: sensor.fynn_presence
-      state:
-        "{% if is_state('device_tracker.fynns_tablet', 'unknown') %}\n    Away\n{%
-        else %}\n    {{ states.device_tracker.tablet_fynn.state}}\n{% endif %}"
+      state: >
+        {% set status = states('device_tracker.telfynns_tabletefoon_duncan_2') %}
+        {{ 'Away' if status in ['unknown', 'unavailable'] else status }}
       name: fynn_presence
 
     #=======================
@@ -162,9 +167,11 @@
     - unit_of_measurement: days
       default_entity_id: sensor.days_this_year
       name: Dagen dit jaar
-      state:
-        "{% set this = now() %} {% set next = this.year + 1 %} {% set last = this.replace(year=next,
-        day=1) %} {% set first = this.replace(day=1) %} {{(last.date() - first.date()).days}}"
+      state: >
+        {% set now = now() %}
+        {% set end_of_year = now.replace(year=now.year + 1, month=1, day=1) %}
+        {% set start_of_year = now.replace(month=1, day=1) %}
+        {{ (end_of_year - start_of_year).days }}
 
     - name: "Dag van de week"
       state: >
@@ -342,9 +349,9 @@
     - default_entity_id: sensor.total_shelly_devices
       icon: mdi:flash
       name: Shelly
-      state:
-        "{{states |selectattr('entity_id','in',state_attr('group.shelly','entity_id'))|
-        map(attribute='name') | list|count }}"
+      state: >
+        {% set group_entities = state_attr('group.shelly', 'entity_id') %}
+        {{ group_entities | select('is_state', 'on') | list | count if group_entities is not none else 0 }}
 
     - default_entity_id: sensor.outdated_shelly_devices
       icon: mdi:flash
@@ -358,13 +365,13 @@
     - default_entity_id: sensor.total_zigbee_devices
       icon: mdi:flash
       name: Zigbee
-      state:
-        "{{states |selectattr('entity_id','in',state_attr('group.zigbee','entity_id'))|
-        map(attribute='name') | list|count }}"
+      state: >
+        {% set group_entities = state_attr('group.zigbee', 'entity_id') %}
+        {{ group_entities | select('is_state', 'on') | list | count if group_entities is not none else 0 }}
 
     - default_entity_id: sensor.total_zwave_devices
       icon: mdi:flash
       name: Zwave
-      state:
-        "{{states |selectattr('entity_id','in',state_attr('group.zwave','entity_id'))|
-        map(attribute='name') | list|count }}"
+      state: >
+        {% set group_entities = state_attr('group.zwave', 'entity_id') %}
+        {{ group_entities | select('is_state', 'on') | list | count if group_entities is not none else 0 }}

@@ -172,10 +172,10 @@
                 "height": "154px"
               },
               {
-                "border": "solid 2px var(--primary-color)"
+                "border": "solid 1px var(--primary-color)"
               },
               {
-                "border-radius": "25px"
+                "border-radius": "30px"
               }
             ],
             "custom_fields": {
@@ -407,7 +407,7 @@
                     "action": "none"
                   },
                   "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
                   }
                 }
               ],
@@ -458,7 +458,7 @@
                   "forecast_slots": 7,
                   "name": "Weersverwachting",
                   "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
                   }
                 }
               ],
@@ -471,20 +471,6 @@
               "show_previous_button": false,
               "show_icon": true,
               "show_name": true,
-              "open_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_on",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "close_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_off",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
               "button_type": "name",
               "popup_mode": "adaptive-dialog",
               "with_bottom_offset": true,
@@ -505,7 +491,7 @@
                   "card": {
                     "type": "entities",
                     "card_mod": {
-                      "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                      "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
                     }
                   },
                   "filter": {
@@ -539,20 +525,6 @@
               "show_previous_button": false,
               "show_icon": true,
               "show_name": true,
-              "open_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_on",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "close_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_off",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
               "button_type": "name",
               "popup_mode": "adaptive-dialog",
               "with_bottom_offset": true,
@@ -629,20 +601,6 @@
               "show_previous_button": false,
               "show_icon": true,
               "show_name": true,
-              "open_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_on",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "close_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_off",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
               "button_type": "name",
               "popup_mode": "adaptive-dialog",
               "with_bottom_offset": true,
@@ -689,7 +647,7 @@
                     "border": "solid 1px var(primary-color)"
                   },
                   {
-                    "border-radius": "25px"
+                    "border-radius": "30px"
                   },
                   {
                     "z-index": 1
@@ -2008,7 +1966,7 @@
                     "action": "none"
                   },
                   "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
                   }
                 }
               ],
@@ -2150,9 +2108,1304 @@
               "hide_backdrop": false
             },
             {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "hash": "#homeassistant",
+              "cards": [
+                {
+                  "id": "home_assistant_status",
+                  "type": "entities",
+                  "show_header_toggle": "off",
+                  "card_mod": {
+                    "style": ".card-header {\n  padding: 0px 0px 0px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  border-radius: 30px;\n}\n"
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:gap-card",
+                      "height": 10
+                    },
+                    {
+                      "type": "custom:vertical-stack-in-card",
+                      "card_mod": {
+                        "style": "ha-card {\n  border: none;\n  background: none;\n}\n"
+                      },
+                      "cards": [
+                        {
+                          "type": "picture",
+                          "card_mod": {
+                            "style": "ha-card { \n  --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n  --ha-card-background: none;\n  --ha-card-box-shadow: 'none';\n  border: none;\n  max-width: 200px; /* 👈 Maakt het Home Assistant logo kleiner */\n  margin-right: auto; /* 👈 Dwingt het logo naar links */\n  display: block;\n  padding-left: 12px; /* 👈 Lijnt het logo netjes uit met de iconen hieronder */\n}\n"
+                          },
+                          "image": "/local/Pictures/home-assistant-banner.png"
+                        },
+                        {
+                          "type": "custom:gap-card",
+                          "height": 10
+                        },
+                        {
+                          "type": "horizontal-stack",
+                          "cards": [
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.mariadb_database_size",
+                              "name": "MariaDB Size",
+                              "icon": "mdi:database"
+                            },
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.influxdb_size",
+                              "name": "InfluxDB Size",
+                              "icon": "mdi:database"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "horizontal-stack",
+                          "cards": [
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.local_snapshots",
+                              "name": "Local Backups",
+                              "icon": "mdi:backup-restore"
+                            },
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.remote_snapshots",
+                              "name": "Remote Backups",
+                              "icon": "mdi:cloud-upload"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "horizontal-stack",
+                          "cards": [
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.latest_snapshot",
+                              "name": "Latest Backup",
+                              "icon": "mdi:clock-time-five-outline"
+                            },
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.ha_uptime",
+                              "name": "Uptime:",
+                              "icon": "mdi:clock-time-four-outline"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "custom:gap-card",
+                          "height": 10
+                        },
+                        {
+                          "type": "divider"
+                        },
+                        {
+                          "type": "custom:gap-card",
+                          "height": 10
+                        },
+                        {
+                          "type": "custom:mini-graph-card",
+                          "height": 30,
+                          "line_width": 2,
+                          "font_size": 70,
+                          "hours_to_show": 24,
+                          "points_per_hour": 1,
+                          "show": {
+                            "extrema": false,
+                            "fill": true,
+                            "average": false,
+                            "name": false,
+                            "icon": false,
+                            "state": false,
+                            "graph": "line"
+                          },
+                          "card_mod": {
+                            "style": "ha-card { \n  --ha-card-background: \"rgba(0, 0, 0, 0.0)\";\n  --ha-card-box-shadow: 'none';\n  border-radius: 5px;\n}\n.info.flex {\n  font-size: 12px !important;\n}\n"
+                          },
+                          "entities": [
+                            "sensor.disk_use_percent"
+                          ],
+                          "name": null,
+                          "color_thresholds": [
+                            {
+                              "value": 30,
+                              "color": "#3498db"
+                            },
+                            {
+                              "value": 50,
+                              "color": "#f39c12"
+                            },
+                            {
+                              "value": 80,
+                              "color": "#ff0000"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "custom:bar-card",
+                          "show_icon": true,
+                          "align": "split",
+                          "columns": 1,
+                          "max": 100,
+                          "height": "30px",
+                          "positions": {
+                            "icon": "inside",
+                            "indicator": "inside",
+                            "name": "inside",
+                            "value": "inside"
+                          },
+                          "unit_of_measurement": "%",
+                          "severity": [
+                            {
+                              "value": 50,
+                              "color": "#3498db"
+                            },
+                            {
+                              "value": 75,
+                              "color": "#f39c12"
+                            },
+                            {
+                              "value": 100,
+                              "color": "#e45e65"
+                            }
+                          ],
+                          "card_mod": {
+                            "style": "ha-card { \n    --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n    --ha-card-background: \"rgba(0, 0, 0, 0.0)\";\n    --paper-item-icon-color: 'var(--text-primary-color';\n    --ha-card-box-shadow: 'none';\n    font-size: 12px;\n}\n"
+                          },
+                          "entities": [
+                            {
+                              "entity": "sensor.disk_use_percent"
+                            }
+                          ],
+                          "name": "Synology Virtual Disk (32GB)",
+                          "entity_row": true
+                        },
+                        {
+                          "type": "custom:mini-graph-card",
+                          "height": 30,
+                          "line_width": 2,
+                          "font_size": 70,
+                          "hours_to_show": 24,
+                          "points_per_hour": 1,
+                          "show": {
+                            "extrema": false,
+                            "fill": true,
+                            "average": false,
+                            "name": false,
+                            "icon": false,
+                            "state": false,
+                            "graph": "line"
+                          },
+                          "card_mod": {
+                            "style": "ha-card { \n  --ha-card-background: \"rgba(0, 0, 0, 0.0)\";\n  --ha-card-box-shadow: 'none';\n  border-radius: 5px;\n}\n.info.flex {\n  font-size: 12px !important;\n}\n"
+                          },
+                          "entities": [
+                            "sensor.memory_use_percent"
+                          ],
+                          "name": null,
+                          "color_thresholds": [
+                            {
+                              "value": 30,
+                              "color": "#3498db"
+                            },
+                            {
+                              "value": 50,
+                              "color": "#f39c12"
+                            },
+                            {
+                              "value": 80,
+                              "color": "#ff0000"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "custom:bar-card",
+                          "show_icon": true,
+                          "align": "split",
+                          "columns": 1,
+                          "max": 100,
+                          "height": "30px",
+                          "positions": {
+                            "icon": "inside",
+                            "indicator": "inside",
+                            "name": "inside",
+                            "value": "inside"
+                          },
+                          "unit_of_measurement": "%",
+                          "severity": [
+                            {
+                              "value": 50,
+                              "color": "#3498db"
+                            },
+                            {
+                              "value": 75,
+                              "color": "#f39c12"
+                            },
+                            {
+                              "value": 100,
+                              "color": "#e45e65"
+                            }
+                          ],
+                          "card_mod": {
+                            "style": "ha-card { \n    --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n    --ha-card-background: \"rgba(0, 0, 0, 0.0)\";\n    --paper-item-icon-color: 'var(--text-primary-color';\n    --ha-card-box-shadow: 'none';\n    font-size: 12px;\n}\n"
+                          },
+                          "entities": [
+                            {
+                              "entity": "sensor.memory_use_percent"
+                            }
+                          ],
+                          "name": "Synology Virtual RAM (6GB)",
+                          "entity_row": true
+                        },
+                        {
+                          "type": "custom:mini-graph-card",
+                          "height": 30,
+                          "line_width": 2,
+                          "font_size": 70,
+                          "hours_to_show": 24,
+                          "points_per_hour": 1,
+                          "show": {
+                            "extrema": false,
+                            "fill": true,
+                            "average": false,
+                            "name": false,
+                            "icon": false,
+                            "state": false,
+                            "graph": "line"
+                          },
+                          "card_mod": {
+                            "style": "ha-card { \n  --ha-card-background: \"rgba(0, 0, 0, 0.0)\";\n  --ha-card-box-shadow: 'none';\n  border-radius: 5px;\n}\n.info.flex {\n  font-size: 12px !important;\n}\n"
+                          },
+                          "entities": [
+                            "sensor.processor_use"
+                          ],
+                          "name": null,
+                          "color_thresholds": [
+                            {
+                              "value": 30,
+                              "color": "#3498db"
+                            },
+                            {
+                              "value": 50,
+                              "color": "#f39c12"
+                            },
+                            {
+                              "value": 80,
+                              "color": "#ff0000"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "custom:bar-card",
+                          "show_icon": true,
+                          "align": "split",
+                          "columns": 1,
+                          "max": 100,
+                          "height": "30px",
+                          "positions": {
+                            "icon": "inside",
+                            "indicator": "inside",
+                            "name": "inside",
+                            "value": "inside"
+                          },
+                          "unit_of_measurement": "%"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": "off",
+                  "card_mod": {
+                    "style": ".card-header {\n  padding: 0px 0px 0px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  border-radius: 30px;\n}\n"
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:gap-card",
+                      "height": 10
+                    },
+                    {
+                      "type": "custom:vertical-stack-in-card",
+                      "card_mod": {
+                        "style": "ha-card {\n  border: none;\n  background: none;\n}\n"
+                      },
+                      "cards": [
+                        {
+                          "type": "picture",
+                          "card_mod": {
+                            "style": "ha-card { \n  --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n  --ha-card-background: none;\n  --ha-card-box-shadow: 'none';\n  border: none;\n  max-width: 250px; /* 👈 Bepaalt de grootte van het GitHub logo */\n  margin-right: auto; /* 👈 Lijnt het logo links uit */\n  display: block;\n  padding-left: 12px; /* 👈 Uitgelijnd met de knoppen hieronder */\n}\n"
+                          },
+                          "image": "/local/Pictures/github.png"
+                        },
+                        {
+                          "type": "custom:gap-card",
+                          "height": 10
+                        },
+                        {
+                          "type": "custom:button-card",
+                          "layout": "icon_name_state2nd",
+                          "show_icon": true,
+                          "show_state": true,
+                          "styles": {
+                            "grid": [
+                              {
+                                "grid-template-columns": "auto"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "padding": "0px 0px"
+                              },
+                              {
+                                "height": "30px"
+                              },
+                              {
+                                "width": "30px"
+                              }
+                            ],
+                            "card": [
+                              {
+                                "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                              },
+                              {
+                                "--ha-card-box-shadow": "none"
+                              },
+                              {
+                                "border": "none"
+                              }
+                            ],
+                            "state": [
+                              {
+                                "padding": "0px 10px"
+                              },
+                              {
+                                "justify-self": "start"
+                              },
+                              {
+                                "font-family": "Roboto, sans-serif"
+                              },
+                              {
+                                "font-size": "12px"
+                              },
+                              {
+                                "font-weight": "bold"
+                              }
+                            ],
+                            "name": [
+                              {
+                                "padding": "0px 10px"
+                              },
+                              {
+                                "justify-self": "start"
+                              },
+                              {
+                                "font-size": "12px"
+                              },
+                              {
+                                "color": "var(--secondary-text-color)"
+                              }
+                            ]
+                          },
+                          "entity": "sensor.dbloom86_homeassistant_latest_commit",
+                          "name": "HA Config Latest Commit",
+                          "icon": "mdi:source-commit"
+                        },
+                        {
+                          "type": "horizontal-stack",
+                          "cards": [
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.dbloom86_homeassistant_stars",
+                              "name": "HA Config Stars",
+                              "icon": "mdi:star"
+                            },
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.dbloom86_homeassistant_watchers",
+                              "name": "HA Config Watchers",
+                              "icon": "mdi:glasses"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "horizontal-stack",
+                          "cards": [
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.dbloom86_homeassistant_forks",
+                              "name": "HA Config Forks",
+                              "icon": "mdi:source-fork"
+                            },
+                            {
+                              "type": "custom:button-card",
+                              "layout": "icon_name_state2nd",
+                              "show_icon": true,
+                              "show_state": true,
+                              "styles": {
+                                "grid": [
+                                  {
+                                    "grid-template-columns": "50px auto"
+                                  }
+                                ],
+                                "icon": [
+                                  {
+                                    "padding": "0px 0px"
+                                  },
+                                  {
+                                    "height": "30px"
+                                  },
+                                  {
+                                    "width": "30px"
+                                  }
+                                ],
+                                "card": [
+                                  {
+                                    "--ha-card-background": "rgba(0, 0, 0, 0.0)"
+                                  },
+                                  {
+                                    "--ha-card-box-shadow": "none"
+                                  },
+                                  {
+                                    "border": "none"
+                                  }
+                                ],
+                                "state": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-family": "Roboto, sans-serif"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "font-weight": "bold"
+                                  }
+                                ],
+                                "name": [
+                                  {
+                                    "padding": "0px 10px"
+                                  },
+                                  {
+                                    "justify-self": "start"
+                                  },
+                                  {
+                                    "font-size": "12px"
+                                  },
+                                  {
+                                    "color": "var(--secondary-text-color)"
+                                  }
+                                ]
+                              },
+                              "entity": "sensor.dbloom86_homeassistant_issues",
+                              "name": "HA Config Issues",
+                              "icon": "mdi:alert-circle-outline"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "button_type": "name",
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": false
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "hash": "#devices",
+              "cards": [
+                {
+                  "type": "entities",
+                  "entities": [
+                    {
+                      "type": "custom:vertical-stack-in-card",
+                      "card_mod": {
+                        "style": "ha-card {\n  border: none;\n  background: none;\n}\n"
+                      },
+                      "cards": [
+                        {
+                          "type": "picture",
+                          "card_mod": {
+                            "style": "ha-card { \n  --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n  --ha-card-background: none;\n  --ha-card-box-shadow: 'none';\n  border: none;\n  max-width: 200px; /* 👈 Bepaalt hoe klein het logo wordt */\n  margin-right: auto; /* 👈 Dwingt het logo strak naar de linkerkant */\n  display: block;\n}\n"
+                          },
+                          "image": "/local/Pictures/zigbee-banner.png"
+                        }
+                      ]
+                    },
+                    {
+                      "card_type": "custom:zigbee2mqtt-networkmap",
+                      "type": "custom:hui-element",
+                      "entity": "sensor.zigbee2mqtt_networkmap",
+                      "mqtt_base_topic": "zigbee2mqtt",
+                      "force": 1000,
+                      "node_size": 13,
+                      "font_size": 10,
+                      "link_width": 1,
+                      "height": 275,
+                      "card_mod": {
+                        "style": "ha-card {\n  border-radius: 5px;\n  box-shadow: none;\n  background: none;\n  border: none;\n }\n"
+                      },
+                      "css": ":host {\n  --zigbee2mqtt-networkmap-node-color: rgba(18, 120, 98, .7);\n  --zigbee2mqtt-networkmap-node-fill-color: #dcfaf3;\n  --zigbee2mqtt-networkmap-node-pinned-color: rgba(190, 56, 93, .6);\n  --zigbee2mqtt-networkmap-link-color: rgba(18, 120, 98, .5);\n  --zigbee2mqtt-networkmap-hover-color: #be385d;\n  --zigbee2mqtt-networkmap-link-selected-color: rgba(202, 164, 85, .6);\n  --zigbee2mqtt-networkmap-label-color: #127862;\n  --zigbee2mqtt-networkmap-arrow-color: rgba(18, 120, 98, 0.7);\n  --zigbee2mqtt-networkmap-node-coordinator-color: rgba(224, 78, 93, .7);\n  --zigbee2mqtt-networkmap-node-router-color: rgba(0, 165, 255, .7);\n}\n"
+                    }
+                  ],
+                  "card_mod": {
+                    "style": ".card-header {\n  padding: 0px 0px 0px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  border-radius: 30px;\n}\n"
+                  }
+                },
+                {
+                  "type": "entities",
+                  "show_header_toggle": "off",
+                  "card_mod": {
+                    "style": ".card-header {\n  padding: 0px 0px 0px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n  border-radius: 30px;\n}\n"
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:gap-card",
+                      "height": 10
+                    },
+                    {
+                      "type": "custom:vertical-stack-in-card",
+                      "card_mod": {
+                        "style": "ha-card {\n  border: none;\n  background: none;\n  spacing: 10px;\n}\n"
+                      },
+                      "cards": [
+                        {
+                          "type": "picture",
+                          "card_mod": {
+                            "style": "ha-card { \n  --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n  --ha-card-background: none;\n  --ha-card-box-shadow: 'none';\n  border: none;\n  max-width: 200px; /* 👈 Bepaalt de grootte van het Uptime Kuma logo */\n  margin-right: auto; /* 👈 Lijnt het logo links uit */\n  display: block;\n  padding-left: 10px; /* Netjes uitgelijnd met de uptime-balken */\n}\n"
+                          },
+                          "image": "/local/Pictures/uptime-kuma-banner.png"
+                        },
+                        {
+                          "type": "custom:gap-card",
+                          "height": 10
+                        },
+                        {
+                          "type": "custom:uptime-card",
+                          "entity": "sensor.uptimekuma_pihole",
+                          "ok": "up",
+                          "ko": "down",
+                          "icon": "mdi:router-wireless",
+                          "ko_icon": "mdi:router-wireless-off",
+                          "hours_to_show": 168,
+                          "hour24": true,
+                          "status_adaptive_color": true,
+                          "bar": {
+                            "spacing": 4,
+                            "height": 10,
+                            "round": 10
+                          },
+                          "show": {
+                            "average": true,
+                            "icon": true,
+                            "footer": true,
+                            "status": false,
+                            "timeline": true
+                          },
+                          "alignment": {
+                            "header": "spaced"
+                          },
+                          "color": {
+                            "icon": "grey"
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  box-shadow: none;\n  border: none !important;\n  font-size: 10px;\n  background: none;\n}\n"
+                          }
+                        },
+                        {
+                          "type": "custom:uptime-card",
+                          "entity": "sensor.uptimekuma_printserver",
+                          "ok": "up",
+                          "ko": "down",
+                          "icon": "mdi:router-wireless",
+                          "ko_icon": "mdi:router-wireless-off",
+                          "hours_to_show": 168,
+                          "hour24": true,
+                          "status_adaptive_color": true,
+                          "bar": {
+                            "spacing": 4,
+                            "height": 10,
+                            "round": 10
+                          },
+                          "show": {
+                            "average": true,
+                            "icon": true,
+                            "footer": true,
+                            "status": false,
+                            "timeline": true
+                          },
+                          "alignment": {
+                            "header": "spaced"
+                          },
+                          "color": {
+                            "icon": "grey"
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  box-shadow: none;\n  border: none !important;\n  font-size: 10px;\n  background: none;\n}\n"
+                          }
+                        },
+                        {
+                          "type": "custom:uptime-card",
+                          "entity": "sensor.uptimekuma_npm_reverse_proxy",
+                          "ok": "up",
+                          "ko": "down",
+                          "icon": "mdi:router-wireless",
+                          "ko_icon": "mdi:router-wireless-off",
+                          "hours_to_show": 168,
+                          "hour24": true,
+                          "status_adaptive_color": true,
+                          "bar": {
+                            "spacing": 4,
+                            "height": 10,
+                            "round": 10
+                          },
+                          "show": {
+                            "average": true,
+                            "icon": true,
+                            "footer": true,
+                            "status": false,
+                            "timeline": true
+                          },
+                          "alignment": {
+                            "header": "spaced"
+                          },
+                          "color": {
+                            "icon": "grey"
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  box-shadow: none;\n  border: none !important;\n  font-size: 10px;\n  background: none;\n}\n"
+                          }
+                        },
+                        {
+                          "type": "custom:uptime-card",
+                          "entity": "sensor.uptimekuma_unified_cloud_gateway_ultra",
+                          "ok": "up",
+                          "ko": "down",
+                          "icon": "mdi:router-wireless",
+                          "ko_icon": "mdi:router-wireless-off",
+                          "hours_to_show": 168,
+                          "hour24": true,
+                          "status_adaptive_color": true,
+                          "bar": {
+                            "spacing": 4,
+                            "height": 10,
+                            "round": 10
+                          },
+                          "show": {
+                            "average": true,
+                            "icon": true,
+                            "footer": true,
+                            "status": false,
+                            "timeline": true
+                          },
+                          "alignment": {
+                            "header": "spaced"
+                          },
+                          "color": {
+                            "icon": "grey"
+                          },
+                          "card_mod": {
+                            "style": "ha-card {\n  box-shadow: none;\n  border: none !important;\n  font-size: 10px;\n  background: none;\n}\n"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "button_type": "name",
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": false
+            },
+            {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 40px;\n}\n"
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
               },
               "cards": [
                 {
@@ -2160,7 +3413,7 @@
                   "card_mod": {
                     "style": {
                       "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}\ndiv.card-content {\n  padding-bottom: 0px\n}\n"
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative; /* 👈 Dit zorgt ervoor dat de knop binnen deze sectie blijft */\n}\ndiv.card-content {\n  padding-bottom: 0px\n}\n/* 👇 Dit zet de knop perfect rechtsboven, op gelijke hoogte met de titel tekst */\n.nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
                     }
                   },
                   "entities": [
@@ -2168,6 +3421,26 @@
                       "type": "custom:mushroom-title-card",
                       "title": "Home Assistant",
                       "subtitle": "{# Tel dynamisch hoeveel update entiteiten van de Supervisor op 'on' staan #} {% set ns = namespace(count=0) %} {% for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if \"update.\" in ent %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if \"host\" in device_attr(devid, \"name\")|lower and update_ent.id == '' %}\n    {% set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {% endif %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
+                    },
+                    {
+                      "type": "custom:mushroom-chips-card",
+                      "card_mod": {
+                        "class": "nav-knop"
+                      },
+                      "chips": [
+                        {
+                          "type": "template",
+                          "icon": "mdi:home-assistant",
+                          "icon_color": "blue",
+                          "tap_action": {
+                            "action": "navigate",
+                            "navigation_path": "#homeassistant"
+                          },
+                          "card_mod": {
+                            "style": "ha-chip {\n  --chip-box-shadow: none;\n  border: 1px solid var(--primary-color) !important;\n  border-radius: 50% !important;\n  padding: 0px !important;\n  width: 36px;\n  height: 36px;\n  justify-content: center;\n}\n"
+                          }
+                        }
+                      ]
                     },
                     {
                       "type": "custom:mushroom-chips-card",
@@ -2208,16 +3481,15 @@
                     }
                   },
                   "filter": {
-                    "template": "{%- set ns = namespace(device_string=\"\") %} {%- for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {%- set name = device_attr(devid, \"name\") %}\n  {%- set update_ent = namespace(id='') %}\n  \n  {%- for ent in device_entities(devid) %}\n    {%- if \"update.\" in ent %}\n      {%- set update_ent.id = ent %}\n    {%- endif %}\n  {%- endfor %}\n  \n  {%- if \"host\" in name.lower() and update_ent.id == '' %}\n    {%- set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  \n  {# Alleen toevoegen aan de lijst als de update-entiteit bestaat én op 'on' (beschikbaar) staat #}\n  {%- if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {%- set ns.device_string = ns.device_string ~ \"1_\" ~ name ~ \"_\" ~ devid ~ \";\" %}\n  {%- endif %}\n{%- endfor %}\n{%- set sorted_devices = ns.device_string.split(';') | reject('eq', '') | sort %} {%- set cards_list = namespace(items=[]) %} {%- set total_devices = sorted_devices | length %}\n{%- for item in sorted_devices %}\n  {%- set loop_index = loop.index %}\n  {%- set parts = item.split('_') %}\n  {%- set devid = parts[-1] %}\n  {%- set name = item | replace(parts[0] ~ \"_\", \"\") | replace(\"_\" ~ devid, \"\") %}\n  \n  {%- set dev = namespace(running='', newest_version='', version='', cpu_percent='', memory_percent='', update='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"running\" in ent or (\"state\" in ent and \"update\" not in ent) %}{% set dev.running = ent %}{% endif %}\n    {%- if \"newest_version\" in ent or \"latest_version\" in ent %}{% set dev.newest_version = ent %}{% endif %}\n    {%- if (\"version\" in ent or \"installed\" in ent or \"current\" in ent) and \"newest\" not in ent and \"latest\" not in ent and \"update.\" not in ent %}{% set dev.version = ent %}{% endif %}\n    {%- if \"cpu_percent\" in ent %}{% set dev.cpu_percent = ent %}{% endif %}\n    {%- if \"memory_percent\" in ent %}{% set dev.memory_percent = ent %}{% endif %}\n    {%- if \"update.\" in ent %}{% set dev.update = ent %}{% endif %}\n  {%- endfor %}\n  \n  {%- if \"host\" in name.lower() and dev.update == '' %}\n    {%- set dev.update = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  \n  {%- set is_system = \"home assistant\" in name.lower() or \"matter\" in name.lower() or \"operating system\" in name.lower() or \"host\" in name.lower() %}\n  {%- if is_system %}\n    {%- set dev.cpu_percent = 'sensor.processor_use' if states('sensor.processor_use') != 'unknown' else dev.cpu_percent %}\n    {%- set dev.memory_percent = 'sensor.memory_use_percent' if states('sensor.memory_use_percent') != 'unknown' else dev.memory_percent %}\n    {%- if dev.update > '' %}\n      {%- set dev.version = state_attr(dev.update, 'installed_version') | string if state_attr(dev.update, 'installed_version') != none else dev.version %}\n      {%- set dev.newest_version = state_attr(dev.update, 'latest_version') | string if state_attr(dev.update, 'latest_version') != none else dev.newest_version %}\n    {%- endif %}\n  {%- endif %}\n  \n  {%- set chips = [] %}\n  {%- if dev.running > '' and states(dev.running) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.running, 'icon_color': 'green'}] %}\n  {%- elif is_system %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:play', 'icon_color': 'green', 'content': 'Running'}] %}\n  {%- endif %}\n  \n  {%- if dev.version > '' and states(dev.version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.version, 'icon_color': 'green', 'icon': 'mdi:package-variant-closed-check'}] %}\n  {%- elif is_system and dev.version > '' and dev.version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant-closed-check', 'icon_color': 'green', 'content': dev.version}] %}\n  {%- endif %}\n  \n  {%- if dev.newest_version > '' and states(dev.newest_version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.newest_version, 'icon_color': 'purple', 'icon': 'mdi:package-variant'}] %}\n  {%- elif is_system and dev.newest_version > '' and dev.newest_version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant', 'icon_color': 'purple', 'content': dev.newest_version}] %}\n  {%- endif %}\n  \n  {%- set title_card = {'type': 'custom:mushroom-title-card', 'title': name} %}\n  {%- set cards_list.items = cards_list.items + [title_card] %}\n  \n  {%- if chips | length > 0 %}\n    {%- set chips_card = {'type': 'custom:mushroom-chips-card', 'chips': chips} %}\n    {%- set cards_list.items = cards_list.items + [chips_card] %}\n  {%- endif %}\n  \n  {%- if dev.update > '' %}\n    {%- set bottom_margin = '20px' if loop_index == total_devices else '12px' %}\n    {%- set update_card = {'type': 'custom:mushroom-update-card', 'entity': dev.update, 'name': name, 'show_buttons_control': true, 'collapsible_controls': false, 'icon_type': 'entity-picture', 'layout': 'horizontal', 'card_mod': {'style': 'ha-card { margin: 0px 16px ' ~ bottom_margin ~ '; }'}} %}\n    {%- set cards_list.items = cards_list.items + [update_card] %}\n  {%- endif %}\n{%- endfor %}\n{{ cards_list.items }}\n"
-                  },
-                  "sort": {}
+                    "template": "{%- set ns = namespace(device_string=\"\") %} {%- for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {%- set name = device_attr(devid, \"name\") %}\n  {%- set update_ent = namespace(id='') %}\n  \n  {%- for ent in device_entities(devid) %}\n    {%- if \"update.\" in ent %}\n      {%- set update_ent.id = ent %}\n    {%- endif %}\n  {%- endfor %}\n  \n  {%- if \"host\" in name.lower() and update_ent.id == '' %}\n    {%- set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  \n  {# Alleen toevoegen aan de lijst als de update-entiteit bestaat én op 'on' (beschikbaar) staat #}\n  {%- if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {%- set ns.device_string = ns.device_string ~ \"1_\" ~ name ~ \"_\" ~ devid ~ \";\" %}\n  {%- endif %}\n{%- endfor %}\n{%- set sorted_devices = ns.device_string.split(';') | reject('eq', '') | sort %} {%- set cards_list = namespace(items=[]) %} {%- set total_devices = sorted_devices | length %}\n{%- for item in sorted_devices %}\n  {%- set loop_index = loop.index %}\n  {%- set parts = item.split('_') %}\n  {%- set devid = parts[-1] %}\n  {%- set name = item | replace(parts[0] ~ \"_\", \"\") | replace(\"_\" ~ devid, \"\") %}\n  \n  {%- set dev = namespace(running='', newest_version='', version='', cpu_percent='', memory_percent='', update='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"running\" in ent or (\"state\" in ent and \"update\" not in ent) %}{% set dev.running = ent %}{% endif %}\n    {%- if \"newest_version\" in ent or \"latest_version\" in ent %}{% set dev.newest_version = ent %}{% endif %}\n    {%- if (\"version\" in ent or \"installed\" in ent or \"current\" in ent) and \"newest\" not in ent and \"latest\" not in ent and \"update.\" not in ent %}{% set dev.version = ent %}{% endif %}\n    {%- if \"cpu_percent\" in ent %}{% set dev.cpu_percent = ent %}{% endif %}\n    {%- if \"memory_percent\" in ent %}{% set dev.memory_percent = ent %}{% endif %}\n    {%- if \"update.\" in ent %}{% set dev.update = ent %}{% endif %}\n  {%- endfor %}\n  \n  {%- if \"host\" in name.lower() and dev.update == '' %}\n    {%- set dev.update = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  \n  {%- set is_system = \"home assistant\" in name.lower() or \"matter\" in name.lower() or \"operating system\" in name.lower() or \"host\" in name.lower() %}\n  {%- if is_system %}\n    {%- set dev.cpu_percent = 'sensor.processor_use' if states('sensor.processor_use') != 'unknown' else dev.cpu_percent %}\n    {%- set dev.memory_percent = 'sensor.memory_use_percent' if states('sensor.memory_use_percent') != 'unknown' else dev.memory_percent %}\n    {%- if dev.update > '' %}\n      {%- set dev.version = state_attr(dev.update, 'installed_version') | string if state_attr(dev.update, 'installed_version') != none else dev.version %}\n      {%- set dev.newest_version = state_attr(dev.update, 'latest_version') | string if state_attr(dev.update, 'latest_version') != none else dev.newest_version %}\n    {%- endif %}\n  {%- endif %}\n  \n  {%- set chips = [] %}\n  {%- if dev.running > '' and states(dev.running) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.running, 'icon_color': 'green'}] %}\n  {%- elif is_system %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:play', 'icon_color': 'green', 'content': 'Running'}] %}\n  {%- endif %}\n  \n  {%- if dev.version > '' and states(dev.version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.version, 'icon_color': 'green', 'icon': 'mdi:package-variant-closed-check'}] %}\n  {%- elif is_system and dev.version > '' and dev.version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant-closed-check', 'icon_color': 'green', 'content': dev.version}] %}\n  {%- endif %}\n  \n  {%- if dev.newest_version > '' and states(dev.newest_version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.newest_version, 'icon_color': 'purple', 'icon': 'mdi:package-variant'}] %}\n  {%- elif is_system and dev.newest_version > '' and dev.newest_version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant', 'icon_color': 'purple', 'content': dev.newest_version}] %}\n  {%- endif %}\n  \n  {%- set title_card = {'type': 'custom:mushroom-title-card', 'title': name} %}\n  {%- set cards_list.items = cards_list.items + [title_card] %}\n  \n  {%- if chips | length > 0 %}\n    {%- set chips_card = {'type': 'custom:mushroom-chips-card', 'chips': chips} %}\n    {%- set cards_list.items = cards_list.items + [chips_card] %}\n  {%- endif %}\n  \n  {%- if dev.update > '' %}\n    {%- set bottom_margin = '20px' if loop_index == total_devices else '12px' %}\n    {%- set update_card = {'type': 'custom:mushroom-update-card', 'entity': dev.\n"
+                  }
                 }
               ]
             },
             {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 40px;\n}\n"
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
               },
               "cards": [
                 {
@@ -2294,7 +3566,7 @@
             {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 40px;\n}\n"
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
               },
               "cards": [
                 {
@@ -2333,7 +3605,7 @@
             {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 40px;\n}\n"
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
               },
               "cards": [
                 {
@@ -2387,22 +3659,42 @@
             {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
-                "style": "\nha-card {\n\n  background-color: var(--ha-card-background);\n\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n\n  border: 1px solid var(--primary-color);\n\n  border-radius: 40px;\n\n}\n"
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
               },
               "cards": [
                 {
                   "type": "entities",
                   "card_mod": {
                     "style": {
-                      "hui-divider-row$": "\ndiv {\n\n  margin-left: 10px !important;\n\n  margin-right: 10px !important;\n\n}\n",
-                      ".": "\nha-card {\n\n  --mush-title-padding: 0px 10px 0px;\n\n  --mush-subtitle-font-size: 15px;\n\n  background: none;\n\n}  \n"
+                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative; /* Houdt de knop binnen deze sectie */\n}\n/* Positioneert de ronde knop rechtsboven op gelijke hoogte met de titel */\n.nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
                     }
                   },
                   "entities": [
                     {
                       "type": "custom:mushroom-title-card",
                       "title": "Apparaat Updates",
-                      "subtitle": "\n{# Telt live alle openstaande updates voor ZHA, Z-Wave en Shelly samen\n#} {% set ns = namespace(count=0) %} {% for s in states.update if\nis_state(s.entity_id, 'on') %}\n\n  {% if 'shelly' in s.entity_id or 'zha' in s.entity_id or 'zwave' in s.entity_id %}\n\n    {% set ns.count = ns.count + 1 %}\n\n  {% endif %}\n\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{%\nelse %}Updates beschikbaar{% endif %}"
+                      "subtitle": "{# Telt live alle openstaande updates voor ZHA, Z-Wave en Shelly samen\n#} {% set ns = namespace(count=0) %} {% for s in states.update if\nis_state(s.entity_id, 'on') %}\n  {% if 'shelly' in s.entity_id or 'zha' in s.entity_id or 'zwave' in s.entity_id %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{%\nelse %}Updates beschikbaar{% endif %}"
+                    },
+                    {
+                      "type": "custom:mushroom-chips-card",
+                      "card_mod": {
+                        "class": "nav-knop"
+                      },
+                      "chips": [
+                        {
+                          "type": "action",
+                          "icon": "mdi:devices",
+                          "icon_color": "blue",
+                          "tap_action": {
+                            "action": "navigate",
+                            "navigation_path": "#devices"
+                          },
+                          "card_mod": {
+                            "style": "ha-chip {\n  --chip-box-shadow: none;\n  border: 1px solid var(--primary-color) !important;\n  border-radius: 50% !important;\n  padding: 0px !important;\n  width: 36px;\n  height: 36px;\n  justify-content: center;\n}\n"
+                          }
+                        }
+                      ]
                     },
                     {
                       "type": "divider"
@@ -2414,7 +3706,7 @@
                   "card": {
                     "type": "entities",
                     "card_mod": {
-                      "style": "\nha-card {\n\n  border-style: none;\n\n  background: none;\n\n}\n\ndiv.card-content {\n\n  padding: 15px;\n\n}\n\n.card-content {\n\n    max-height: 350px;\n\n    overflow-y: scroll;\n\n}\n"
+                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 350px;\n    overflow-y: scroll;\n}\n"
                     }
                   },
                   "filter": {
@@ -2547,8 +3839,8 @@
           ]
         },
         {
-          "title": "Energy-Mobile",
-          "path": "energy-mobile",
+          "title": "Energy",
+          "path": "energy",
           "icon": "mdi:lightning-bolt",
           "visible": [
             {
@@ -2564,237 +3856,751 @@
           "badges": [],
           "cards": [
             {
-              "type": "custom:button-card",
-              "color_type": "label-card",
-              "color": "var(--ha-card-background)",
-              "name": "Home",
-              "tap_action": {
-                "action": "navigate",
-                "navigation_path": "/lovelace-mobile/mobile"
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Miep",
+              "icon": "mdi:robot-vacuum",
+              "hash": "#vacuum",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Automatisch stofzuigen {{ 'Aan' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'Uit' }}",
+                  "icon": "{{ 'mdi:robot-vacuum' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'mdi:robot-vacuum-off' }}",
+                  "icon_color": "{{ 'blue' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'disabled' }}",
+                  "entity": "automation.vacuum_kitchen_and_living",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start stofzuigen",
+                  "icon": "mdi:play",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "green",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Pauzeer stofzuigen",
+                  "icon": "mdi:pause",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.pause",
+                    "target": {
+                      "device_id": [
+                        "122a8a65b1a8e6870391ff4dd677c276"
+                      ]
+                    }
+                  },
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Terug naar dock",
+                  "icon": "mdi:home-map-marker",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "show_state": false,
+                  "show_name": true,
+                  "camera_view": "auto",
+                  "fit_mode": "cover",
+                  "type": "picture-entity",
+                  "entity": "image.miep_woonkamer_en_keuken",
+                  "image": {
+                    "media_content_id": "https://demo.home-assistant.io/stub_config/bedroom.png"
+                  },
+                  "show_entity_picture": false,
+                  "name": "Woonkamer en keuken",
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
               },
-              "card_mod": {
-                "style": "ha-card {\n      border: solid 1px var(--primary-color);\n}\n"
-              }
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "open_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_on",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "close_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_off",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
             },
             {
               "type": "entities",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n#states > * {\n  margin: 8px 16px !important;\n}\n"
+              },
               "entities": [
                 {
                   "card_type": "energy-distribution",
                   "type": "custom:hui-element",
                   "card_mod": {
-                    "style": "ha-card {\n  border-radius: 5px;\n  box-shadow: none;\n  background: none;\n  border: none;\n }\n"
+                    "style": "ha-card {\n  border-radius: 0px;\n  box-shadow: none;\n  background: none;\n  border: none;\n  /* Zorgt dat de interne kaart geen eigen schaduw/rand toevoegt */\n}\n"
                   }
-                }
-              ],
-              "card_mod": {
-                "style": {
-                  ".": "#states > * {\n  margin: 2px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                }
-              }
-            },
-            {
-              "align_state": "left",
-              "entities": [
-                {
-                  "entity": "sensor.power_usage"
-                },
-                {
-                  "entity": "input_number.nighttime",
-                  "color": "#046bd1",
-                  "show_line": false,
-                  "show_points": false,
-                  "show_legend": false,
-                  "y_axis": "secondary"
-                }
-              ],
-              "color_thresholds": [
-                {
-                  "value": 0,
-                  "color": "#00e64d"
-                },
-                {
-                  "value": 1500,
-                  "color": "#ff4d4d"
-                }
-              ],
-              "color_thresholds_transition": "hard",
-              "upper_bound_secondary": 1,
-              "lower_bound_secondary": 0,
-              "font_size": 80,
-              "font_size_header": 15,
-              "update_interval": 30,
-              "height": 75,
-              "hour24": true,
-              "hours_to_show": 24,
-              "icon": "mdi:gauge",
-              "name": "Energie Gebruik",
-              "points_per_hour": 6,
-              "line_width": 2,
-              "show": {
-                "extrema": true,
-                "icon": false,
-                "labels": false,
-                "labels_secondary": false,
-                "name": false,
-                "average": true,
-                "state": true
-              },
-              "card_mod": {
-                "style": {
-                  ".": "#states > * {\n  margin: 2px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}     \n"
-                }
-              },
-              "type": "custom:mini-graph-card"
-            },
-            {
-              "type": "vertical-stack",
-              "cards": [
-                {
-                  "type": "horizontal-stack",
-                  "cards": [
-                    {
-                      "type": "custom:mini-graph-card",
-                      "align_state": "left",
-                      "entities": [
-                        {
-                          "entity": "sensor.shelly_shplg_s_9a53ab_current_consumption",
-                          "color": "#3399ff"
-                        }
-                      ],
-                      "font_size": 80,
-                      "font_size_header": 15,
-                      "height": 85,
-                      "hour24": true,
-                      "hours_to_show": 24,
-                      "icon": "mdi:gauge",
-                      "points_per_hour": 6,
-                      "line_width": 4,
-                      "show": {
-                        "extrema": false,
-                        "icon": true,
-                        "labels": false,
-                        "name": true,
-                        "average": false,
-                        "state": true
-                      },
-                      "card_mod": {
-                        "style": {
-                          ".": "#states > * {\n  margin: 2px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                        }
-                      }
-                    },
-                    {
-                      "type": "custom:mini-graph-card",
-                      "align_state": "left",
-                      "entities": [
-                        {
-                          "entity": "sensor.shelly_shplg_s_9a5381_current_consumption",
-                          "color": "#3399ff"
-                        }
-                      ],
-                      "font_size": 80,
-                      "font_size_header": 15,
-                      "height": 85,
-                      "hour24": true,
-                      "hours_to_show": 24,
-                      "icon": "mdi:gauge",
-                      "points_per_hour": 6,
-                      "line_width": 4,
-                      "show": {
-                        "extrema": false,
-                        "icon": true,
-                        "labels": false,
-                        "name": true,
-                        "average": false,
-                        "state": true
-                      },
-                      "card_mod": {
-                        "style": {
-                          ".": "#states > * {\n  margin: 2px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "horizontal-stack",
-                  "cards": [
-                    {
-                      "type": "custom:mini-graph-card",
-                      "align_state": "left",
-                      "entities": [
-                        {
-                          "entity": "sensor.shelly_shplg_s_9d9823_current_consumption",
-                          "color": "#3399ff"
-                        }
-                      ],
-                      "font_size": 80,
-                      "font_size_header": 15,
-                      "height": 85,
-                      "hour24": true,
-                      "hours_to_show": 24,
-                      "icon": "mdi:gauge",
-                      "points_per_hour": 6,
-                      "line_width": 4,
-                      "show": {
-                        "extrema": false,
-                        "icon": true,
-                        "labels": false,
-                        "name": true,
-                        "average": false,
-                        "state": true
-                      },
-                      "card_mod": {
-                        "style": {
-                          ".": "#states > * {\n  margin: 2px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                        }
-                      }
-                    },
-                    {
-                      "type": "custom:mini-graph-card",
-                      "align_state": "left",
-                      "entities": [
-                        {
-                          "entity": "sensor.shelly_shsw_pm_98cdac1f389e_current_consumption",
-                          "color": "#3399ff"
-                        }
-                      ],
-                      "font_size": 80,
-                      "font_size_header": 15,
-                      "height": 85,
-                      "hour24": true,
-                      "hours_to_show": 24,
-                      "icon": "mdi:gauge",
-                      "points_per_hour": 6,
-                      "line_width": 4,
-                      "show": {
-                        "extrema": false,
-                        "icon": true,
-                        "labels": false,
-                        "name": true,
-                        "average": false,
-                        "state": true
-                      },
-                      "card_mod": {
-                        "style": {
-                          ".": "#states > * {\n  margin: 2px 0px !important;\n}\nha-card {\n  border: solid 1px var(--primary-color);\n  background-color: var(--ha-card-background);\n}\n"
-                        }
-                      }
-                    }
-                  ]
                 }
               ]
             },
             {
-              "type": "iframe",
-              "url": "https://grafana.bloomlan.nl/d/PbO_uVKVk/home-assistant?orgId=1&viewPanel=6&kiosk",
-              "aspect_ratio": "75%"
+              "type": "custom:gap-card",
+              "height": 80
             },
             {
-              "type": "iframe",
-              "url": "https://grafana.bloomlan.nl/d/PbO_uVKVk/home-assistant?orgId=1&viewPanel=5&kiosk",
-              "aspect_ratio": "75%"
+              "type": "custom:stack-in-card",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/home_mobile"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:robot-vacuum",
+                      "icon_color": "{{ 'blue' if is_state('input_boolean.stofzuig_popup', 'on') else\n'var(--disabled-text-color)' }}",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "#vacuum"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:server",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/system"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:flash",
+                      "icon_color": "{{ 'var(--disabled-text-color)' if is_state('input_boolean.stofzuig_popup', 'on') else 'blue' }}",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/energy"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:battery-60",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/batteries"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:cctv",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/camera"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:cogs",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/config/dashboard"
+                      }
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card {\n  background: transparent;\n  border: none;\n}\n"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n  padding: 12px 24px !important;\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: calc(100% - 40px);\n  max-width: 420px;\n  z-index: 999;\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
+              }
+            }
+          ],
+          "type": "custom:vertical-layout"
+        },
+        {
+          "type": "custom:vertical-layout",
+          "title": "Batteries",
+          "path": "batteries",
+          "icon": "mdi:battery",
+          "cards": [
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Miep",
+              "icon": "mdi:robot-vacuum",
+              "hash": "#vacuum",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Automatisch stofzuigen {{ 'Aan' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'Uit' }}",
+                  "icon": "{{ 'mdi:robot-vacuum' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'mdi:robot-vacuum-off' }}",
+                  "icon_color": "{{ 'blue' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'disabled' }}",
+                  "entity": "automation.vacuum_kitchen_and_living",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start stofzuigen",
+                  "icon": "mdi:play",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "green",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Pauzeer stofzuigen",
+                  "icon": "mdi:pause",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.pause",
+                    "target": {
+                      "device_id": [
+                        "122a8a65b1a8e6870391ff4dd677c276"
+                      ]
+                    }
+                  },
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Terug naar dock",
+                  "icon": "mdi:home-map-marker",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "show_state": false,
+                  "show_name": true,
+                  "camera_view": "auto",
+                  "fit_mode": "cover",
+                  "type": "picture-entity",
+                  "entity": "image.miep_woonkamer_en_keuken",
+                  "image": {
+                    "media_content_id": "https://demo.home-assistant.io/stub_config/bedroom.png"
+                  },
+                  "show_entity_picture": false,
+                  "name": "Woonkamer en keuken",
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "open_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_on",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "close_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_off",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
+              },
+              "cards": [
+                {
+                  "type": "custom:auto-entities",
+                  "card_param": "entities",
+                  "card": {
+                    "type": "entities",
+                    "title": "Batteries",
+                    "card_mod": {
+                      "style": {
+                        ".card-content": "padding: 0px 8px 8px 8px !important;\nmax-height: 350px;\noverflow-y: auto;\n",
+                        ".": "ha-card {\n  border-style: none !important;\n  background: none !important;\n  box-shadow: none !important;\n}\nh1.card-header {\n  padding: 16px 16px 8px !important;\n}\nha-card .card-content > * {\n  margin: 0px !important;\n  padding: 0px !important;\n}\n"
+                      }
+                    }
+                  },
+                  "filter": {
+                    "include": [
+                      {
+                        "entity_id": "sensor.*_battery_plus",
+                        "options": {
+                          "type": "custom:button-card",
+                          "show_name": false,
+                          "show_state": false,
+                          "show_icon": true,
+                          "icon": "[[[\n  const p = Number(entity.state);\n  if (p >= 95) return \"mdi:battery\";\n  if (p >= 15) return \"mdi:battery-\" + (Math.floor(p / 10) * 10);\n  return \"mdi:battery-alert\";\n]]]\n",
+                          "custom_fields": {
+                            "title": "[[[\n  return entity.attributes.device_name ||\n         entity.attributes.friendly_name.replace(' Battery+','');\n]]]\n",
+                            "level": "[[[ return entity.state + \"%\"; ]]]\n",
+                            "battery": "[[[\n  const qty = entity.attributes.battery_quantity || \"\";\n  const type = entity.attributes.battery_type || \"\";\n  return qty ? `${qty}× ${type}` : type;\n]]]\n"
+                          },
+                          "styles": {
+                            "grid": [
+                              {
+                                "grid-template-areas": "\"i title battery\" \"i level battery\""
+                              },
+                              {
+                                "grid-template-columns": "52px 1fr auto"
+                              },
+                              {
+                                "grid-template-rows": "min-content min-content"
+                              },
+                              {
+                                "padding-top": "3px"
+                              }
+                            ],
+                            "card": [
+                              {
+                                "height": "54px"
+                              },
+                              {
+                                "border-radius": "27px"
+                              },
+                              {
+                                "padding": "6px 12px"
+                              },
+                              {
+                                "margin-bottom": "8px"
+                              },
+                              {
+                                "overflow": "hidden"
+                              },
+                              {
+                                "border": "none"
+                              },
+                              {
+                                "background": "[[[\n  const p = Number(entity.state);\n  const r = p <= 50 ? 220 : Math.floor(220 - (p - 50) * 80 / 50);\n  const g = p >= 50 ? 200 : Math.floor(90 + (p * 110 / 50));\n  const b = p >= 50 ? 165 : Math.floor(90 + (p * 75 / 50));\n  return `linear-gradient(90deg, rgba(${r},${g},${b},0.95) 0%, rgba(${r},${g},${b},0.95) ${p}%, rgba(235,235,235,0.95) ${p}%)`;\n]]]\n"
+                              }
+                            ],
+                            "img_cell": [
+                              {
+                                "width": "36px"
+                              },
+                              {
+                                "height": "36px"
+                              },
+                              {
+                                "border-radius": "50%"
+                              },
+                              {
+                                "background": "rgba(255,255,255,0.95)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "width": "22px"
+                              },
+                              {
+                                "color": "#333333"
+                              }
+                            ],
+                            "custom_fields": {
+                              "title": [
+                                {
+                                  "justify-self": "start"
+                                },
+                                {
+                                  "align-self": "end"
+                                },
+                                {
+                                  "font-weight": 700
+                                },
+                                {
+                                  "font-size": "14px"
+                                }
+                              ],
+                              "level": [
+                                {
+                                  "justify-self": "start"
+                                },
+                                {
+                                  "align-self": "start"
+                                },
+                                {
+                                  "font-size": "11px"
+                                },
+                                {
+                                  "opacity": 0.75
+                                }
+                              ],
+                              "battery": [
+                                {
+                                  "justify-self": "end"
+                                },
+                                {
+                                  "align-self": "center"
+                                },
+                                {
+                                  "font-size": "14px"
+                                },
+                                {
+                                  "opacity": 0.85
+                                },
+                                {
+                                  "padding-right": "6px"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "entity_id": "sensor.vanne_*_battery",
+                        "options": {
+                          "type": "custom:button-card",
+                          "show_name": false,
+                          "show_state": false,
+                          "show_icon": true,
+                          "icon": "[[[\n  return entity.state === 'Low' \n    ? \"mdi:battery-10\" \n    : \"mdi:battery\";\n]]]\n",
+                          "custom_fields": {
+                            "title": "[[[ \n  return entity.attributes.friendly_name\n    .replace(' Battery','')\n    .replace('Vanne', 'Radiatorknop'); \n]]]\n",
+                            "level": "[[[ return entity.state; ]]]\n",
+                            "battery": "[[[ \n  const sensor_id = entity.entity_id.replace('sensor.vanne', 'sensor.radiatorknop').replace('_battery', '_battery_type');\n  const type = states[sensor_id] ? states[sensor_id].state : \"\";\n  return type ? `1x ${type}` : \"\";\n]]]\n"
+                          },
+                          "styles": {
+                            "grid": [
+                              {
+                                "grid-template-areas": "\"i title battery\" \"i level battery\""
+                              },
+                              {
+                                "grid-template-columns": "52px 1fr auto"
+                              },
+                              {
+                                "grid-template-rows": "min-content min-content"
+                              },
+                              {
+                                "padding-top": "3px"
+                              }
+                            ],
+                            "card": [
+                              {
+                                "height": "54px"
+                              },
+                              {
+                                "border-radius": "27px"
+                              },
+                              {
+                                "padding": "6px 12px"
+                              },
+                              {
+                                "margin-bottom": "8px"
+                              },
+                              {
+                                "border": "none"
+                              },
+                              {
+                                "background": "[[[\n  return entity.state === 'Low' \n    ? \"rgba(220,90,90,0.95)\" \n    : \"rgba(140,200,165,0.95)\";\n]]]\n"
+                              }
+                            ],
+                            "img_cell": [
+                              {
+                                "width": "36px"
+                              },
+                              {
+                                "height": "36px"
+                              },
+                              {
+                                "border-radius": "50%"
+                              },
+                              {
+                                "background": "rgba(255,255,255,0.95)"
+                              }
+                            ],
+                            "icon": [
+                              {
+                                "width": "22px"
+                              },
+                              {
+                                "color": "#333333"
+                              }
+                            ],
+                            "custom_fields": {
+                              "title": [
+                                {
+                                  "justify-self": "start"
+                                },
+                                {
+                                  "align-self": "end"
+                                },
+                                {
+                                  "font-weight": 700
+                                },
+                                {
+                                  "font-size": "14px"
+                                }
+                              ],
+                              "level": [
+                                {
+                                  "justify-self": "start"
+                                },
+                                {
+                                  "align-self": "start"
+                                },
+                                {
+                                  "font-size": "11px"
+                                },
+                                {
+                                  "opacity": 0.75
+                                }
+                              ],
+                              "battery": [
+                                {
+                                  "justify-self": "end"
+                                },
+                                {
+                                  "align-self": "center"
+                                },
+                                {
+                                  "font-size": "14px"
+                                },
+                                {
+                                  "opacity": 0.85
+                                },
+                                {
+                                  "padding-right": "6px"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "sort": {
+                    "method": "state",
+                    "numeric": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:gap-card",
+              "height": 80
+            },
+            {
+              "type": "custom:stack-in-card",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/home_mobile"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:robot-vacuum",
+                      "icon_color": "{{ 'blue' if is_state('input_boolean.stofzuig_popup', 'on') else\n'var(--disabled-text-color)' }}",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "#vacuum"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:server",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/system"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:flash",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/energy"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:battery-60",
+                      "icon_color": "{{ 'var(--disabled-text-color)' if is_state('input_boolean.stofzuig_popup', 'on') else 'blue' }}",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/batteries"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:cctv",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/camera"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:cogs",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/config/dashboard"
+                      }
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card {\n  background: transparent;\n  border: none;\n}\n"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n  padding: 12px 24px !important;\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: calc(100% - 40px);\n  max-width: 420px;\n  z-index: 999;\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
+              }
             }
           ]
         }
