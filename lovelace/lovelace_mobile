@@ -3413,14 +3413,14 @@
                   "card_mod": {
                     "style": {
                       "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative; /* 👈 Dit zorgt ervoor dat de knop binnen deze sectie blijft */\n}\ndiv.card-content {\n  padding-bottom: 0px\n}\n/* 👇 Dit zet de knop perfect rechtsboven, op gelijke hoogte met de titel tekst */\n.nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative;\n} div.card-content {\n  padding-bottom: 0px\n} .nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
                     }
                   },
                   "entities": [
                     {
                       "type": "custom:mushroom-title-card",
                       "title": "Home Assistant",
-                      "subtitle": "{# Tel dynamisch hoeveel update entiteiten van de Supervisor op 'on' staan #} {% set ns = namespace(count=0) %} {% for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if \"update.\" in ent %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if \"host\" in device_attr(devid, \"name\")|lower and update_ent.id == '' %}\n    {% set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {% endif %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
+                      "subtitle": "{% set ns = namespace(count=0) %} {% for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if \"update.\" in ent %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if \"host\" in device_attr(devid, \"name\")|lower and update_ent.id == '' %}\n    {% set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {% endif %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
                     },
                     {
                       "type": "custom:mushroom-chips-card",
@@ -3474,14 +3474,12 @@
                 },
                 {
                   "type": "custom:auto-entities",
+                  "card_param": "cards",
                   "card": {
-                    "type": "entities",
-                    "card_mod": {
-                      "style": "ha-card {\n  border-style: none;\n  background: none;\n  --mush-title-font-size: 17px;\n  --mush-title-padding: 0px 10px 0px;\n}\nh1.card-header{\n  padding: 6px 16px 0px;\n}\ndiv.card-content {\n  padding-top: 0px;\n  padding-bottom: 0px;\n}\n.card-content {\n    max-height: 350px;\n    overflow-y: scroll;\n}\n"
-                    }
+                    "type": "vertical-stack"
                   },
                   "filter": {
-                    "template": "{%- set ns = namespace(device_string=\"\") %} {%- for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {%- set name = device_attr(devid, \"name\") %}\n  {%- set update_ent = namespace(id='') %}\n  \n  {%- for ent in device_entities(devid) %}\n    {%- if \"update.\" in ent %}\n      {%- set update_ent.id = ent %}\n    {%- endif %}\n  {%- endfor %}\n  \n  {%- if \"host\" in name.lower() and update_ent.id == '' %}\n    {%- set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  \n  {# Alleen toevoegen aan de lijst als de update-entiteit bestaat én op 'on' (beschikbaar) staat #}\n  {%- if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {%- set ns.device_string = ns.device_string ~ \"1_\" ~ name ~ \"_\" ~ devid ~ \";\" %}\n  {%- endif %}\n{%- endfor %}\n{%- set sorted_devices = ns.device_string.split(';') | reject('eq', '') | sort %} {%- set cards_list = namespace(items=[]) %} {%- set total_devices = sorted_devices | length %}\n{%- for item in sorted_devices %}\n  {%- set loop_index = loop.index %}\n  {%- set parts = item.split('_') %}\n  {%- set devid = parts[-1] %}\n  {%- set name = item | replace(parts[0] ~ \"_\", \"\") | replace(\"_\" ~ devid, \"\") %}\n  \n  {%- set dev = namespace(running='', newest_version='', version='', cpu_percent='', memory_percent='', update='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"running\" in ent or (\"state\" in ent and \"update\" not in ent) %}{% set dev.running = ent %}{% endif %}\n    {%- if \"newest_version\" in ent or \"latest_version\" in ent %}{% set dev.newest_version = ent %}{% endif %}\n    {%- if (\"version\" in ent or \"installed\" in ent or \"current\" in ent) and \"newest\" not in ent and \"latest\" not in ent and \"update.\" not in ent %}{% set dev.version = ent %}{% endif %}\n    {%- if \"cpu_percent\" in ent %}{% set dev.cpu_percent = ent %}{% endif %}\n    {%- if \"memory_percent\" in ent %}{% set dev.memory_percent = ent %}{% endif %}\n    {%- if \"update.\" in ent %}{% set dev.update = ent %}{% endif %}\n  {%- endfor %}\n  \n  {%- if \"host\" in name.lower() and dev.update == '' %}\n    {%- set dev.update = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  \n  {%- set is_system = \"home assistant\" in name.lower() or \"matter\" in name.lower() or \"operating system\" in name.lower() or \"host\" in name.lower() %}\n  {%- if is_system %}\n    {%- set dev.cpu_percent = 'sensor.processor_use' if states('sensor.processor_use') != 'unknown' else dev.cpu_percent %}\n    {%- set dev.memory_percent = 'sensor.memory_use_percent' if states('sensor.memory_use_percent') != 'unknown' else dev.memory_percent %}\n    {%- if dev.update > '' %}\n      {%- set dev.version = state_attr(dev.update, 'installed_version') | string if state_attr(dev.update, 'installed_version') != none else dev.version %}\n      {%- set dev.newest_version = state_attr(dev.update, 'latest_version') | string if state_attr(dev.update, 'latest_version') != none else dev.newest_version %}\n    {%- endif %}\n  {%- endif %}\n  \n  {%- set chips = [] %}\n  {%- if dev.running > '' and states(dev.running) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.running, 'icon_color': 'green'}] %}\n  {%- elif is_system %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:play', 'icon_color': 'green', 'content': 'Running'}] %}\n  {%- endif %}\n  \n  {%- if dev.version > '' and states(dev.version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.version, 'icon_color': 'green', 'icon': 'mdi:package-variant-closed-check'}] %}\n  {%- elif is_system and dev.version > '' and dev.version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant-closed-check', 'icon_color': 'green', 'content': dev.version}] %}\n  {%- endif %}\n  \n  {%- if dev.newest_version > '' and states(dev.newest_version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.newest_version, 'icon_color': 'purple', 'icon': 'mdi:package-variant'}] %}\n  {%- elif is_system and dev.newest_version > '' and dev.newest_version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant', 'icon_color': 'purple', 'content': dev.newest_version}] %}\n  {%- endif %}\n  \n  {%- set title_card = {'type': 'custom:mushroom-title-card', 'title': name} %}\n  {%- set cards_list.items = cards_list.items + [title_card] %}\n  \n  {%- if chips | length > 0 %}\n    {%- set chips_card = {'type': 'custom:mushroom-chips-card', 'chips': chips} %}\n    {%- set cards_list.items = cards_list.items + [chips_card] %}\n  {%- endif %}\n  \n  {%- if dev.update > '' %}\n    {%- set bottom_margin = '20px' if loop_index == total_devices else '12px' %}\n    {%- set update_card = {'type': 'custom:mushroom-update-card', 'entity': dev.\n"
+                    "template": "{%- set ns = namespace(device_string=\"\") %}  {%- for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {%- set name = device_attr(devid, \"name\") %}\n  {%- set update_ent = namespace(id='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"update.\" in ent %}{%- set update_ent.id = ent %}{%- endif %}\n  {% endfor %}\n  {%- if \"host\" in name.lower() and update_ent.id == '' %}\n    {%- set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  {%- if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {%- set ns.device_string = ns.device_string ~ \"1_\" ~ name ~ \"_\" ~ devid ~ \";\" %}\n  {%- endif %}\n{%- endfor %} {%- set sorted_devices = ns.device_string.split(';') | reject('eq', '') | sort %}  {%- set cards_list = namespace(items=[]) %} {%- for item in sorted_devices %}\n  {%- set parts = item.split('_') %}\n  {%- set devid = parts[-1] %}\n  {%- set name = item | replace(parts[0] ~ \"_\", \"\") | replace(\"_\" ~ devid, \"\") %}\n  {%- set dev = namespace(running='', newest_version='', version='', cpu_percent='', memory_percent='', update='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"running\" in ent or (\"state\" in ent and \"update\" not in ent) %}{% set dev.running = ent %}{% endif %}\n    {%- if \"newest_version\" in ent or \"latest_version\" in ent %}{% set dev.newest_version = ent %}{% endif %}\n    {%- if (\"version\" in ent or \"installed\" in ent or \"current\" in ent) and \"newest\" not in ent and \"latest\" not in ent and \"update.\" not in ent %}{% set dev.version = ent %}{% endif %}\n    {%- if \"cpu_percent\" in ent %}{% set dev.cpu_percent = ent %}{% endif %}\n    {%- if \"memory_percent\" in ent %}{% set dev.memory_percent = ent %}{% endif %}\n    {%- if \"update.\" in ent %}{% set dev.update = ent %}{% endif %}\n  {%- endfor %}\n  {%- if \"host\" in name.lower() and dev.update == '' %}\n    {%- set dev.update = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  {%- set is_system = \"home assistant\" in name.lower() or \"matter\" in name.lower() or \"operating system\" in name.lower() or \"host\" in name.lower() %}\n  {%- if is_system %}\n    {%- set dev.cpu_percent = 'sensor.processor_use' if states('sensor.processor_use') != 'unknown' else dev.cpu_percent %}\n    {%- set dev.memory_percent = 'sensor.memory_use_percent' if states('sensor.memory_use_percent') != 'unknown' else dev.memory_percent %}\n    {%- if dev.update > '' %}\n      {%- set dev.version = state_attr(dev.update, 'installed_version') | string if state_attr(dev.update, 'installed_version') != none else dev.version %}\n      {%- set dev.newest_version = state_attr(dev.update, 'latest_version') | string if state_attr(dev.update, 'latest_version') != none else dev.newest_version %}\n    {%- endif %}\n  {%- endif %}\n  {%- set chips = [] %}\n  {%- if dev.running > '' and states(dev.running) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.running, 'icon_color': 'green'}] %}\n  {%- elif is_system %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:play', 'icon_color': 'green', 'content': 'Running'}] %}\n  {%- endif %}\n  {%- if dev.version > '' and states(dev.version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.version, 'icon_color': 'green', 'icon': 'mdi:package-variant-closed-check'}] %}\n  {%- elif is_system and dev.version > '' and dev.version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant-closed-check', 'icon_color': 'green', 'content': dev.version}] %}\n  {%- endif %}\n  {%- if dev.newest_version > '' and states(dev.newest_version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.newest_version, 'icon_color': 'purple', 'icon': 'mdi:package-variant'}] %}\n  {%- elif is_system and dev.newest_version > '' and dev.newest_version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant', 'icon_color': 'purple', 'content': dev.newest_version}] %}\n  {%- endif %}\n  {%- if dev.cpu_percent > '' and states(dev.cpu_percent) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:cpu-64-bit', 'icon_color': 'blue', 'content': states(dev.cpu_percent) ~ '%'}] %}\n  {%- endif %}\n  {%- if dev.memory_percent > '' and states(dev.memory_percent) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:chip', 'icon_color': 'orange', 'content': states(dev.memory_percent) ~ '%'}] %}\n  {%- endif %}\n  \n  {%- set title_card = {\n    'type': 'custom:mushroom-title-card',\n    'title': name,\n    'card_mod': {\n      'style': 'ha-card { --mush-title-font-size: 17px; padding: 12px 16px 0px !important; }'\n    }\n  } %}\n  {%- set chips_card = {\n    'type': 'custom:mushroom-chips-card',\n    'chips': chips,\n    'card_mod': {\n      'style': 'ha-card { padding: 0px 16px 8px !important; }'\n    }\n  } %}\n  {%- set update_card = {\n    'type': 'custom:mushroom-update-card',\n    'entity': dev.update,\n    'layout': 'horizontal',\n    'primary_info': 'name',\n    'secondary_info': 'state',\n    'card_mod': {\n      'style': 'ha-card { position: relative; margin: 0px 16px 16px 16px !important; border: 1px solid var(--primary-color) !important; border-radius: 12px !important; background: var(--card-background-color) !important; padding-right: 90px !important; }'\n    }\n  } %}\n  {%- set action_buttons_card = {\n    'type': 'custom:mushroom-chips-card',\n    'alignment': 'end',\n    'card_mod': {\n      'style': 'ha-card { position: absolute; margin-top: -72px; right: 24px; z-index: 3; background: none !important;} ha-chip { --chip-box-shadow: none !important; --chip-background: transparent !important; background: none !important; border: 1px solid var(--primary-color) !important; border-radius: 8px !important; width: 36px; height: 36px; justify-content: center; padding: 0px !important; margin-left: 8px !important; }'\n    },\n    'chips': [\n      {\n        'type': 'template',\n        'icon': 'mdi:minus-circle-outline',\n        'icon_color': 'disabled',\n        'tap_action': { 'action': 'call-service', 'service': 'update.skip', 'target': { 'entity_id': dev.update } }\n      },\n      {\n        'type': 'template',\n        'icon': 'mdi:cellphone-arrow-down',\n        'icon_color': 'primary',\n        'tap_action': { 'action': 'call-service', 'service': 'update.install', 'target': { 'entity_id': dev.update } }\n      }\n    ]\n  } %}\n  {%- set cards_list.items = cards_list.items + [title_card, chips_card, update_card, action_buttons_card] %}\n{%- endfor %} {{ cards_list.items | tojson }}\n"
                   }
                 }
               ]
@@ -4601,6 +4599,78 @@
               "card_mod": {
                 "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n  padding: 12px 24px !important;\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: calc(100% - 40px);\n  max-width: 420px;\n  z-index: 999;\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
               }
+            }
+          ]
+        },
+        {
+          "type": "custom:vertical-layout",
+          "path": "cameras",
+          "title": "Cameras",
+          "icon": "mdi:cctv",
+          "cards": [
+            {
+              "square": false,
+              "columns": 1,
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "entity": "camera.deurbel",
+                      "state": "idle"
+                    }
+                  ],
+                  "card": {
+                    "show_state": true,
+                    "show_name": true,
+                    "type": "picture-entity",
+                    "entity": "camera.deurbel",
+                    "camera_image": "camera.deurbel",
+                    "tap_action": {
+                      "action": "call-service",
+                      "service": "camera.turn_on",
+                      "data": {},
+                      "target": {
+                        "entity_id": "camera.deurbel"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "conditional",
+                  "conditions": [
+                    {
+                      "entity": "camera.deurbel",
+                      "state": "streaming"
+                    }
+                  ],
+                  "card": {
+                    "type": "vertical-stack",
+                    "cards": [
+                      {
+                        "show_name": true,
+                        "show_icon": false,
+                        "type": "button",
+                        "tap_action": {
+                          "action": "call-service",
+                          "service": "camera.turn_off",
+                          "data": {},
+                          "target": {
+                            "entity_id": "camera.deurbel"
+                          }
+                        },
+                        "entity": "camera.deurbel",
+                        "name": "Stop"
+                      },
+                      {
+                        "type": "custom:webrtc-camera",
+                        "entity": "camera.front_doorbell"
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }
