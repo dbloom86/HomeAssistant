@@ -1,0 +1,9 @@
+api:
+  password: rtsp
+  username: rtsp
+rtsp:
+  password: rtsp
+  username: rtsp
+streams:
+  T8213P2123200808:
+    - tcp://127.0.0.1:65535

@@ -1848,7 +1848,7 @@
                       "icon_color": "var(--disabled-text-color)",
                       "tap_action": {
                         "action": "navigate",
-                        "navigation_path": "/lovelace-mobile/camera"
+                        "navigation_path": "/lovelace-mobile/cameras"
                       }
                     },
                     {
@@ -3812,7 +3812,7 @@
                       "icon_color": "var(--disabled-text-color)",
                       "tap_action": {
                         "action": "navigate",
-                        "navigation_path": "/lovelace-mobile/camera"
+                        "navigation_path": "/lovelace-mobile/cameras"
                       }
                     },
                     {
@@ -4071,7 +4071,7 @@
                       "icon_color": "var(--disabled-text-color)",
                       "tap_action": {
                         "action": "navigate",
-                        "navigation_path": "/lovelace-mobile/camera"
+                        "navigation_path": "/lovelace-mobile/cameras"
                       }
                     },
                     {
@@ -4578,7 +4578,7 @@
                       "icon_color": "var(--disabled-text-color)",
                       "tap_action": {
                         "action": "navigate",
-                        "navigation_path": "/lovelace-mobile/camera"
+                        "navigation_path": "/lovelace-mobile/cameras"
                       }
                     },
                     {
@@ -4609,68 +4609,160 @@
           "icon": "mdi:cctv",
           "cards": [
             {
-              "square": false,
-              "columns": 1,
-              "type": "grid",
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px !important;\n  overflow: hidden !important; /* Dwingt alles binnen de 30px ronding */\n}\n"
+              },
               "cards": [
                 {
-                  "type": "conditional",
-                  "conditions": [
+                  "type": "grid",
+                  "square": false,
+                  "columns": 1,
+                  "cards": [
                     {
-                      "entity": "camera.deurbel",
-                      "state": "idle"
-                    }
-                  ],
-                  "card": {
-                    "show_state": true,
-                    "show_name": true,
-                    "type": "picture-entity",
-                    "entity": "camera.deurbel",
-                    "camera_image": "camera.deurbel",
-                    "tap_action": {
-                      "action": "call-service",
-                      "service": "camera.turn_on",
-                      "data": {},
-                      "target": {
-                        "entity_id": "camera.deurbel"
-                      }
-                    }
-                  }
-                },
-                {
-                  "type": "conditional",
-                  "conditions": [
-                    {
-                      "entity": "camera.deurbel",
-                      "state": "streaming"
-                    }
-                  ],
-                  "card": {
-                    "type": "vertical-stack",
-                    "cards": [
-                      {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.deurbel",
+                          "state": "idle"
+                        }
+                      ],
+                      "card": {
+                        "show_state": true,
                         "show_name": true,
-                        "show_icon": false,
-                        "type": "button",
+                        "type": "picture-entity",
+                        "entity": "camera.deurbel",
+                        "camera_image": "image.deurbel_event_image",
                         "tap_action": {
                           "action": "call-service",
-                          "service": "camera.turn_off",
-                          "data": {},
+                          "service": "camera.turn_on",
                           "target": {
                             "entity_id": "camera.deurbel"
                           }
-                        },
-                        "entity": "camera.deurbel",
-                        "name": "Stop"
-                      },
-                      {
-                        "type": "custom:webrtc-camera",
-                        "entity": "camera.front_doorbell"
+                        }
                       }
-                    ]
-                  }
+                    },
+                    {
+                      "type": "conditional",
+                      "conditions": [
+                        {
+                          "entity": "camera.deurbel",
+                          "state": "streaming"
+                        }
+                      ],
+                      "card": {
+                        "type": "vertical-stack",
+                        "cards": [
+                          {
+                            "show_name": true,
+                            "show_icon": false,
+                            "type": "button",
+                            "tap_action": {
+                              "action": "call-service",
+                              "service": "camera.turn_off",
+                              "target": {
+                                "entity_id": "camera.deurbel"
+                              }
+                            },
+                            "entity": "camera.deurbel",
+                            "name": "Stop",
+                            "card_mod": {
+                              "style": "ha-card { border: none !important; box-shadow: none !important; }\n"
+                            }
+                          },
+                          {
+                            "type": "custom:webrtc-camera",
+                            "url": "rtsp://127.0.0.1:8554/T8213P2123200808",
+                            "card_mod": {
+                              "style": "video {\n  border-radius: 0 0 30px 30px !important;\n  display: block;\n}\n"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
                 }
               ]
+            },
+            {
+              "type": "custom:stack-in-card",
+              "cards": [
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "center",
+                  "chips": [
+                    {
+                      "type": "template",
+                      "icon": "mdi:home",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/home_mobile"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:robot-vacuum",
+                      "icon_color": "{{ 'blue' if is_state('input_boolean.stofzuig_popup', 'on') else\n'var(--disabled-text-color)' }}",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "#vacuum"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:server",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/system"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:flash",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/energy"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:battery-60",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/batteries"
+                      }
+                    },
+                    {
+                      "type": "template",
+                      "icon": "mdi:cctv",
+                      "icon_color": "{{ 'var(--disabled-text-color)' if is_state('input_boolean.stofzuig_popup', 'on') else 'blue' }}",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/lovelace-mobile/cameras"
+                      }
+                    },
+                    {
+                      "type": "action",
+                      "icon": "mdi:cogs",
+                      "icon_color": "var(--disabled-text-color)",
+                      "tap_action": {
+                        "action": "navigate",
+                        "navigation_path": "/config/dashboard"
+                      }
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card {\n  background: transparent;\n  border: none;\n}\n"
+                  }
+                }
+              ],
+              "card_mod": {
+                "style": "ha-card {\n  background: rgba(30, 30, 30, 0.35);\n  backdrop-filter: blur(14px);\n  -webkit-backdrop-filter: blur(14px);\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n  padding: 12px 24px !important;\n  position: fixed;\n  bottom: 20px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: calc(100% - 40px);\n  max-width: 420px;\n  z-index: 999;\n  /* 👇 DIT is de “zweeflaag” */\n  box-shadow:\n    0 20px 50px rgba(0, 0, 0, 0.65),\n    0 10px 20px rgba(0, 0, 0, 0.45),\n    0 2px 6px rgba(0, 0, 0, 0.35);\n}\n"
+              }
             }
           ]
         }
