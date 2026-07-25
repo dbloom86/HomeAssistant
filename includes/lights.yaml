@@ -2,119 +2,120 @@
 # Slaapkamer
 #=====================
 
-  - platform: group
-    name: Lampen Slaapkamer
-    entities:
-      - light.shelly_shsw_1_40f520009959
+- platform: group
+  name: Lampen Slaapkamer
+  entities:
+    - light.shelly_shsw_1_40f520009959
 
 #=====================
 # Achtertuin
 #=====================
 
-  - platform: group
-    name: Lampen Achtertuin
-    entities:
-      - light.shelly_shsw_1_40f52000c449
-      - light.lampjes_veranda
+- platform: group
+  name: Lampen Achtertuin
+  entities:
+    - light.shelly_shsw_1_40f52000c449
+    - light.lampjes_veranda
 
 #=====================
 # Kantoor
 #=====================
 
-  - platform: group
-    name: Lampen Kantoor
-    entities:
-      - light.lamp_hoekje
+- platform: group
+  name: Lampen Kantoor
+  entities:
+    - light.lamp_hoekje
 
 #=====================
 # Woonkamer
 #=====================
 
-  - platform: group
-    name: Lampen Woonkamer
-    entities:
-      - light.lamp_bank_hoek
-      - light.lamp_trap
-      - light.lamp_achterdeur
-      - light.lamp_haard
+- platform: group
+  name: Lampen Woonkamer
+  entities:
+    - light.lamp_bank_hoek
+    - light.lamp_trap
+    - light.lamp_achterdeur
+    - light.lamp_haard
+    - light.lamp_schilderij
 
 #=====================
 # Badkamer
 #=====================
 
-  - platform: group
-    name: Lampen Badkamer
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Badkamer
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Keuken
 #=====================
 
-  - platform: group
-    name: Lampen Keuken
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Keuken
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Slaapkamer Luca
 #=====================
 
-  - platform: group
-    name: Lampen Luca
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Luca
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Slaapkamer Fynn
 #=====================
 
-  - platform: group
-    name: Lampen Fynn
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Fynn
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Gang
 #=====================
 
-  - platform: group
-    name: Lampen Gang
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Gang
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Toilet
 #=====================
 
-  - platform: group
-    name: Lampen Toilet
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Toilet
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Overloop
 #=====================
 
-  - platform: group
-    name: Lampen Overloop
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Overloop
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Overloop Zolder
 #=====================
 
-  - platform: group
-    name: Lampen Overloop Zolder
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Overloop Zolder
+  entities:
+    - light.verlichting_douche
 
 #=====================
 # Waskamer
 #=====================
 
-  - platform: group
-    name: Lampen Waskamer
-    entities:
-      - light.verlichting_douche
+- platform: group
+  name: Lampen Waskamer
+  entities:
+    - light.verlichting_douche
