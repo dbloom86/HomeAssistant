@@ -302,314 +302,6 @@
           "icon": "mdi:home",
           "cards": [
             {
-              "type": "custom:bubble-card",
-              "card_type": "pop-up",
-              "name": "Miep",
-              "icon": "mdi:robot-vacuum",
-              "hash": "#vacuum",
-              "cards": [
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Automatisch stofzuigen {{ 'Aan' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'Uit' }}",
-                  "icon": "{{ 'mdi:robot-vacuum' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'mdi:robot-vacuum-off' }}",
-                  "icon_color": "{{ 'blue' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'disabled' }}",
-                  "entity": "automation.vacuum_kitchen_and_living",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Start stofzuigen",
-                  "icon": "mdi:play",
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "tap_action": {
-                    "action": "perform-action",
-                    "perform_action": "vacuum.start",
-                    "target": {
-                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
-                    }
-                  },
-                  "color": "green",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Pauzeer stofzuigen",
-                  "icon": "mdi:pause",
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "tap_action": {
-                    "action": "perform-action",
-                    "perform_action": "vacuum.pause",
-                    "target": {
-                      "device_id": [
-                        "122a8a65b1a8e6870391ff4dd677c276"
-                      ]
-                    }
-                  },
-                  "color": "orange",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Terug naar dock",
-                  "icon": "mdi:home-map-marker",
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "tap_action": {
-                    "action": "perform-action",
-                    "perform_action": "vacuum.start",
-                    "target": {
-                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
-                    }
-                  },
-                  "color": "blue",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "show_state": false,
-                  "show_name": true,
-                  "camera_view": "auto",
-                  "fit_mode": "cover",
-                  "type": "picture-entity",
-                  "entity": "image.miep_woonkamer_en_keuken",
-                  "image": {
-                    "media_content_id": "https://demo.home-assistant.io/stub_config/bedroom.png"
-                  },
-                  "show_entity_picture": false,
-                  "name": "Woonkamer en keuken",
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
-                  }
-                }
-              ],
-              "sub_button": {
-                "main": [],
-                "bottom": []
-              },
-              "show_header": true,
-              "show_close_button": true,
-              "show_previous_button": false,
-              "show_icon": true,
-              "show_name": true,
-              "open_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_on",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "close_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_off",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "button_type": "name",
-              "popup_mode": "adaptive-dialog",
-              "with_bottom_offset": true,
-              "card_layout": "large",
-              "bg_color": "var(--ha-card-background)",
-              "bg_opacity": "50",
-              "hide_backdrop": false
-            },
-            {
-              "type": "custom:bubble-card",
-              "card_type": "pop-up",
-              "name": "Weersverwachting",
-              "icon": "mdi:weather-partly-cloudy",
-              "hash": "#weather",
-              "cards": [
-                {
-                  "show_current": true,
-                  "show_forecast": true,
-                  "type": "weather-forecast",
-                  "entity": "weather.fam_bloom",
-                  "forecast_type": "daily",
-                  "forecast_slots": 7,
-                  "name": "Weersverwachting",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
-                  }
-                }
-              ],
-              "sub_button": {
-                "main": [],
-                "bottom": []
-              },
-              "show_header": true,
-              "show_close_button": true,
-              "show_previous_button": false,
-              "show_icon": true,
-              "show_name": true,
-              "button_type": "name",
-              "popup_mode": "adaptive-dialog",
-              "with_bottom_offset": true,
-              "card_layout": "large",
-              "bg_color": "var(--ha-card-background)",
-              "bg_opacity": "50",
-              "hide_backdrop": false
-            },
-            {
-              "type": "custom:bubble-card",
-              "card_type": "pop-up",
-              "name": "Afval",
-              "icon": "mdi:trash-can-outline",
-              "hash": "#afval",
-              "cards": [
-                {
-                  "type": "custom:auto-entities",
-                  "card": {
-                    "type": "entities",
-                    "card_mod": {
-                      "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
-                    }
-                  },
-                  "filter": {
-                    "include": [
-                      {
-                        "options": {},
-                        "entity_id": "sensor.afval_gft"
-                      },
-                      {
-                        "options": {},
-                        "entity_id": "sensor.afval_pmd"
-                      },
-                      {
-                        "options": {},
-                        "entity_id": "sensor.afval_papier",
-                        "sort": {
-                          "method": "state"
-                        }
-                      }
-                    ],
-                    "exclude": []
-                  }
-                }
-              ],
-              "sub_button": {
-                "main": [],
-                "bottom": []
-              },
-              "show_header": true,
-              "show_close_button": true,
-              "show_previous_button": false,
-              "show_icon": true,
-              "show_name": true,
-              "button_type": "name",
-              "popup_mode": "adaptive-dialog",
-              "with_bottom_offset": true,
-              "card_layout": "large",
-              "bg_color": "var(--ha-card-background)",
-              "bg_opacity": "50",
-              "hide_backdrop": false
-            },
-            {
-              "type": "custom:bubble-card",
-              "card_type": "pop-up",
-              "name": "Scenes",
-              "icon": "mdi:palette-outline",
-              "hash": "#scenes",
-              "cards": [
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Standaard",
-                  "icon": "mdi:standard-definition",
-                  "features_position": "bottom",
-                  "entity": "input_boolean.standaard_scene",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "grid_options": {
-                    "columns": "full"
-                  },
-                  "color": "green",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Knippen",
-                  "icon": "mdi:scissors-cutting",
-                  "features_position": "bottom",
-                  "entity": "input_boolean.knippen_scene",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "grid_options": {
-                    "columns": "full"
-                  },
-                  "color": "orange",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Romantisch",
-                  "icon": "mdi:heart-multiple",
-                  "features_position": "bottom",
-                  "entity": "input_boolean.romantic_scene",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "grid_options": {
-                    "columns": "full"
-                  },
-                  "color": "red",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                }
-              ],
-              "sub_button": {
-                "main": [],
-                "bottom": []
-              },
-              "show_header": true,
-              "show_close_button": true,
-              "show_previous_button": false,
-              "show_icon": true,
-              "show_name": true,
-              "button_type": "name",
-              "popup_mode": "adaptive-dialog",
-              "with_bottom_offset": true,
-              "card_layout": "large",
-              "bg_color": "var(--ha-card-background)",
-              "bg_opacity": "50",
-              "hide_backdrop": false
-            },
-            {
               "type": "custom:button-card",
               "show_entity_picture": false,
               "show_icon": false,
@@ -1787,8 +1479,312 @@
               ]
             },
             {
-              "type": "custom:gap-card",
-              "height": 80
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Miep",
+              "icon": "mdi:robot-vacuum",
+              "hash": "#vacuum",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Automatisch stofzuigen {{ 'Aan' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'Uit' }}",
+                  "icon": "{{ 'mdi:robot-vacuum' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'mdi:robot-vacuum-off' }}",
+                  "icon_color": "{{ 'blue' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'disabled' }}",
+                  "entity": "automation.vacuum_kitchen_and_living",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start stofzuigen",
+                  "icon": "mdi:play",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "green",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Pauzeer stofzuigen",
+                  "icon": "mdi:pause",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.pause",
+                    "target": {
+                      "device_id": [
+                        "122a8a65b1a8e6870391ff4dd677c276"
+                      ]
+                    }
+                  },
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Terug naar dock",
+                  "icon": "mdi:home-map-marker",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "show_state": false,
+                  "show_name": true,
+                  "camera_view": "auto",
+                  "fit_mode": "cover",
+                  "type": "picture-entity",
+                  "entity": "image.miep_woonkamer_en_keuken",
+                  "image": {
+                    "media_content_id": "https://demo.home-assistant.io/stub_config/bedroom.png"
+                  },
+                  "show_entity_picture": false,
+                  "name": "Woonkamer en keuken",
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "open_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_on",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "close_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_off",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Weersverwachting",
+              "icon": "mdi:weather-partly-cloudy",
+              "hash": "#weather",
+              "cards": [
+                {
+                  "show_current": true,
+                  "show_forecast": true,
+                  "type": "weather-forecast",
+                  "entity": "weather.fam_bloom",
+                  "forecast_type": "daily",
+                  "forecast_slots": 7,
+                  "name": "Weersverwachting",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Afval",
+              "icon": "mdi:trash-can-outline",
+              "hash": "#afval",
+              "cards": [
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "entities",
+                    "card_mod": {
+                      "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
+                    }
+                  },
+                  "filter": {
+                    "include": [
+                      {
+                        "options": {},
+                        "entity_id": "sensor.afval_gft"
+                      },
+                      {
+                        "options": {},
+                        "entity_id": "sensor.afval_pmd"
+                      },
+                      {
+                        "options": {},
+                        "entity_id": "sensor.afval_papier",
+                        "sort": {
+                          "method": "state"
+                        }
+                      }
+                    ],
+                    "exclude": []
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Scenes",
+              "icon": "mdi:palette-outline",
+              "hash": "#scenes",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Standaard",
+                  "icon": "mdi:standard-definition",
+                  "features_position": "bottom",
+                  "entity": "input_boolean.standaard_scene",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "color": "green",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Knippen",
+                  "icon": "mdi:scissors-cutting",
+                  "features_position": "bottom",
+                  "entity": "input_boolean.knippen_scene",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Romantisch",
+                  "icon": "mdi:heart-multiple",
+                  "features_position": "bottom",
+                  "entity": "input_boolean.romantic_scene",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "grid_options": {
+                    "columns": "full"
+                  },
+                  "color": "red",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
             },
             {
               "type": "custom:stack-in-card",
@@ -1878,6 +1874,354 @@
           "path": "system",
           "icon": "mdi:server",
           "cards": [
+            {
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
+              },
+              "cards": [
+                {
+                  "type": "entities",
+                  "card_mod": {
+                    "style": {
+                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative;\n} div.card-content {\n  padding-bottom: 0px\n} .nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
+                    }
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:mushroom-title-card",
+                      "title": "Home Assistant",
+                      "subtitle": "{% set ns = namespace(count=0) %} {% for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if \"update.\" in ent %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if \"host\" in device_attr(devid, \"name\")|lower and update_ent.id == '' %}\n    {% set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {% endif %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
+                    },
+                    {
+                      "type": "custom:mushroom-chips-card",
+                      "card_mod": {
+                        "class": "nav-knop"
+                      },
+                      "chips": [
+                        {
+                          "type": "template",
+                          "icon": "mdi:home-assistant",
+                          "icon_color": "blue",
+                          "tap_action": {
+                            "action": "navigate",
+                            "navigation_path": "#homeassistant"
+                          },
+                          "card_mod": {
+                            "style": "ha-chip {\n  --chip-box-shadow: none;\n  border: 1px solid var(--primary-color) !important;\n  border-radius: 50% !important;\n  padding: 0px !important;\n  width: 36px;\n  height: 36px;\n  justify-content: center;\n}\n"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "custom:mushroom-chips-card",
+                      "chips": [
+                        {
+                          "type": "entity",
+                          "entity": "sensor.last_boot",
+                          "icon_color": "green"
+                        },
+                        {
+                          "type": "entity",
+                          "entity": "sensor.processor_use",
+                          "icon_color": "blue"
+                        },
+                        {
+                          "type": "entity",
+                          "entity": "sensor.memory_use_percent",
+                          "icon_color": "orange"
+                        },
+                        {
+                          "type": "entity",
+                          "entity": "sensor.disk_use_percent",
+                          "icon_color": "deep-purple"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "divider"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card_param": "cards",
+                  "card": {
+                    "type": "vertical-stack"
+                  },
+                  "filter": {
+                    "template": "{%- set ns = namespace(device_string=\"\") %}  {%- for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {%- set name = device_attr(devid, \"name\") %}\n  {%- set update_ent = namespace(id='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"update.\" in ent %}{%- set update_ent.id = ent %}{%- endif %}\n  {% endfor %}\n  {%- if \"host\" in name.lower() and update_ent.id == '' %}\n    {%- set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  {%- if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {%- set ns.device_string = ns.device_string ~ \"1_\" ~ name ~ \"_\" ~ devid ~ \";\" %}\n  {%- endif %}\n{%- endfor %} {%- set sorted_devices = ns.device_string.split(';') | reject('eq', '') | sort %}  {%- set cards_list = namespace(items=[]) %} {%- for item in sorted_devices %}\n  {%- set parts = item.split('_') %}\n  {%- set devid = parts[-1] %}\n  {%- set name = item | replace(parts[0] ~ \"_\", \"\") | replace(\"_\" ~ devid, \"\") %}\n  {%- set dev = namespace(running='', newest_version='', version='', cpu_percent='', memory_percent='', update='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"running\" in ent or (\"state\" in ent and \"update\" not in ent) %}{% set dev.running = ent %}{% endif %}\n    {%- if \"newest_version\" in ent or \"latest_version\" in ent %}{% set dev.newest_version = ent %}{% endif %}\n    {%- if (\"version\" in ent or \"installed\" in ent or \"current\" in ent) and \"newest\" not in ent and \"latest\" not in ent and \"update.\" not in ent %}{% set dev.version = ent %}{% endif %}\n    {%- if \"cpu_percent\" in ent %}{% set dev.cpu_percent = ent %}{% endif %}\n    {%- if \"memory_percent\" in ent %}{% set dev.memory_percent = ent %}{% endif %}\n    {%- if \"update.\" in ent %}{% set dev.update = ent %}{% endif %}\n  {%- endfor %}\n  {%- if \"host\" in name.lower() and dev.update == '' %}\n    {%- set dev.update = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  {%- set is_system = \"home assistant\" in name.lower() or \"matter\" in name.lower() or \"operating system\" in name.lower() or \"host\" in name.lower() %}\n  {%- if is_system %}\n    {%- set dev.cpu_percent = 'sensor.processor_use' if states('sensor.processor_use') != 'unknown' else dev.cpu_percent %}\n    {%- set dev.memory_percent = 'sensor.memory_use_percent' if states('sensor.memory_use_percent') != 'unknown' else dev.memory_percent %}\n    {%- if dev.update > '' %}\n      {%- set dev.version = state_attr(dev.update, 'installed_version') | string if state_attr(dev.update, 'installed_version') != none else dev.version %}\n      {%- set dev.newest_version = state_attr(dev.update, 'latest_version') | string if state_attr(dev.update, 'latest_version') != none else dev.newest_version %}\n    {%- endif %}\n  {%- endif %}\n  {%- set chips = [] %}\n  {%- if dev.running > '' and states(dev.running) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.running, 'icon_color': 'green'}] %}\n  {%- elif is_system %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:play', 'icon_color': 'green', 'content': 'Running'}] %}\n  {%- endif %}\n  {%- if dev.version > '' and states(dev.version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.version, 'icon_color': 'green', 'icon': 'mdi:package-variant-closed-check'}] %}\n  {%- elif is_system and dev.version > '' and dev.version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant-closed-check', 'icon_color': 'green', 'content': dev.version}] %}\n  {%- endif %}\n  {%- if dev.newest_version > '' and states(dev.newest_version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.newest_version, 'icon_color': 'purple', 'icon': 'mdi:package-variant'}] %}\n  {%- elif is_system and dev.newest_version > '' and dev.newest_version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant', 'icon_color': 'purple', 'content': dev.newest_version}] %}\n  {%- endif %}\n  {%- if dev.cpu_percent > '' and states(dev.cpu_percent) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:cpu-64-bit', 'icon_color': 'blue', 'content': states(dev.cpu_percent) ~ '%'}] %}\n  {%- endif %}\n  {%- if dev.memory_percent > '' and states(dev.memory_percent) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:chip', 'icon_color': 'orange', 'content': states(dev.memory_percent) ~ '%'}] %}\n  {%- endif %}\n  \n  {%- set title_card = {\n    'type': 'custom:mushroom-title-card',\n    'title': name,\n    'card_mod': {\n      'style': 'ha-card { --mush-title-font-size: 17px; padding: 12px 16px 0px !important; }'\n    }\n  } %}\n  {%- set chips_card = {\n    'type': 'custom:mushroom-chips-card',\n    'chips': chips,\n    'card_mod': {\n      'style': 'ha-card { padding: 0px 16px 8px !important; }'\n    }\n  } %}\n  {%- set update_card = {\n    'type': 'custom:mushroom-update-card',\n    'entity': dev.update,\n    'layout': 'horizontal',\n    'primary_info': 'name',\n    'secondary_info': 'state',\n    'card_mod': {\n      'style': 'ha-card { position: relative; margin: 0px 16px 16px 16px !important; border: 1px solid var(--primary-color) !important; border-radius: 12px !important; background: var(--card-background-color) !important; padding-right: 90px !important; }'\n    }\n  } %}\n  {%- set action_buttons_card = {\n    'type': 'custom:mushroom-chips-card',\n    'alignment': 'end',\n    'card_mod': {\n      'style': 'ha-card { position: absolute; margin-top: -72px; right: 24px; z-index: 3; background: none !important;} ha-chip { --chip-box-shadow: none !important; --chip-background: transparent !important; background: none !important; border: 1px solid var(--primary-color) !important; border-radius: 8px !important; width: 36px; height: 36px; justify-content: center; padding: 0px !important; margin-left: 8px !important; }'\n    },\n    'chips': [\n      {\n        'type': 'template',\n        'icon': 'mdi:minus-circle-outline',\n        'icon_color': 'disabled',\n        'tap_action': { 'action': 'call-service', 'service': 'update.skip', 'target': { 'entity_id': dev.update } }\n      },\n      {\n        'type': 'template',\n        'icon': 'mdi:cellphone-arrow-down',\n        'icon_color': 'primary',\n        'tap_action': { 'action': 'call-service', 'service': 'update.install', 'target': { 'entity_id': dev.update } }\n      }\n    ]\n  } %}\n  {%- set cards_list.items = cards_list.items + [title_card, chips_card, update_card, action_buttons_card] %}\n{%- endfor %} {{ cards_list.items | tojson }}\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
+              },
+              "cards": [
+                {
+                  "type": "entities",
+                  "card_mod": {
+                    "style": {
+                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
+                    }
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:mushroom-title-card",
+                      "title": "HACS",
+                      "subtitle": "{# Tel dynamisch het aantal actieve HACS-updates #} {% set ns = namespace(count=0) %} {% for devid in (integration_entities('hacs') | map('device_id') | list) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if (ent.find(\"update\") | int >= 0) %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
+                    },
+                    {
+                      "type": "custom:mushroom-chips-card",
+                      "chips": [
+                        {
+                          "type": "template",
+                          "icon": "mdi:web",
+                          "icon_color": "blue",
+                          "content": "Recent Changes",
+                          "tap_action": {
+                            "action": "url",
+                            "url_path": "https://github.com/hacs/integration/releases"
+                          }
+                        },
+                        {
+                          "type": "template",
+                          "entity": "update.hacs_update",
+                          "content": "{{ state_attr('update.hacs_update', 'installed_version') }}",
+                          "icon_color": "green",
+                          "icon": "mdi:package-variant-closed",
+                          "tap_action": {
+                            "action": "none"
+                          }
+                        },
+                        {
+                          "type": "template",
+                          "entity": "update.hacs_update",
+                          "content": "{{ state_attr('update.hacs_update', 'latest_version') }}",
+                          "icon_color": "orange",
+                          "icon": "mdi:package-variant-closed",
+                          "tap_action": {
+                            "action": "none"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "divider"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "entities",
+                    "card_mod": {
+                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 250px;\n    overflow-y: scroll;\n}\n"
+                    }
+                  },
+                  "filter": {
+                    "template": "{%- set dev = namespace() %}  {%- set dev.name = '' %}  {%- set dev.update = '' %}\n{%- for devid in (integration_entities('hacs') | map('device_id') | list) %}\n  {%- set dev.name = device_attr(devid, \"name\") %}\n  {%- set dev.update = '' %}\n  \n  {%- for ent in device_entities(devid) %}\n    {%- if (ent.find(\"update\") | int >= 0) %}\n      {%- set dev.update = ent %}\n    {%- endif %}\n  {%- endfor %}\n  \n  {# Alleen de kaart genereren als de update-entiteit bestaat én de status 'on' heeft #}\n  {%- if dev.update > '' and is_state(dev.update, 'on') %}\n    {{\n      { 'type': 'custom:mushroom-update-card',\n        'entity': dev.update,\n        'name': dev.name,\n        'show_buttons_control': true,\n        'collapsible_controls': false,\n        'layout': 'horizontal'\n      }\n    }},\n  {%- endif %}\n{%- endfor %}\n"
+                  },
+                  "sort": {
+                    "method": "friendly_name"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
+              },
+              "cards": [
+                {
+                  "type": "entities",
+                  "card_mod": {
+                    "style": {
+                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
+                    }
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:mushroom-title-card",
+                      "title": "Automations",
+                      "subtitle": "{# Tel dynamisch hoeveel automatiseringen er NIET aan staan #} {% set off_count = states.automation | rejectattr('state', 'eq', 'on') | list | length %} {{ off_count }} {% if off_count == 1 %}uitgeschakelde automatisering{% else %}uitgeschakelde automatiseringen{% endif %}"
+                    },
+                    {
+                      "type": "divider"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "entities",
+                    "card_mod": {
+                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 250px;\n    overflow-y: scroll;\n}\n"
+                    }
+                  },
+                  "filter": {
+                    "template": "{% set automations = states.automation | sort(attribute='name') %} {% set ns = namespace(cards=[]) %}\n{# Alleen filteren en loopen door automatiseringen die NIET 'on' zijn #} {% set off_list = automations | rejectattr('state', 'eq', 'on') %} {% for ent in off_list %}\n  {% set ns.cards = ns.cards + [{\n    'type': 'custom:mushroom-entity-card',\n    'entity': ent.entity_id,\n    'fill_container': true,\n    'tap_action': {'action': 'toggle'}\n  }] %}\n{% endfor %}\n{{ ns.cards }}\n"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
+              },
+              "cards": [
+                {
+                  "type": "entities",
+                  "card_mod": {
+                    "style": {
+                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
+                    }
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:mushroom-title-card",
+                      "title": "UniFi Netwerk",
+                      "subtitle": "{# Tel live hoeveel update-entiteiten binnen de UniFi-integratie op 'on' staan #} {% set ns = namespace(count=0) %} {% for s in states.update if is_state(s.entity_id, 'on') %}\n  {# We controleren of de entity_id 'unifi' bevat als fallback voor de teller #}\n  {% if 'unifi' in s.entity_id or 'u6_' in s.entity_id or 'usw_' in s.entity_id or 'uap_' in s.entity_id or 'us_' in s.entity_id %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
+                    },
+                    {
+                      "type": "divider"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "entities",
+                    "card_mod": {
+                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 250px;\n    overflow-y: scroll;\n}\n"
+                    }
+                  },
+                  "filter": {
+                    "include": [
+                      {
+                        "integration": "unifi",
+                        "domain": "update",
+                        "state": "on",
+                        "options": {
+                          "type": "custom:mushroom-update-card",
+                          "show_buttons_control": true,
+                          "collapsible_controls": false,
+                          "layout": "horizontal"
+                        }
+                      }
+                    ]
+                  },
+                  "sort": {
+                    "method": "friendly_name"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "custom:vertical-stack-in-card",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
+              },
+              "cards": [
+                {
+                  "type": "entities",
+                  "card_mod": {
+                    "style": {
+                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
+                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative; /* Houdt de knop binnen deze sectie */\n}\n/* Positioneert de ronde knop rechtsboven op gelijke hoogte met de titel */\n.nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
+                    }
+                  },
+                  "entities": [
+                    {
+                      "type": "custom:mushroom-title-card",
+                      "title": "Apparaat Updates",
+                      "subtitle": "{# Telt live alle openstaande updates voor ZHA, Z-Wave en Shelly samen\n#} {% set ns = namespace(count=0) %} {% for s in states.update if\nis_state(s.entity_id, 'on') %}\n  {% if 'shelly' in s.entity_id or 'zha' in s.entity_id or 'zwave' in s.entity_id %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{%\nelse %}Updates beschikbaar{% endif %}"
+                    },
+                    {
+                      "type": "custom:mushroom-chips-card",
+                      "card_mod": {
+                        "class": "nav-knop"
+                      },
+                      "chips": [
+                        {
+                          "type": "action",
+                          "icon": "mdi:devices",
+                          "icon_color": "blue",
+                          "tap_action": {
+                            "action": "navigate",
+                            "navigation_path": "#devices"
+                          },
+                          "card_mod": {
+                            "style": "ha-chip {\n  --chip-box-shadow: none;\n  border: 1px solid var(--primary-color) !important;\n  border-radius: 50% !important;\n  padding: 0px !important;\n  width: 36px;\n  height: 36px;\n  justify-content: center;\n}\n"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "divider"
+                    }
+                  ]
+                },
+                {
+                  "type": "custom:auto-entities",
+                  "card": {
+                    "type": "entities",
+                    "card_mod": {
+                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 350px;\n    overflow-y: scroll;\n}\n"
+                    }
+                  },
+                  "filter": {
+                    "include": [
+                      {
+                        "integration": "zha",
+                        "domain": "update",
+                        "state": "on",
+                        "options": {
+                          "type": "custom:mushroom-update-card",
+                          "show_buttons_control": true,
+                          "collapsible_controls": false,
+                          "layout": "horizontal"
+                        }
+                      },
+                      {
+                        "integration": "zwave_js",
+                        "domain": "update",
+                        "state": "on",
+                        "options": {
+                          "type": "custom:mushroom-update-card",
+                          "show_buttons_control": true,
+                          "collapsible_controls": false,
+                          "layout": "horizontal"
+                        }
+                      },
+                      {
+                        "integration": "shelly",
+                        "domain": "update",
+                        "state": "on",
+                        "options": {
+                          "type": "custom:mushroom-update-card",
+                          "show_buttons_control": true,
+                          "collapsible_controls": false,
+                          "layout": "horizontal"
+                        }
+                      }
+                    ]
+                  },
+                  "sort": {
+                    "method": "friendly_name"
+                  }
+                }
+              ]
+            },
             {
               "type": "custom:bubble-card",
               "card_type": "pop-up",
@@ -3403,358 +3747,6 @@
               "show_header": false
             },
             {
-              "type": "custom:vertical-stack-in-card",
-              "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
-              },
-              "cards": [
-                {
-                  "type": "entities",
-                  "card_mod": {
-                    "style": {
-                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative;\n} div.card-content {\n  padding-bottom: 0px\n} .nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
-                    }
-                  },
-                  "entities": [
-                    {
-                      "type": "custom:mushroom-title-card",
-                      "title": "Home Assistant",
-                      "subtitle": "{% set ns = namespace(count=0) %} {% for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if \"update.\" in ent %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if \"host\" in device_attr(devid, \"name\")|lower and update_ent.id == '' %}\n    {% set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {% endif %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
-                    },
-                    {
-                      "type": "custom:mushroom-chips-card",
-                      "card_mod": {
-                        "class": "nav-knop"
-                      },
-                      "chips": [
-                        {
-                          "type": "template",
-                          "icon": "mdi:home-assistant",
-                          "icon_color": "blue",
-                          "tap_action": {
-                            "action": "navigate",
-                            "navigation_path": "#homeassistant"
-                          },
-                          "card_mod": {
-                            "style": "ha-chip {\n  --chip-box-shadow: none;\n  border: 1px solid var(--primary-color) !important;\n  border-radius: 50% !important;\n  padding: 0px !important;\n  width: 36px;\n  height: 36px;\n  justify-content: center;\n}\n"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "custom:mushroom-chips-card",
-                      "chips": [
-                        {
-                          "type": "entity",
-                          "entity": "sensor.last_boot",
-                          "icon_color": "green"
-                        },
-                        {
-                          "type": "entity",
-                          "entity": "sensor.processor_use",
-                          "icon_color": "blue"
-                        },
-                        {
-                          "type": "entity",
-                          "entity": "sensor.memory_use_percent",
-                          "icon_color": "orange"
-                        },
-                        {
-                          "type": "entity",
-                          "entity": "sensor.disk_use_percent",
-                          "icon_color": "deep-purple"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "divider"
-                    }
-                  ]
-                },
-                {
-                  "type": "custom:auto-entities",
-                  "card_param": "cards",
-                  "card": {
-                    "type": "vertical-stack"
-                  },
-                  "filter": {
-                    "template": "{%- set ns = namespace(device_string=\"\") %}  {%- for devid in (integration_entities('Supervisor') | map('device_id') | unique) %}\n  {%- set name = device_attr(devid, \"name\") %}\n  {%- set update_ent = namespace(id='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"update.\" in ent %}{%- set update_ent.id = ent %}{%- endif %}\n  {% endfor %}\n  {%- if \"host\" in name.lower() and update_ent.id == '' %}\n    {%- set update_ent.id = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  {%- if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {%- set ns.device_string = ns.device_string ~ \"1_\" ~ name ~ \"_\" ~ devid ~ \";\" %}\n  {%- endif %}\n{%- endfor %} {%- set sorted_devices = ns.device_string.split(';') | reject('eq', '') | sort %}  {%- set cards_list = namespace(items=[]) %} {%- for item in sorted_devices %}\n  {%- set parts = item.split('_') %}\n  {%- set devid = parts[-1] %}\n  {%- set name = item | replace(parts[0] ~ \"_\", \"\") | replace(\"_\" ~ devid, \"\") %}\n  {%- set dev = namespace(running='', newest_version='', version='', cpu_percent='', memory_percent='', update='') %}\n  {%- for ent in device_entities(devid) %}\n    {%- if \"running\" in ent or (\"state\" in ent and \"update\" not in ent) %}{% set dev.running = ent %}{% endif %}\n    {%- if \"newest_version\" in ent or \"latest_version\" in ent %}{% set dev.newest_version = ent %}{% endif %}\n    {%- if (\"version\" in ent or \"installed\" in ent or \"current\" in ent) and \"newest\" not in ent and \"latest\" not in ent and \"update.\" not in ent %}{% set dev.version = ent %}{% endif %}\n    {%- if \"cpu_percent\" in ent %}{% set dev.cpu_percent = ent %}{% endif %}\n    {%- if \"memory_percent\" in ent %}{% set dev.memory_percent = ent %}{% endif %}\n    {%- if \"update.\" in ent %}{% set dev.update = ent %}{% endif %}\n  {%- endfor %}\n  {%- if \"host\" in name.lower() and dev.update == '' %}\n    {%- set dev.update = 'update.home_assistant_operating_system_update' %}\n  {%- endif %}\n  {%- set is_system = \"home assistant\" in name.lower() or \"matter\" in name.lower() or \"operating system\" in name.lower() or \"host\" in name.lower() %}\n  {%- if is_system %}\n    {%- set dev.cpu_percent = 'sensor.processor_use' if states('sensor.processor_use') != 'unknown' else dev.cpu_percent %}\n    {%- set dev.memory_percent = 'sensor.memory_use_percent' if states('sensor.memory_use_percent') != 'unknown' else dev.memory_percent %}\n    {%- if dev.update > '' %}\n      {%- set dev.version = state_attr(dev.update, 'installed_version') | string if state_attr(dev.update, 'installed_version') != none else dev.version %}\n      {%- set dev.newest_version = state_attr(dev.update, 'latest_version') | string if state_attr(dev.update, 'latest_version') != none else dev.newest_version %}\n    {%- endif %}\n  {%- endif %}\n  {%- set chips = [] %}\n  {%- if dev.running > '' and states(dev.running) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.running, 'icon_color': 'green'}] %}\n  {%- elif is_system %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:play', 'icon_color': 'green', 'content': 'Running'}] %}\n  {%- endif %}\n  {%- if dev.version > '' and states(dev.version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.version, 'icon_color': 'green', 'icon': 'mdi:package-variant-closed-check'}] %}\n  {%- elif is_system and dev.version > '' and dev.version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant-closed-check', 'icon_color': 'green', 'content': dev.version}] %}\n  {%- endif %}\n  {%- if dev.newest_version > '' and states(dev.newest_version) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'entity', 'entity': dev.newest_version, 'icon_color': 'purple', 'icon': 'mdi:package-variant'}] %}\n  {%- elif is_system and dev.newest_version > '' and dev.newest_version != 'None' %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:package-variant', 'icon_color': 'purple', 'content': dev.newest_version}] %}\n  {%- endif %}\n  {%- if dev.cpu_percent > '' and states(dev.cpu_percent) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:cpu-64-bit', 'icon_color': 'blue', 'content': states(dev.cpu_percent) ~ '%'}] %}\n  {%- endif %}\n  {%- if dev.memory_percent > '' and states(dev.memory_percent) not in ['unknown', 'unavailable'] %}\n    {%- set chips = chips + [{'type': 'template', 'icon': 'mdi:chip', 'icon_color': 'orange', 'content': states(dev.memory_percent) ~ '%'}] %}\n  {%- endif %}\n  \n  {%- set title_card = {\n    'type': 'custom:mushroom-title-card',\n    'title': name,\n    'card_mod': {\n      'style': 'ha-card { --mush-title-font-size: 17px; padding: 12px 16px 0px !important; }'\n    }\n  } %}\n  {%- set chips_card = {\n    'type': 'custom:mushroom-chips-card',\n    'chips': chips,\n    'card_mod': {\n      'style': 'ha-card { padding: 0px 16px 8px !important; }'\n    }\n  } %}\n  {%- set update_card = {\n    'type': 'custom:mushroom-update-card',\n    'entity': dev.update,\n    'layout': 'horizontal',\n    'primary_info': 'name',\n    'secondary_info': 'state',\n    'card_mod': {\n      'style': 'ha-card { position: relative; margin: 0px 16px 16px 16px !important; border: 1px solid var(--primary-color) !important; border-radius: 12px !important; background: var(--card-background-color) !important; padding-right: 90px !important; }'\n    }\n  } %}\n  {%- set action_buttons_card = {\n    'type': 'custom:mushroom-chips-card',\n    'alignment': 'end',\n    'card_mod': {\n      'style': 'ha-card { position: absolute; margin-top: -72px; right: 24px; z-index: 3; background: none !important;} ha-chip { --chip-box-shadow: none !important; --chip-background: transparent !important; background: none !important; border: 1px solid var(--primary-color) !important; border-radius: 8px !important; width: 36px; height: 36px; justify-content: center; padding: 0px !important; margin-left: 8px !important; }'\n    },\n    'chips': [\n      {\n        'type': 'template',\n        'icon': 'mdi:minus-circle-outline',\n        'icon_color': 'disabled',\n        'tap_action': { 'action': 'call-service', 'service': 'update.skip', 'target': { 'entity_id': dev.update } }\n      },\n      {\n        'type': 'template',\n        'icon': 'mdi:cellphone-arrow-down',\n        'icon_color': 'primary',\n        'tap_action': { 'action': 'call-service', 'service': 'update.install', 'target': { 'entity_id': dev.update } }\n      }\n    ]\n  } %}\n  {%- set cards_list.items = cards_list.items + [title_card, chips_card, update_card, action_buttons_card] %}\n{%- endfor %} {{ cards_list.items | tojson }}\n"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "custom:vertical-stack-in-card",
-              "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
-              },
-              "cards": [
-                {
-                  "type": "entities",
-                  "card_mod": {
-                    "style": {
-                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
-                    }
-                  },
-                  "entities": [
-                    {
-                      "type": "custom:mushroom-title-card",
-                      "title": "HACS",
-                      "subtitle": "{# Tel dynamisch het aantal actieve HACS-updates #} {% set ns = namespace(count=0) %} {% for devid in (integration_entities('hacs') | map('device_id') | list) %}\n  {% set update_ent = namespace(id='') %}\n  {% for ent in device_entities(devid) %}\n    {% if (ent.find(\"update\") | int >= 0) %}{% set update_ent.id = ent %}{% endif %}\n  {% endfor %}\n  {% if update_ent.id > '' and is_state(update_ent.id, 'on') %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
-                    },
-                    {
-                      "type": "custom:mushroom-chips-card",
-                      "chips": [
-                        {
-                          "type": "template",
-                          "icon": "mdi:web",
-                          "icon_color": "blue",
-                          "content": "Recent Changes",
-                          "tap_action": {
-                            "action": "url",
-                            "url_path": "https://github.com/hacs/integration/releases"
-                          }
-                        },
-                        {
-                          "type": "template",
-                          "entity": "update.hacs_update",
-                          "content": "{{ state_attr('update.hacs_update', 'installed_version') }}",
-                          "icon_color": "green",
-                          "icon": "mdi:package-variant-closed",
-                          "tap_action": {
-                            "action": "none"
-                          }
-                        },
-                        {
-                          "type": "template",
-                          "entity": "update.hacs_update",
-                          "content": "{{ state_attr('update.hacs_update', 'latest_version') }}",
-                          "icon_color": "orange",
-                          "icon": "mdi:package-variant-closed",
-                          "tap_action": {
-                            "action": "none"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "divider"
-                    }
-                  ]
-                },
-                {
-                  "type": "custom:auto-entities",
-                  "card": {
-                    "type": "entities",
-                    "card_mod": {
-                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 250px;\n    overflow-y: scroll;\n}\n"
-                    }
-                  },
-                  "filter": {
-                    "template": "{%- set dev = namespace() %}  {%- set dev.name = '' %}  {%- set dev.update = '' %}\n{%- for devid in (integration_entities('hacs') | map('device_id') | list) %}\n  {%- set dev.name = device_attr(devid, \"name\") %}\n  {%- set dev.update = '' %}\n  \n  {%- for ent in device_entities(devid) %}\n    {%- if (ent.find(\"update\") | int >= 0) %}\n      {%- set dev.update = ent %}\n    {%- endif %}\n  {%- endfor %}\n  \n  {# Alleen de kaart genereren als de update-entiteit bestaat én de status 'on' heeft #}\n  {%- if dev.update > '' and is_state(dev.update, 'on') %}\n    {{\n      { 'type': 'custom:mushroom-update-card',\n        'entity': dev.update,\n        'name': dev.name,\n        'show_buttons_control': true,\n        'collapsible_controls': false,\n        'layout': 'horizontal'\n      }\n    }},\n  {%- endif %}\n{%- endfor %}\n"
-                  },
-                  "sort": {
-                    "method": "friendly_name"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "custom:vertical-stack-in-card",
-              "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
-              },
-              "cards": [
-                {
-                  "type": "entities",
-                  "card_mod": {
-                    "style": {
-                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
-                    }
-                  },
-                  "entities": [
-                    {
-                      "type": "custom:mushroom-title-card",
-                      "title": "Automations",
-                      "subtitle": "{# Tel dynamisch hoeveel automatiseringen er NIET aan staan #} {% set off_count = states.automation | rejectattr('state', 'eq', 'on') | list | length %} {{ off_count }} {% if off_count == 1 %}uitgeschakelde automatisering{% else %}uitgeschakelde automatiseringen{% endif %}"
-                    },
-                    {
-                      "type": "divider"
-                    }
-                  ]
-                },
-                {
-                  "type": "custom:auto-entities",
-                  "card": {
-                    "type": "entities",
-                    "card_mod": {
-                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 250px;\n    overflow-y: scroll;\n}\n"
-                    }
-                  },
-                  "filter": {
-                    "template": "{% set automations = states.automation | sort(attribute='name') %} {% set ns = namespace(cards=[]) %}\n{# Alleen filteren en loopen door automatiseringen die NIET 'on' zijn #} {% set off_list = automations | rejectattr('state', 'eq', 'on') %} {% for ent in off_list %}\n  {% set ns.cards = ns.cards + [{\n    'type': 'custom:mushroom-entity-card',\n    'entity': ent.entity_id,\n    'fill_container': true,\n    'tap_action': {'action': 'toggle'}\n  }] %}\n{% endfor %}\n{{ ns.cards }}\n"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "custom:vertical-stack-in-card",
-              "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
-              },
-              "cards": [
-                {
-                  "type": "entities",
-                  "card_mod": {
-                    "style": {
-                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n}  \n"
-                    }
-                  },
-                  "entities": [
-                    {
-                      "type": "custom:mushroom-title-card",
-                      "title": "UniFi Netwerk",
-                      "subtitle": "{# Tel live hoeveel update-entiteiten binnen de UniFi-integratie op 'on' staan #} {% set ns = namespace(count=0) %} {% for s in states.update if is_state(s.entity_id, 'on') %}\n  {# We controleren of de entity_id 'unifi' bevat als fallback voor de teller #}\n  {% if 'unifi' in s.entity_id or 'u6_' in s.entity_id or 'usw_' in s.entity_id or 'uap_' in s.entity_id or 'us_' in s.entity_id %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{% else %}Updates beschikbaar{% endif %}"
-                    },
-                    {
-                      "type": "divider"
-                    }
-                  ]
-                },
-                {
-                  "type": "custom:auto-entities",
-                  "card": {
-                    "type": "entities",
-                    "card_mod": {
-                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 250px;\n    overflow-y: scroll;\n}\n"
-                    }
-                  },
-                  "filter": {
-                    "include": [
-                      {
-                        "integration": "unifi",
-                        "domain": "update",
-                        "state": "on",
-                        "options": {
-                          "type": "custom:mushroom-update-card",
-                          "show_buttons_control": true,
-                          "collapsible_controls": false,
-                          "layout": "horizontal"
-                        }
-                      }
-                    ]
-                  },
-                  "sort": {
-                    "method": "friendly_name"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "custom:vertical-stack-in-card",
-              "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n"
-              },
-              "cards": [
-                {
-                  "type": "entities",
-                  "card_mod": {
-                    "style": {
-                      "hui-divider-row$": "div {\n  margin-left: 10px !important;\n  margin-right: 10px !important;\n}\n",
-                      ".": "ha-card {\n  --mush-title-padding: 0px 10px 0px;\n  --mush-subtitle-font-size: 15px;\n  background: none;\n  position: relative; /* Houdt de knop binnen deze sectie */\n}\n/* Positioneert de ronde knop rechtsboven op gelijke hoogte met de titel */\n.nav-knop {\n  position: absolute;\n  top: -70px;\n  right: 5px;\n  z-index: 2;\n}\n"
-                    }
-                  },
-                  "entities": [
-                    {
-                      "type": "custom:mushroom-title-card",
-                      "title": "Apparaat Updates",
-                      "subtitle": "{# Telt live alle openstaande updates voor ZHA, Z-Wave en Shelly samen\n#} {% set ns = namespace(count=0) %} {% for s in states.update if\nis_state(s.entity_id, 'on') %}\n  {% if 'shelly' in s.entity_id or 'zha' in s.entity_id or 'zwave' in s.entity_id %}\n    {% set ns.count = ns.count + 1 %}\n  {% endif %}\n{% endfor %} {{ ns.count }} {% if ns.count == 1 %}Update beschikbaar{%\nelse %}Updates beschikbaar{% endif %}"
-                    },
-                    {
-                      "type": "custom:mushroom-chips-card",
-                      "card_mod": {
-                        "class": "nav-knop"
-                      },
-                      "chips": [
-                        {
-                          "type": "action",
-                          "icon": "mdi:devices",
-                          "icon_color": "blue",
-                          "tap_action": {
-                            "action": "navigate",
-                            "navigation_path": "#devices"
-                          },
-                          "card_mod": {
-                            "style": "ha-chip {\n  --chip-box-shadow: none;\n  border: 1px solid var(--primary-color) !important;\n  border-radius: 50% !important;\n  padding: 0px !important;\n  width: 36px;\n  height: 36px;\n  justify-content: center;\n}\n"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "divider"
-                    }
-                  ]
-                },
-                {
-                  "type": "custom:auto-entities",
-                  "card": {
-                    "type": "entities",
-                    "card_mod": {
-                      "style": "ha-card {\n  border-style: none;\n  background: none;\n}\ndiv.card-content {\n  padding: 15px;\n}\n.card-content {\n    max-height: 350px;\n    overflow-y: scroll;\n}\n"
-                    }
-                  },
-                  "filter": {
-                    "include": [
-                      {
-                        "integration": "zha",
-                        "domain": "update",
-                        "state": "on",
-                        "options": {
-                          "type": "custom:mushroom-update-card",
-                          "show_buttons_control": true,
-                          "collapsible_controls": false,
-                          "layout": "horizontal"
-                        }
-                      },
-                      {
-                        "integration": "zwave_js",
-                        "domain": "update",
-                        "state": "on",
-                        "options": {
-                          "type": "custom:mushroom-update-card",
-                          "show_buttons_control": true,
-                          "collapsible_controls": false,
-                          "layout": "horizontal"
-                        }
-                      },
-                      {
-                        "integration": "shelly",
-                        "domain": "update",
-                        "state": "on",
-                        "options": {
-                          "type": "custom:mushroom-update-card",
-                          "show_buttons_control": true,
-                          "collapsible_controls": false,
-                          "layout": "horizontal"
-                        }
-                      }
-                    ]
-                  },
-                  "sort": {
-                    "method": "friendly_name"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "custom:gap-card",
-              "height": 80
-            },
-            {
               "type": "custom:stack-in-card",
               "cards": [
                 {
@@ -3854,6 +3846,21 @@
           "badges": [],
           "cards": [
             {
+              "type": "entities",
+              "card_mod": {
+                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n#states > * {\n  margin: 8px 16px !important;\n}\n"
+              },
+              "entities": [
+                {
+                  "card_type": "energy-distribution",
+                  "type": "custom:hui-element",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 0px;\n  box-shadow: none;\n  background: none;\n  border: none;\n  /* Zorgt dat de interne kaart geen eigen schaduw/rand toevoegt */\n}\n"
+                  }
+                }
+              ]
+            },
+            {
               "type": "custom:bubble-card",
               "card_type": "pop-up",
               "name": "Miep",
@@ -3993,25 +4000,6 @@
               "bg_color": "var(--ha-card-background)",
               "bg_opacity": "50",
               "hide_backdrop": false
-            },
-            {
-              "type": "entities",
-              "card_mod": {
-                "style": "ha-card {\n  background-color: var(--ha-card-background);\n  box-shadow: -3px -3px 0 rgba(255,255,255,0.10), 3px 3px 0 rgba(0,0,0,0.45);\n  border: 1px solid var(--primary-color);\n  border-radius: 30px;\n}\n#states > * {\n  margin: 8px 16px !important;\n}\n"
-              },
-              "entities": [
-                {
-                  "card_type": "energy-distribution",
-                  "type": "custom:hui-element",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 0px;\n  box-shadow: none;\n  background: none;\n  border: none;\n  /* Zorgt dat de interne kaart geen eigen schaduw/rand toevoegt */\n}\n"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "custom:gap-card",
-              "height": 80
             },
             {
               "type": "custom:stack-in-card",
@@ -4102,147 +4090,6 @@
           "path": "batteries",
           "icon": "mdi:battery",
           "cards": [
-            {
-              "type": "custom:bubble-card",
-              "card_type": "pop-up",
-              "name": "Miep",
-              "icon": "mdi:robot-vacuum",
-              "hash": "#vacuum",
-              "cards": [
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Automatisch stofzuigen {{ 'Aan' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'Uit' }}",
-                  "icon": "{{ 'mdi:robot-vacuum' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'mdi:robot-vacuum-off' }}",
-                  "icon_color": "{{ 'blue' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'disabled' }}",
-                  "entity": "automation.vacuum_kitchen_and_living",
-                  "tap_action": {
-                    "action": "toggle"
-                  },
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Start stofzuigen",
-                  "icon": "mdi:play",
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "tap_action": {
-                    "action": "perform-action",
-                    "perform_action": "vacuum.start",
-                    "target": {
-                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
-                    }
-                  },
-                  "color": "green",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Pauzeer stofzuigen",
-                  "icon": "mdi:pause",
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "tap_action": {
-                    "action": "perform-action",
-                    "perform_action": "vacuum.pause",
-                    "target": {
-                      "device_id": [
-                        "122a8a65b1a8e6870391ff4dd677c276"
-                      ]
-                    }
-                  },
-                  "color": "orange",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "type": "custom:mushroom-template-card",
-                  "primary": "Terug naar dock",
-                  "icon": "mdi:home-map-marker",
-                  "features_position": "bottom",
-                  "grid_options": {
-                    "columns": 12,
-                    "rows": 1
-                  },
-                  "tap_action": {
-                    "action": "perform-action",
-                    "perform_action": "vacuum.start",
-                    "target": {
-                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
-                    }
-                  },
-                  "color": "blue",
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
-                  }
-                },
-                {
-                  "show_state": false,
-                  "show_name": true,
-                  "camera_view": "auto",
-                  "fit_mode": "cover",
-                  "type": "picture-entity",
-                  "entity": "image.miep_woonkamer_en_keuken",
-                  "image": {
-                    "media_content_id": "https://demo.home-assistant.io/stub_config/bedroom.png"
-                  },
-                  "show_entity_picture": false,
-                  "name": "Woonkamer en keuken",
-                  "tap_action": {
-                    "action": "none"
-                  },
-                  "card_mod": {
-                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
-                  }
-                }
-              ],
-              "sub_button": {
-                "main": [],
-                "bottom": []
-              },
-              "show_header": true,
-              "show_close_button": true,
-              "show_previous_button": false,
-              "show_icon": true,
-              "show_name": true,
-              "open_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_on",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "close_action": {
-                "action": "perform-action",
-                "perform_action": "input_boolean.turn_off",
-                "target": {
-                  "entity_id": "input_boolean.stofzuig_popup"
-                }
-              },
-              "button_type": "name",
-              "popup_mode": "adaptive-dialog",
-              "with_bottom_offset": true,
-              "card_layout": "large",
-              "bg_color": "var(--ha-card-background)",
-              "bg_opacity": "50",
-              "hide_backdrop": false
-            },
             {
               "type": "custom:vertical-stack-in-card",
               "card_mod": {
@@ -4515,6 +4362,147 @@
                   }
                 }
               ]
+            },
+            {
+              "type": "custom:bubble-card",
+              "card_type": "pop-up",
+              "name": "Miep",
+              "icon": "mdi:robot-vacuum",
+              "hash": "#vacuum",
+              "cards": [
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Automatisch stofzuigen {{ 'Aan' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'Uit' }}",
+                  "icon": "{{ 'mdi:robot-vacuum' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'mdi:robot-vacuum-off' }}",
+                  "icon_color": "{{ 'blue' if is_state('automation.vacuum_kitchen_and_living', 'on') else 'disabled' }}",
+                  "entity": "automation.vacuum_kitchen_and_living",
+                  "tap_action": {
+                    "action": "toggle"
+                  },
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n  border: solid 1px var(primary-color);\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Start stofzuigen",
+                  "icon": "mdi:play",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "green",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Pauzeer stofzuigen",
+                  "icon": "mdi:pause",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.pause",
+                    "target": {
+                      "device_id": [
+                        "122a8a65b1a8e6870391ff4dd677c276"
+                      ]
+                    }
+                  },
+                  "color": "orange",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-template-card",
+                  "primary": "Terug naar dock",
+                  "icon": "mdi:home-map-marker",
+                  "features_position": "bottom",
+                  "grid_options": {
+                    "columns": 12,
+                    "rows": 1
+                  },
+                  "tap_action": {
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
+                    "target": {
+                      "device_id": "122a8a65b1a8e6870391ff4dd677c276"
+                    }
+                  },
+                  "color": "blue",
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 40px !important;\n}\n"
+                  }
+                },
+                {
+                  "show_state": false,
+                  "show_name": true,
+                  "camera_view": "auto",
+                  "fit_mode": "cover",
+                  "type": "picture-entity",
+                  "entity": "image.miep_woonkamer_en_keuken",
+                  "image": {
+                    "media_content_id": "https://demo.home-assistant.io/stub_config/bedroom.png"
+                  },
+                  "show_entity_picture": false,
+                  "name": "Woonkamer en keuken",
+                  "tap_action": {
+                    "action": "none"
+                  },
+                  "card_mod": {
+                    "style": "ha-card {\n  border-radius: 30px !important;\n}\n"
+                  }
+                }
+              ],
+              "sub_button": {
+                "main": [],
+                "bottom": []
+              },
+              "show_header": true,
+              "show_close_button": true,
+              "show_previous_button": false,
+              "show_icon": true,
+              "show_name": true,
+              "open_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_on",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "close_action": {
+                "action": "perform-action",
+                "perform_action": "input_boolean.turn_off",
+                "target": {
+                  "entity_id": "input_boolean.stofzuig_popup"
+                }
+              },
+              "button_type": "name",
+              "popup_mode": "adaptive-dialog",
+              "with_bottom_offset": true,
+              "card_layout": "large",
+              "bg_color": "var(--ha-card-background)",
+              "bg_opacity": "50",
+              "hide_backdrop": false
             },
             {
               "type": "custom:gap-card",
