@@ -15,6 +15,7 @@
         brightness: 1
       light.lamp_bank_hoek: "off"
       light.lamp_trap: "off"
+      light.lamp_schilderij: "off"
       media_player.sonos_woonkamer:
         state: "playing"
         media_content_type: music
@@ -45,6 +46,8 @@
         brightness: 38
       input_boolean.standaard_scene:
         state: "off"
+      light.lamp_schilderij:
+        state: "on"
 
 #================================  
 # Verlichting voor knippen
@@ -64,6 +67,6 @@
         brightness: 255
       light.lamp_trap: 
         state: "on"
-        brightness: 255
+        brightness: 255"
       input_boolean.knippen_scene:
         state: "off"

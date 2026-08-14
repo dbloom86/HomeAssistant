@@ -15,7 +15,6 @@
   name: Lampen Achtertuin
   entities:
     - light.shelly_shsw_1_40f52000c449
-    - light.lampjes_veranda
 
 #=====================
 # Kantoor
@@ -24,7 +23,7 @@
 - platform: group
   name: Lampen Kantoor
   entities:
-    - light.lamp_hoekje
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Woonkamer
@@ -46,7 +45,7 @@
 - platform: group
   name: Lampen Badkamer
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Keuken
@@ -55,7 +54,7 @@
 - platform: group
   name: Lampen Keuken
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Slaapkamer Luca
@@ -64,7 +63,7 @@
 - platform: group
   name: Lampen Luca
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Slaapkamer Fynn
@@ -73,7 +72,7 @@
 - platform: group
   name: Lampen Fynn
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Gang
@@ -82,7 +81,7 @@
 - platform: group
   name: Lampen Gang
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Toilet
@@ -91,7 +90,7 @@
 - platform: group
   name: Lampen Toilet
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Overloop
@@ -100,7 +99,7 @@
 - platform: group
   name: Lampen Overloop
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Overloop Zolder
@@ -109,7 +108,7 @@
 - platform: group
   name: Lampen Overloop Zolder
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
 
 #=====================
 # Waskamer
@@ -118,4 +117,4 @@
 - platform: group
   name: Lampen Waskamer
   entities:
-    - light.verlichting_douche
+    - light.shelly_shsw_1_40f52000c449
