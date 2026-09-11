@@ -1787,6 +1787,10 @@
               "hide_backdrop": false
             },
             {
+              "type": "custom:gap-card",
+              "height": 80
+            },
+            {
               "type": "custom:stack-in-card",
               "cards": [
                 {
@@ -3747,6 +3751,10 @@
               "show_header": false
             },
             {
+              "type": "custom:gap-card",
+              "height": 80
+            },
+            {
               "type": "custom:stack-in-card",
               "cards": [
                 {
@@ -4000,6 +4008,10 @@
               "bg_color": "var(--ha-card-background)",
               "bg_opacity": "50",
               "hide_backdrop": false
+            },
+            {
+              "type": "custom:gap-card",
+              "height": 80
             },
             {
               "type": "custom:stack-in-card",
