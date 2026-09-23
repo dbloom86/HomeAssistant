@@ -31,57 +31,27 @@ template:
   # Sensors
   #===============
 
-sensor:
-  #================================
-  # Afvalkalender
-  #================================
+#sensor:
+#  #================================
+#  # Afvalkalender
+#  #================================
 
-  - platform: afvalbeheer
-    wastecollector: Circulus
-    resources:
-      - gft
-      - papier
-      - pmd
-    postcode: !secret postcode
-    streetnumber: !secret huisnummer
-    upcomingsensor: 1
-    dateformat: "%d %B %Y"
-    dateonly: 1
-    name: "afval"
-    nameprefix: 1
-    builtinicons: 0
-    dutch: 1
-    disableicons: 0
-
-#  - platform: template
-#    sensors:
-#      trash_color:
-#        friendly_name: afvalkleur
-#        value_template: >-
-#            {% if is_state('sensor.circulus_afval_vandaag', 'GFT') %}
-#                green
-#            {% elif is_state('sensor.circulus_afval_vandaag', 'Papier') %}
-#                blue
-#            {% elif is_state('sensor.circulus_afval_vandaag', 'PMD') %}
-#                orange
-#            {% else %}
-#                grey
-#            {% endif %}
-
-#  - platform: template
-#    sensors:
-#      trash_color_tomorrow:
-#        friendly_name: afvalkleur
-#        value_template: >-
-#            {% if is_state('sensor.afval_morgen', 'GFT') %}
-#                green
-#            {% elif is_state('sensor.afval_morgen', 'Papier') %}
-#                blue
-#            {% elif is_state('sensor.afval_morgen', 'PMD') %}
-#                orange
-#            {% else %}
-#                grey
-#            {% endif %}
+#  - platform: afvalbeheer
+#    wastecollector: Circulus
+#    resources:
+#      - gft
+#      - papier
+#      - pmd
+#    postcode: !secret postcode
+#    streetnumber: !secret huisnummer
+#    upcomingsensor: 1
+#    dateformat: "%d %B %Y"
+#    dateonly: 1
+#    name: "afval"
+#    nameprefix: 1
+#    builtinicons: 0
+#    dutch: 1
+#    disableicons: 0
 
 #===============
 # Automations

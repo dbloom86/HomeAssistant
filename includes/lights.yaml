@@ -54,7 +54,7 @@
 - platform: group
   name: Lampen Keuken
   entities:
-    - light.shelly_shsw_1_40f52000c449
+    - light.lampjes_bovenkasten
 
 #=====================
 # Slaapkamer Luca
