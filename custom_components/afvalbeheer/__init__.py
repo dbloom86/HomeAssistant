@@ -1,7 +1,7 @@
 """
 Sensor component for waste pickup dates from dutch and belgium waste collectors
 Original Author: Pippijn Stortelder
-Current Version: 6.5.29 20261006
+Current Version: 6.5.32 20261012
 """
 
 import hashlib
@@ -12,6 +12,7 @@ from datetime import timedelta
 from homeassistant.const import Platform
 
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.typing import ConfigType
 from pathlib import Path
 from homeassistant.components import persistent_notification
@@ -20,7 +21,7 @@ from .const import DOMAIN, PLATFORM_SCHEMA, CONF_ID, NOTIFICATION_ID, CONF_WASTE
 from .API import get_wastedata_from_config
 
 
-__version__ = "6.5.29"
+__version__ = "6.5.32"
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -63,7 +64,7 @@ async def _async_register_frontend(hass: HomeAssistant):
             content_hash = await hass.async_add_executor_job(_file_hash, FRONTEND_FILE)
             add_extra_js_url(hass, f"{FRONTEND_URL}?v={__version__}-{content_hash}")
             _LOGGER.debug("Registered Afvalbeheer custom iconset at %s", FRONTEND_URL)
-    except Exception as err:
+    except (OSError, HomeAssistantError) as err:
         _LOGGER.warning("Could not register Afvalbeheer frontend icons: %s", err)
 
 
@@ -170,7 +171,7 @@ def _check_if_migration_needed(hass, config_entry):
                     return True
         
         return False
-    except Exception as e:
+    except (KeyError, AttributeError) as e:
         _LOGGER.error("Error checking migration need: %s", e)
         return False
 
@@ -178,8 +179,9 @@ def _check_if_migration_needed(hass, config_entry):
 async def _migrate_entry_to_v3(hass, config_entry):
     """Migrate to version 3 - update entity unique IDs to new consistent format."""
     from homeassistant.helpers import entity_registry as er
-    from .const import CONF_WASTE_COLLECTOR, CONF_POSTCODE, CONF_STREET_NUMBER, CONF_NAME
-    
+    from .const import CONF_WASTE_COLLECTOR, CONF_POSTCODE, CONF_STREET_NUMBER, CONF_NAME, CONF_NAME_PREFIX
+    from .sensor import _format_unique_id
+
     try:
         entity_registry = er.async_get(hass)
         config_data = {**config_entry.data, **config_entry.options}
@@ -188,6 +190,7 @@ async def _migrate_entry_to_v3(hass, config_entry):
         postcode = config_data.get(CONF_POSTCODE, "")
         street_number = str(config_data.get(CONF_STREET_NUMBER, ""))
         name = config_data.get(CONF_NAME, "")
+        name_prefix = config_data.get(CONF_NAME_PREFIX, False)
         
         _LOGGER.info("Migrating entities for waste_collector=%s, postcode=%s, street_number=%s", 
                     waste_collector, postcode, street_number)
@@ -219,15 +222,13 @@ async def _migrate_entry_to_v3(hass, config_entry):
                         sensor_type = entity_name
                 
                 if sensor_type:
-                    # Generate new unique_id using the consistent format
-                    if not name:
-                        # Simple format like YAML used: just the sensor type  
-                        new_unique_id = sensor_type.lower()
-                    else:
-                        # If custom name is provided, include it for uniqueness
-                        parts = [name, sensor_type]
-                        new_unique_id = "_".join(parts).replace(" ", "_").replace("-", "_").lower()
-                    
+                    # Generate the new unique_id using the same canonical format
+                    # sensor.py itself uses, so collectors with special prefixing
+                    # rules (e.g. cleanprofs/frissekliko) migrate consistently.
+                    new_unique_id = _format_unique_id(
+                        name, name_prefix, waste_collector, sensor_type, config_entry.entry_id
+                    ).lower()
+
                     if new_unique_id != old_unique_id:
                         _LOGGER.info("Migrating entity %s: %s -> %s", 
                                    entity.entity_id, old_unique_id, new_unique_id)
@@ -249,7 +250,7 @@ async def _migrate_entry_to_v3(hass, config_entry):
         
         return True
         
-    except Exception as e:
+    except (KeyError, AttributeError, ValueError) as e:
         _LOGGER.error("Migration failed: %s", e)
         return False
 
@@ -325,7 +326,7 @@ async def _migrate_entry_to_v3_2(hass, config_entry):
 
         return True
 
-    except Exception as e:
+    except (KeyError, AttributeError, ValueError) as e:
         _LOGGER.error("Migration failed: %s", e)
         return False
 
