@@ -1,0 +1,54 @@
+#================================
+# Automations
+#================================
+
+automation:
+
+  - alias: Verwarming bij open ramen
+    mode: single
+    triggers:
+      - trigger: window.opened
+        id: window_opened
+        target:
+          device_id:
+            - 6d554a858045e4e69c29dc09ad0368b2
+            - e5f8f6c075f0c1300fa71c0aa8b5cfc6
+            - c110110bf86e4cd25ac633edded0936a
+            - b3c139ae5d1b032a2c21f20fe62faf65
+        options:
+          behavior: each
+          for: '00:00:00'
+      - trigger: window.closed
+        id: window_closed
+        target:
+          device_id:
+            - 6d554a858045e4e69c29dc09ad0368b2
+            - e5f8f6c075f0c1300fa71c0aa8b5cfc6
+            - c110110bf86e4cd25ac633edded0936a
+            - b3c139ae5d1b032a2c21f20fe62faf65
+        options:
+          behavior: each
+          for: '00:00:00'
+    conditions: []
+    actions:
+      - choose:
+        - conditions:
+            - condition: trigger
+              id: window_opened
+          sequence:
+              - action: climate.set_hvac_mode
+                metadata: {}
+                target:
+                  device_id: "{{ trigger.device_id }}"
+                data:
+                  hvac_mode: 'off'
+        - conditions:
+            - condition: trigger
+              id: window_closed
+          sequence:
+              - action: climate.set_hvac_mode
+                metadata: {}
+                target:
+                  device_id: "{{ trigger.device_id }}"
+                data:
+                  hvac_mode: 'auto'
