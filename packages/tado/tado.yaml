@@ -5,6 +5,7 @@
 automation:
 
   - alias: Verwarming bij open ramen
+    id: 00a157bda32b8ahb46f6e0b5abd3f0bd
     mode: single
     triggers:
       - trigger: window.opened
