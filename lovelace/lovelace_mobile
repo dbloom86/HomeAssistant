@@ -931,7 +931,7 @@
                   "template": "room_card",
                   "name": "Keuken",
                   "icon": "mdi:silverware-fork-knife",
-                  "state_display": "[[[\n  const temp = states['climate.keuken'].attributes.current_temperature;\n  const humidity = states['climate.keuken'].attributes.current_humidity;\n\n  return `${temp}°C / ${humidity}%`;\n]]]\n",
+                  "state_display": "[[[\n  const temp = states['climate.woonkamer'].attributes.current_temperature;\n  const humidity = states['climate.woonkamer'].attributes.current_humidity;\n\n  return `${temp}°C / ${humidity}%`;\n]]]\n",
                   "variables": {
                     "img_bg": "#aad9bb",
                     "icon_color": "#556c5d",
@@ -952,7 +952,7 @@
                         {
                           "type": "custom:button-card",
                           "template": "room_card_action",
-                          "entity": "climate.keuken",
+                          "entity": "climate.woonkamer",
                           "icon": "mdi:thermostat",
                           "tap_action": {
                             "action": "more-info"
