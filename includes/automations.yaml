@@ -95,7 +95,9 @@
       state: "off"
   action:
     service: light.turn_on
-    entity_id: light.lamp_bank_hoek
+    entity_id: 
+      - light.lamp_bank_hoek
+      - light.lamp_schilderij
     data:
       brightness: 28
   id: 5b9dad4d6hjk95258a3a9502cd0a116a
@@ -179,7 +181,9 @@
           state: "on"
   action:
     service: light.turn_on
-    entity_id: light.lamp_bank_hoek
+    entity_id: 
+      - light.lamp_bank_hoek
+      - light.lamp_schilderij
     data:
       brightness: 28
   id: 5b9dad4d6h8g4925hgb79502cd0a116a

@@ -66,11 +66,14 @@ Woonkamer:
         - light.lamp_bank_hoek
         - light.lamp_haard
         - light.lamp_trap
+        - light.lamp_achterdeur
+        - light.lamp_schilderij
+        - climate.woonkamer
 
 
 Hal:
     entities:
-        - climate.verwarming_hal
+        - climate.gang
 
 Toilet:
     entities:
@@ -79,14 +82,14 @@ Toilet:
 Keuken:
     entities:
         - switch.shelly_shplg_s_9a53ab
-        - climate.verwarming_keuken
+        - climate.woonkamer
     
 Overloop:
     entities:
 
 Slaapkamer:
     entities:
-        - climate.verwarming_slaapkamer
+        - climate.slaapkamer
         - switch.shelly_shplg_s_9a5381
         - switch.shelly_shplg_s_9d9823
         - light.shelly_shsw_1_40f520009959
@@ -94,21 +97,20 @@ Slaapkamer:
     
 Slaapkamer_Luca:
     entities:
-        - climate.verwarming_luca
-        - media_player.bloomtv
+        - climate.Slaapkamer_Luca
     
 Slaapkamer_Fynn:
     entities:
-        - climate.verwarming_fynn
+        - climate.Slaapkamer_Fynn
         
 Badkamer:
     entities:
         - climate.verwarming_badkamer
     
-Studeerkamer:
+Kantoor:
     entities:
-        - light.lamp_hoekje
-        - climate.verwarming_kantor
+        - light.lampen_kantoor
+        - climate.Kantoor
 
 Schuur:
     entities:
@@ -142,6 +144,7 @@ Verdieping:
 Zolder:
     entities:
         - group.Slaapkamer
+        - group.waskamer
         
 Buiten:
     entities:
