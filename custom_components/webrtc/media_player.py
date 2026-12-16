@@ -17,7 +17,7 @@ from homeassistant.const import (
     STATE_UNAVAILABLE,
 )
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_track_state_change_event
@@ -104,7 +104,7 @@ class WebRTCPlayer(MediaPlayerEntity):
     async def async_set_volume_level(self, volume: float):
         state = self._volume_state()
         if state is None:
-            raise ServiceValidationError("Volume entity unavailable")
+            raise HomeAssistantError("Volume entity unavailable")
         low = state.attributes["min"]
         high = state.attributes["max"]
         step = state.attributes["step"]
@@ -138,7 +138,8 @@ class WebRTCPlayer(MediaPlayerEntity):
             },
             timeout=9,
         ) as r:
-            assert r.ok
+            if not r.ok:
+                raise HomeAssistantError(f"go2rtc playback failed: HTTP {r.status}")
 
     async def async_media_stop(self) -> None:
         async with async_get_clientsession(self.hass).post(
@@ -146,7 +147,8 @@ class WebRTCPlayer(MediaPlayerEntity):
             params={"dst": self.unique_id, "src": ""},
             timeout=3,
         ) as r:
-            assert r.ok
+            if not r.ok:
+                raise HomeAssistantError(f"go2rtc stop failed: HTTP {r.status}")
 
     async def async_update(self):
         try:
