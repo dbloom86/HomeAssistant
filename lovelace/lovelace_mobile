@@ -846,6 +846,26 @@
                   "chips": [
                     {
                       "type": "template",
+                      "entity": "select.thuis",
+                      "icon": "{{ 'mdi:home' if is_state(entity, 'home') else 'mdi:beach' }}",
+                      "icon_color": "{{ 'blue' if is_state(entity, 'home') else 'orange' }}",
+                      "content": "{{ 'Thuis' if is_state(entity, 'home') else 'Op vakantie' }}",
+                      "tap_action": {
+                        "action": "perform-action",
+                        "perform_action": "script.toggle_verwarming_vakantiemodus"
+                      }
+                    }
+                  ],
+                  "card_mod": {
+                    "style": "ha-card {\n  background: transparent !important;\n  border: none;\n  padding: 0px !important;\n  margin: 8px !important;\n}\nmushroom-template-chip {\n  --chip-border-width: 1px;\n  border-radius: 20px;\n  \n  box-shadow:\n    -3px -3px 0 rgba(255,255,255,0.10),\n    3px 3px 0 rgba(0,0,0,0.45);\n}\n"
+                  }
+                },
+                {
+                  "type": "custom:mushroom-chips-card",
+                  "alignment": "end",
+                  "chips": [
+                    {
+                      "type": "template",
                       "entity": "input_boolean.guest_mode",
                       "icon": "{{ 'mdi:account-group' if is_state(entity, 'on') else 'mdi:account-off' }}",
                       "icon_color": "{{ 'purple' if is_state(entity, 'on') else 'disabled' }}",

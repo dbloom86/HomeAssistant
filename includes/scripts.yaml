@@ -22,3 +22,21 @@ popup_navigatie_reset:
       required: true
       selector:
         text: {}
+
+#=================================
+# Toggle verwarming
+#=================================
+
+toggle_verwarming_vakantiemodus:
+  alias: Toggle Verwarming Vakantiemodus
+  sequence:
+    - action: select.select_option
+      target:
+        entity_id: select.thuis
+      data:
+        option: >
+         {% if states('select.thuis') == 'home' %} away {% else %} home {% endif %}
+    - action: automation.toggle
+      target: 
+        entity_id: automation.vacuum_kitchen_and_living
+  mode: single
