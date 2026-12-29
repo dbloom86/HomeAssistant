@@ -64,6 +64,11 @@ class OmrinCollector(WasteCollector):
         """Check if user provided login credentials."""
         return bool(self.email and self.password)
 
+    @property
+    def __account(self):
+        """Return the email address used to log in, or None for an anonymous login."""
+        return self.email if self.has_credentials else None
+
     def __login(self) -> str:
         """Login and get JWT token"""
         _LOGGER.debug("Logging in to Omrin API (with credentials: %s)", self.has_credentials)
@@ -192,6 +197,13 @@ class OmrinCollector(WasteCollector):
             return
 
         self.device_id = data.get('device_id') or self.device_id
+        # The setup form logs in without credentials and saves that token under
+        # the same key. An anonymous token gives no diftar data, so only reuse a
+        # token that belongs to the configured account.
+        if data.get('email') != self.__account:
+            _LOGGER.debug("Stored Omrin auth data belongs to another login")
+            return
+
         self.token = data.get('token')
         self.refresh_token = data.get('refresh_token')
         expires_at = data.get('token_expires_at')
@@ -216,6 +228,7 @@ class OmrinCollector(WasteCollector):
 
         await self.async_save_auth_data({
             'device_id': self.device_id,
+            'email': self.__account,
             'token': self.token,
             'refresh_token': self.refresh_token,
             'token_expires_at': self.token_expires_at.isoformat() if self.token_expires_at else None,
@@ -337,6 +350,7 @@ class OmrinCollector(WasteCollector):
             total_count = 0
             total_weight = 0.0
             per_year_counts = {}
+            failed_dates = []
 
             for year in fraction.get('years', []):
                 year_number = year.get('yearNumber', 0)
@@ -348,15 +362,22 @@ class OmrinCollector(WasteCollector):
                                 date_str = day.get('date', '')
                                 weight = day.get('weight', 0)
                                 try:
-                                    date = datetime.strptime(date_str, '%Y-%m-%d')
+                                    date = datetime.fromisoformat(date_str.replace('Z', '+00:00'))
+                                    date = date.replace(tzinfo=None)
                                     emptied_dates.append(date)
                                     total_count += 1
                                     year_count += 1
                                     total_weight += weight or 0
-                                except (ValueError, TypeError):
-                                    _LOGGER.warning("Failed to parse diftar date: %s", date_str)
+                                except (ValueError, TypeError, AttributeError):
+                                    failed_dates.append(date_str)
                 if year_number and year_count > 0:
                     per_year_counts[year_number] = year_count
+
+            if failed_dates:
+                _LOGGER.warning(
+                    "Failed to parse %d diftar dates for %s, first: %r",
+                    len(failed_dates), waste_type_slug, failed_dates[0]
+                )
 
             # Sort dates descending (most recent first)
             emptied_dates.sort(reverse=True)

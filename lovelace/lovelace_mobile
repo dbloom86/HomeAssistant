@@ -3156,7 +3156,31 @@
                             "name": "inside",
                             "value": "inside"
                           },
-                          "unit_of_measurement": "%"
+                          "unit_of_measurement": "%",
+                          "severity": [
+                            {
+                              "value": 50,
+                              "color": "#3498db"
+                            },
+                            {
+                              "value": 75,
+                              "color": "#f39c12"
+                            },
+                            {
+                              "value": 100,
+                              "color": "#e45e65"
+                            }
+                          ],
+                          "card_mod": {
+                            "style": "ha-card { \n    --paper-card-background-color: 'rgba(0, 0, 0, 0.0)';\n    --ha-card-background: \"rgba(0, 0, 0, 0.0)\";\n    --paper-item-icon-color: 'var(--text-primary-color';\n    --ha-card-box-shadow: 'none';\n    font-size: 12px;\n}\n"
+                          },
+                          "entities": [
+                            {
+                              "entity": "sensor.processor_use"
+                            }
+                          ],
+                          "name": "Synology Virtual CPU",
+                          "entity_row": true
                         }
                       ]
                     }

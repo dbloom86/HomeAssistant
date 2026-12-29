@@ -2,6 +2,7 @@
 Amsterdam collector for waste data from Amsterdam API.
 """
 import logging
+import re
 from datetime import datetime, timedelta
 import requests
 
@@ -41,28 +42,21 @@ class AmsterdamCollector(WasteCollector):
     }
 
     def date_in_future(self, dates_list, current_date):
-        """Filter dates that are in the future."""
-        return [date for date in dates_list if date > current_date]
+        """Filter dates that are today or in the future."""
+        return [date for date in dates_list if date.date() >= current_date.date()]
 
     def generate_dates_for_year(self, day_delta, week_interval, current_date, even_weeks = False):
+        """Generate a year of dates, weekly or only in even/odd ISO weeks.
+
+        Every week is checked, because a 53-week year has two odd weeks in a row
+        (week 53 and week 1), so even/odd weeks do not always alternate.
+        """
         dates = []
-        week_offset = 0
-        while week_offset <= 52:
-            date = (current_date + timedelta(days=day_delta, weeks=week_offset))
-            if week_interval > 1:
-                # IF statement to account for 52week years vs 53week years
-                if ((date.isocalendar()[1]%2 == 0) and not even_weeks) or ((date.isocalendar()[1]%2 > 0) and even_weeks):
-                    date = date - timedelta(weeks=1)
-                    if dates[(len(dates)-1)] == date:
-                        date = (date + timedelta(weeks=2))
-                        week_offset = week_offset + 1
-                    elif ((date.isocalendar()[1]%2 > 0) and even_weeks):
-                        date = (date + timedelta(weeks=2))
-                        week_offset = week_offset + 2
-                    else:
-                        week_offset = week_offset - 1
+        for week_offset in range(53):
+            date = current_date + timedelta(days=day_delta, weeks=week_offset)
+            if week_interval > 1 and (date.isocalendar()[1] % 2 == 0) != even_weeks:
+                continue
             dates.append(date)
-            week_offset = week_offset + week_interval
         return dates
     
     def check_response_for_suffix(self, params):
@@ -126,48 +120,28 @@ class AmsterdamCollector(WasteCollector):
         _LOGGER.error('Unable to process date: %s', date_str)
         return None
 
-    def _generate_first_weekday_dates_for_year(self, week_day, today):
-        """Generate dates for the first matching weekday of each month."""
+    def _generate_first_weekday_dates_for_year(self, week_day, today, occurrence=1):
+        """Generate dates for the first (or nth) matching weekday of each month."""
         dates = []
         for month_offset in range(0, 13):
             year = today.year + ((today.month - 1 + month_offset) // 12)
             month = ((today.month - 1 + month_offset) % 12) + 1
             first_of_month = datetime(year, month, 1)
             day_delta = (week_day - first_of_month.isocalendar()[2]) % 7
-            dates.append(first_of_month + timedelta(days=day_delta))
+            date = first_of_month + timedelta(days=day_delta, weeks=occurrence - 1)
+            if date.month == month:
+                dates.append(date)
         # Keep today's pickup visible for the entire collection day.
         return [date for date in dates if date.date() >= today.date()]
 
-    def _is_first_of_month_frequency(self, frequency):
-        """Check if frequency indicates first pickup weekday of each month."""
-        return frequency and frequency.strip().lower().replace(' ', '') == '1evandemaand'
+    def _get_monthly_occurrence(self, frequency):
+        """Return 2 for '2e van de maand' (second weekday of the month), or None."""
+        match = re.search(r'([1-5])evandemaand', frequency.lower().replace(' ', ''))
+        return int(match.group(1)) if match else None
 
-    def _calculate_day_delta(self, week_day, today, frequency_type=None):
-        """Calculate day delta for collection day calculation."""
-        current_iso = today.isocalendar()
-        current_week = current_iso[1]
-        current_weekday = current_iso[2]
-        is_even_week = current_week % 2 == 0
-        
-        if frequency_type == 'oneven':  # Odd weeks
-            if is_even_week:
-                return (week_day - current_weekday) + 7
-            elif current_weekday > week_day:
-                return (week_day - current_weekday) + 14
-            else:
-                return week_day - current_weekday
-        elif frequency_type == 'even':  # Even weeks
-            if not is_even_week:
-                return (week_day - current_weekday) + 7
-            elif current_weekday > week_day:
-                return (week_day - current_weekday) + 14
-            else:
-                return week_day - current_weekday
-        else:  # Weekly
-            if current_weekday > week_day:
-                return (week_day - current_weekday) + 7
-            else:
-                return week_day - current_weekday
+    def _calculate_day_delta(self, week_day, today):
+        """Return the number of days until the next occurrence of a weekday."""
+        return (week_day - today.isoweekday()) % 7
 
     def _is_item_valid(self, item):
         """Validate waste collection item has required fields."""
@@ -195,17 +169,19 @@ class AmsterdamCollector(WasteCollector):
                 # Weekly collection
                 day_delta = self._calculate_day_delta(week_day, today)
                 future_dates.extend(self.generate_dates_for_year(day_delta, 1, today, False))
-            elif self._is_first_of_month_frequency(frequency):
-                future_dates.extend(self._generate_first_weekday_dates_for_year(week_day, today))
-            elif 'weken' in frequency or 'week' in frequency:
+            elif occurrence := self._get_monthly_occurrence(frequency):
+                future_dates.extend(self._generate_first_weekday_dates_for_year(week_day, today, occurrence))
+            elif parity := re.search(r'\b(on)?even\b', frequency.lower()):
                 # Bi-weekly collection (odd/even weeks)
-                frequency_clean = frequency.replace(' weken', '').replace(' week', '')
-                day_delta = self._calculate_day_delta(week_day, today, frequency_clean)
-                is_even = frequency_clean == 'even'
+                day_delta = self._calculate_day_delta(week_day, today)
+                is_even = not parity.group(1)
                 future_dates.extend(self.generate_dates_for_year(day_delta, 2, today, is_even))
             else:
-                # Specific dates provided
-                date_strings = frequency.replace(' ', '.').replace('./', '').replace('.', ',').split(',')
+                # Specific dates provided, for 'om de 4 weken' in the remark
+                remark = item.get('afvalwijzerAfvalkalenderOpmerking') or ''
+                date_strings = re.findall(r'\d+-\d+(?:-\d+)?', frequency) or re.findall(r'\d+-\d+(?:-\d+)?', remark)
+                if not date_strings:
+                    _LOGGER.warning('No collection dates found for frequency: %s', frequency)
                 dates = []
                 for date_str in date_strings:
                     parsed_date = self._parse_date(date_str, today)

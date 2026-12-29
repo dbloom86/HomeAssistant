@@ -4,8 +4,10 @@ from datetime import datetime, timedelta
 from homeassistant.components.sensor import SensorEntity, SensorDeviceClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_RESOURCES
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.restore_state import RestoreEntity
+from homeassistant.util import dt as dt_util
 
 from homeassistant.components import persistent_notification
 
@@ -48,6 +50,9 @@ from .const import (
 from .translation import async_prepare_translations, resolve_language, text, translate_date_text
 
 _LOGGER = logging.getLogger(__name__)
+
+# Which config entry uses a unique ID, for sensors that are still being added.
+DATA_UNIQUE_ID_OWNERS = f"{DOMAIN}_unique_id_owners"
 
 async def async_setup_platform(hass, config, async_add_entities, discovery_info=None):
     """
@@ -121,6 +126,10 @@ async def async_setup_platform(hass, config, async_add_entities, discovery_info=
         entities.extend([WasteDateSensor(data, config_data, timedelta(days=delta)) for delta in (0, 1)])
         entities.append(WasteUpcomingSensor(data, config_data))
         _LOGGER.debug("Added upcoming waste sensors.")
+
+    if entry_id:
+        for entity in entities:
+            entity._attr_unique_id = _unique_id_for_entry(hass, entity.unique_id, entry_id)
 
     async_add_entities(entities, True)
     _LOGGER.debug("Entities added to Home Assistant.")
@@ -208,7 +217,12 @@ class BaseSensor(RestoreEntity, SensorEntity):
         )
 
     async def async_added_to_hass(self):
-        """Restore the last known state upon adding to Home Assistant."""
+        """Restore the last known state when there is no calendar yet."""
+        collector = getattr(self.data, "collector", None)
+        if collector is not None and (collector.last_update_success or len(collector.collections)):
+            # The sensor was already updated from the calendar. The last state may
+            # belong to another day or address and could trigger automations.
+            return
         state = await self.async_get_last_state()
         if state is not None:
             _LOGGER.debug("Restoring last state for sensor: %s", state)
@@ -332,6 +346,22 @@ class WasteTypeSensor(BaseSensor):
         """Return the device class for timestamp sensors."""
         if self.date_object:
             return SensorDeviceClass.TIMESTAMP
+
+    @property
+    def state(self):
+        """Return the state, as an ISO 8601 timestamp with a time zone for timestamp sensors.
+
+        Home Assistant cannot use timestamps without a time zone in triggers and
+        conditions. A state restored from an older version may not have one yet.
+        """
+        if not self.date_object or self._state is None:
+            return self._state
+        date = self._state if isinstance(self._state, datetime) else dt_util.parse_datetime(self._state)
+        if date is None:
+            return None
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE)
+        return date.isoformat()
 
     def _restore_entity_picture(self, state):
         """Restore the entity picture, preferring the current built-in icon."""
@@ -591,6 +621,30 @@ def _format_unique_id(name, name_prefix, waste_collector, sensor_type, entry_id,
     return unique_id
 
 
+def _unique_id_for_entry(hass, unique_id, entry_id):
+    """
+    Return a unique ID that no other config entry uses.
+
+    Unique IDs do not contain the address, so a second address with the same
+    collector would get the IDs of the first one. Existing IDs are kept, because
+    changing them would lose the entity's history and customizations. Only an ID
+    that belongs to another entry is extended with the entry ID.
+    """
+    registry = er.async_get(hass)
+    extended_id = f"{unique_id}_{entry_id}".lower()
+    if registry.async_get_entity_id("sensor", DOMAIN, extended_id):
+        return extended_id
+
+    owners = hass.data.setdefault(DATA_UNIQUE_ID_OWNERS, {})
+    entity_id = registry.async_get_entity_id("sensor", DOMAIN, unique_id)
+    owner = registry.async_get(entity_id).config_entry_id if entity_id else owners.get(unique_id)
+    if owner and owner != entry_id and hass.config_entries.async_get_entry(owner):
+        return extended_id
+
+    owners[unique_id] = entry_id
+    return unique_id
+
+
 class OmrinDiftarSensor(BaseSensor):
     """
     Sensor showing diftar (emptying history) data for an Omrin waste type.
@@ -624,13 +678,15 @@ class OmrinDiftarSensor(BaseSensor):
         waste_info = diftar_data.get(self.waste_type, None)
 
         if not waste_info:
-            self._state = 0
+            # Omrin only sends diftar data for the bins that are charged per emptying.
+            # No data is not the same as no emptyings, so the state stays unknown.
+            self._state = None
             self._attrs = {
                 ATTR_WASTE_COLLECTOR: self.waste_collector,
                 'last_emptied': None,
                 'emptied_dates_this_year': [],
-                'total_count_this_year': 0,
-                'total_weight': 0,
+                'total_count_this_year': None,
+                'total_weight': None,
             }
             return
 

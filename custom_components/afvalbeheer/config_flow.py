@@ -6,7 +6,6 @@ import requests
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.const import CONF_NAME
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import selector
 from .const import (
     DOMAIN, CONF_ID, CONF_WASTE_COLLECTOR, CONF_POSTCODE, CONF_STREET_NUMBER, CONF_SUFFIX,
@@ -94,6 +93,16 @@ def _icon_set_selector():
     )
 
 
+def _optional_text(key, current):
+    """
+    Return the schema key for a text field that the user may leave empty.
+
+    The frontend leaves empty fields out of the submitted data. With a default,
+    the old value would then be filled in again, so it is only suggested.
+    """
+    return vol.Optional(key, description={"suggested_value": current})
+
+
 def _build_resources_schema(available_resources, defaults, is_ximmio_collector, include_name_fields):
     """
     Build the data schema for the "resources" step, shared between the setup
@@ -162,8 +171,8 @@ def _build_resources_schema(available_resources, defaults, is_ximmio_collector, 
     # Add Ximmio-specific fields conditionally
     if is_ximmio_collector:
         schema_dict.update({
-            vol.Optional(CONF_ADDRESS_ID, default=defaults[CONF_ADDRESS_ID]): selector.TextSelector(),
-            vol.Optional(CONF_CUSTOMER_ID, default=defaults[CONF_CUSTOMER_ID]): selector.TextSelector(),
+            _optional_text(CONF_ADDRESS_ID, defaults[CONF_ADDRESS_ID]): selector.TextSelector(),
+            _optional_text(CONF_CUSTOMER_ID, defaults[CONF_CUSTOMER_ID]): selector.TextSelector(),
         })
 
     return schema_dict
@@ -178,6 +187,19 @@ RESOURCES_ERROR_MAP = {
     "no_resources": "no_resources",
     "api_error": "connection_error",
 }
+
+
+def _ximmio_ids(values):
+    """Return the Ximmio address and customer ID, empty when they are not set."""
+    return {key: values.get(key) or "" for key in (CONF_ADDRESS_ID, CONF_CUSTOMER_ID)}
+
+
+def _keep_user_input(defaults, user_input):
+    """Show the submitted values again, except the waste types, which may have changed."""
+    submitted = {**user_input, **_ximmio_ids(user_input)}
+    defaults.update({
+        key: value for key, value in submitted.items() if key in defaults and key != CONF_RESOURCES
+    })
 
 
 async def _async_get_available_resources(hass, address, custom_mapping=None):
@@ -206,6 +228,8 @@ async def _async_get_available_resources(hass, address, custom_mapping=None):
         config[CONF_CITY_NAME] = address.get(CONF_CITY_NAME, "")
     if collector_lower in ["limburg.net", "recycleapp"]:
         config[CONF_STREET_NAME] = address.get(CONF_STREET_NAME, "")
+    if collector_lower in XIMMIO_COLLECTOR_IDS:
+        config.update(_ximmio_ids(address))
 
     try:
         data = await hass.async_add_executor_job(get_wastedata_from_config, hass, config)
@@ -249,6 +273,7 @@ class AfvalbeheerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         super().__init__()
         self._custom_mapping = {}
         self._omrin_credentials = {}
+        self._shown_resources = []
     
 
     async def async_step_import(self, import_config):
@@ -409,18 +434,6 @@ class AfvalbeheerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except KeyError as e:
                 _LOGGER.error("Failed to remove YAML entity %s: %s", entity_id, e)
         
-        # Force registry save to ensure entities are fully removed
-        if removed_count > 0:
-            _LOGGER.info("Forcing entity registry save to ensure cleanup")
-            try:
-                # Force the registry to save and clear its cache
-                await entity_registry.async_load()
-                # Small delay to ensure registry is updated
-                import asyncio
-                await asyncio.sleep(0.1)
-            except HomeAssistantError as e:
-                _LOGGER.warning("Could not force registry update: %s", e)
-        
         _LOGGER.info("YAML cleanup completed. Removed %d entities", removed_count)
 
     async def async_step_user(self, user_input=None):
@@ -559,7 +572,8 @@ class AfvalbeheerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def async_step_resources(self, user_input=None):
         errors = {}
-        address = self._address_input
+        # The form itself holds the Ximmio IDs, so they are only known once it is submitted.
+        address = {**self._address_input, **_ximmio_ids(user_input or {})}
         
         # Get custom mapping if it was set in previous step
         custom_mapping = getattr(self, '_custom_mapping', {})
@@ -573,9 +587,15 @@ class AfvalbeheerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         collector_lower = address[CONF_WASTE_COLLECTOR].lower()
         is_ximmio_collector = collector_lower in XIMMIO_COLLECTOR_IDS
         
+        # An ID can change which waste types are found: let the user select from the new ones.
+        resources_changed = is_ximmio_collector and set(available_resources) != set(self._shown_resources)
+        self._shown_resources = available_resources
+
         if user_input is not None:
-            if not errors:
+            if not errors and not resources_changed:
                 data = {**self._address_input, **user_input}
+                if is_ximmio_collector:
+                    data.update(_ximmio_ids(user_input))
                 _apply_icon_set(data)
                 # Add custom mapping to data
                 data[CONF_CUSTOM_MAPPING] = custom_mapping
@@ -608,6 +628,8 @@ class AfvalbeheerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             CONF_ADDRESS_ID: DEFAULT_CONFIG[CONF_ADDRESS_ID],
             CONF_CUSTOMER_ID: DEFAULT_CONFIG[CONF_CUSTOMER_ID],
         }
+        if user_input is not None:
+            _keep_user_input(defaults, user_input)
         schema_dict = _build_resources_schema(
             available_resources, defaults, is_ximmio_collector, include_name_fields=True
         )
@@ -630,6 +652,7 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
         self._address_input = {}
         self._custom_mapping = {}
         self._omrin_credentials = {}
+        self._shown_resources = []
 
     @property
     def config_entry(self):
@@ -671,7 +694,7 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
         schema_dict = {
             vol.Required(CONF_POSTCODE, default=current.get(CONF_POSTCODE)): str,
             vol.Required(CONF_STREET_NUMBER, default=current.get(CONF_STREET_NUMBER)): str,
-            vol.Optional(CONF_SUFFIX, default=current.get(CONF_SUFFIX, DEFAULT_CONFIG[CONF_SUFFIX])): str,
+            _optional_text(CONF_SUFFIX, current.get(CONF_SUFFIX, DEFAULT_CONFIG[CONF_SUFFIX])): str,
         }
         if show_city:
             schema_dict[vol.Required(CONF_CITY_NAME, default=current.get(CONF_CITY_NAME, ""))] = str
@@ -679,7 +702,7 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
             schema_dict[vol.Required(CONF_STREET_NAME, default=current.get(CONF_STREET_NAME, ""))] = str
 
         if user_input is not None:
-            self._address_input = {CONF_WASTE_COLLECTOR: self._collector, **user_input}
+            self._address_input = {CONF_WASTE_COLLECTOR: self._collector, CONF_SUFFIX: "", **user_input}
             if self._collector == "Omrin":
                 return await self.async_step_omrin_credentials()
             return await self.async_step_mapping()
@@ -692,14 +715,14 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
         current = {**self.config_entry.data, **self.config_entry.options}
 
         if user_input is not None:
-            self._omrin_credentials = user_input
+            self._omrin_credentials = {CONF_EMAIL: "", CONF_PASSWORD: "", **user_input}
             return await self.async_step_mapping()
 
         schema_dict = {
-            vol.Optional(CONF_EMAIL, default=current.get(CONF_EMAIL, "")): selector.TextSelector(
+            _optional_text(CONF_EMAIL, current.get(CONF_EMAIL, "")): selector.TextSelector(
                 selector.TextSelectorConfig(type=selector.TextSelectorType.EMAIL)
             ),
-            vol.Optional(CONF_PASSWORD, default=current.get(CONF_PASSWORD, "")): selector.TextSelector(
+            _optional_text(CONF_PASSWORD, current.get(CONF_PASSWORD, "")): selector.TextSelector(
                 selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
             ),
         }
@@ -797,13 +820,14 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
         # Get custom mapping if it was set in previous step
         custom_mapping = getattr(self, '_custom_mapping', {})
         
-        result = await _async_get_available_resources(self.hass, self._address_input, custom_mapping)
+        current = {**self.config_entry.data, **self.config_entry.options}
+        address = {**self._address_input, **_ximmio_ids(current if user_input is None else user_input)}
+        result = await _async_get_available_resources(self.hass, address, custom_mapping)
         
         if result["error"]:
             errors["base"] = RESOURCES_ERROR_MAP.get(result["error"], "unknown_error")
         
         available_resources = result["resources"]
-        current = {**self.config_entry.data, **self.config_entry.options}
         collector_lower = self._address_input[CONF_WASTE_COLLECTOR].lower()
         is_ximmio_collector = collector_lower in XIMMIO_COLLECTOR_IDS
         
@@ -825,9 +849,15 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
             
             current[CONF_RESOURCES] = matched_resources
 
+        # An ID can change which waste types are found: let the user select from the new ones.
+        resources_changed = is_ximmio_collector and set(available_resources) != set(self._shown_resources)
+        self._shown_resources = available_resources
+
         if user_input is not None:
-            if not errors:
+            if not errors and not resources_changed:
                 data = {**self._address_input, **user_input}
+                if is_ximmio_collector:
+                    data.update(_ximmio_ids(user_input))
                 _apply_icon_set(data)
                 # Add custom mapping to data
                 data[CONF_CUSTOM_MAPPING] = custom_mapping
@@ -861,6 +891,8 @@ class AfvalbeheerOptionsFlowHandler(config_entries.OptionsFlow):
         }
         # CONF_NAME/CONF_NAME_PREFIX are intentionally excluded here (include_name_fields=False):
         # they cannot be changed once the entry exists, since they are part of the unique_id.
+        if user_input is not None:
+            _keep_user_input(defaults, user_input)
         schema_dict = _build_resources_schema(
             available_resources, defaults, is_ximmio_collector, include_name_fields=False
         )
