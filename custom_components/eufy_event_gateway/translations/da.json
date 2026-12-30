@@ -1,0 +1,578 @@
+{
+  "title": "Eufy Mega Security",
+  "entity": {
+    "light": {
+      "spotlight": {
+        "name": "Spotlys"
+      },
+      "spotlight_experimental": {
+        "name": "Spotlys (eksperimentel)"
+      },
+      "manual_floodlight": {
+        "name": "Manuel projektør"
+      }
+    },
+    "camera": {
+      "main_lens_experimental": {
+        "name": "Primært objektiv (Eksperimentel)"
+      },
+      "shared_fixed": {
+        "name": "Fast linse"
+      },
+      "multiview": {
+        "name": "Multivisning"
+      },
+      "nvr_layout": {
+        "name": "Layout"
+      },
+      "shared_movable": {
+        "name": "Bevægelig linse"
+      },
+      "event_image": {
+        "name": "Hændelsesbillede"
+      }
+    },
+    "image": {
+      "event_image": {
+        "name": "Seneste hændelsesbillede"
+      }
+    },
+    "button": {
+      "quick_response_experimental": {
+        "name": "Afspil hurtigt svar {reply} (eksperimentel)"
+      },
+      "compatibility_report": {
+        "name": "Hjælp med at teste denne enhed"
+      },
+      "camera_light_on": {
+        "name": "Tænd kameralys"
+      },
+      "camera_light_off": {
+        "name": "Sluk kameralys"
+      },
+      "camera_light_on_experimental": {
+        "name": "Tænd kameralys (eksperimentel)"
+      },
+      "camera_light_off_experimental": {
+        "name": "Sluk kameralys (eksperimentel)"
+      },
+      "camera_preset": {
+        "name": "Gå til forudindstilling {number}"
+      },
+      "camera_preset_default": {
+        "name": "Gå til standardforudindstilling"
+      },
+      "camera_ai_tracking_on": {
+        "name": "Aktivér AI-sporing"
+      },
+      "camera_ai_tracking_off": {
+        "name": "Deaktivér AI-sporing"
+      },
+      "camera_ai_tracking_on_experimental": {
+        "name": "Aktivér AI-sporing (eksperimentel)"
+      },
+      "camera_ai_tracking_off_experimental": {
+        "name": "Deaktivér AI-sporing (eksperimentel)"
+      },
+      "camera_auto_cruise_on": {
+        "name": "Start automatisk patruljering"
+      },
+      "camera_auto_cruise_off": {
+        "name": "Stop automatisk patruljering"
+      },
+      "nvr_left": {
+        "name": "Drej til venstre"
+      },
+      "nvr_right": {
+        "name": "Drej til højre"
+      },
+      "nvr_up": {
+        "name": "Drej op"
+      },
+      "nvr_down": {
+        "name": "Drej ned"
+      },
+      "nvr_zoom_1": {
+        "name": "Optisk zoom 1x"
+      },
+      "nvr_zoom_2": {
+        "name": "Optisk zoom 2x"
+      },
+      "nvr_zoom_3": {
+        "name": "Optisk zoom 3x"
+      }
+    },
+    "alarm_control_panel": {
+      "eufy_home_base_alarm": {
+        "name": "Alarm"
+      },
+      "eufy_standalone_camera_alarm": {
+        "name": "Kameraalarm"
+      }
+    },
+    "binary_sensor": {
+      "reported_lock_state": {
+        "name": "Rapporteret låsestatus"
+      },
+      "motion_detection": {
+        "name": "Bevægelse"
+      },
+      "person_detection": {
+        "name": "Person"
+      },
+      "doorbell_press": {
+        "name": "Dørklokke"
+      },
+      "stranger_detection": {
+        "name": "Fremmed"
+      },
+      "pet_detection": {
+        "name": "Kæledyr"
+      },
+      "vehicle_detection": {
+        "name": "Køretøj"
+      },
+      "dog_detection": {
+        "name": "Hund"
+      },
+      "crying_detection": {
+        "name": "Græder"
+      },
+      "sound_detection": {
+        "name": "Lyd"
+      },
+      "package_delivered": {
+        "name": "Pakke leveret"
+      },
+      "package_taken": {
+        "name": "Pakke afhentet"
+      },
+      "package_stranded": {
+        "name": "Pakke leveret"
+      },
+      "battery_charging": {
+        "name": "Batteri oplader"
+      },
+      "contact_sensor": {
+        "name": "Kontakt"
+      },
+      "eufy_station_connection": {
+        "name": "Forbindelse"
+      },
+      "sensor_connection": {
+        "name": "Forbindelse"
+      },
+      "sensor_battery_low": {
+        "name": "Lavt batteri"
+      },
+      "eufy_station_camera_route": {
+        "name": "Kamera rute"
+      }
+    },
+    "number": {
+      "camera_motion_sensitivity": {
+        "name": "Bevægelsesfølsomhed"
+      },
+      "camera_motion_sensitivity_experimental": {
+        "name": "Bevægelsesfølsomhed (experimental)"
+      },
+      "camera_light_brightness": {
+        "name": "Lysstyrke"
+      },
+      "camera_notification_interval": {
+        "name": "Notifikationsinterval"
+      },
+      "eufy_station_alarm_volume_experimental": {
+        "name": "Alarm lydstyrke (eksperimentel)"
+      },
+      "eufy_station_alarm_volume": {
+        "name": "Alarm lydstyrke"
+      },
+      "eufy_station_prompt_volume_experimental": {
+        "name": "Instruks lydstyrke (eksperimentel)"
+      },
+      "eufy_station_prompt_volume": {
+        "name": "Instruks lydstyrke"
+      },
+      "camera_sound_sensitivity": {
+        "name": "Lydfølsomhed"
+      },
+      "camera_speaker_volume": {
+        "name": "Højttalerlydstyrke"
+      }
+    },
+    "select": {
+      "lock_auto_lock_delay": {
+        "name": "Forsinkelse for automatisk låsning",
+        "state": {
+          "30": "30 sekunder",
+          "60": "60 sekunder",
+          "90": "90 sekunder",
+          "120": "120 sekunder",
+          "150": "150 sekunder",
+          "180": "180 sekunder",
+          "300": "300 sekunder"
+        }
+      },
+      "lock_volume": {
+        "name": "Låselyd",
+        "state": {
+          "low": "Lav",
+          "medium": "Mellem",
+          "high": "Høj"
+        }
+      },
+      "eufy_guard_mode_select": {
+        "name": "beskyttelsestilstand",
+        "state": {
+          "away": "Ude",
+          "home": "Hjemme",
+          "schedule": "Skema",
+          "custom_1": "Tilpasset 1",
+          "custom_2": "Tilpasset 2",
+          "custom_3": "Tilpasset 3",
+          "geofencing": "Geofencing",
+          "disarmed": "Frakoblet"
+        }
+      },
+      "eufy_alarm_tone_select": {
+        "name": "Alarm tone",
+        "state": {
+          "alarm_sound_1": "Alarm lyd 1",
+          "alarm_sound_2": "Alarm lyd 2"
+        }
+      },
+      "camera_streaming_quality": {
+        "name": "Streamingkvalitet",
+        "state": {
+          "auto": "Automatisk",
+          "hd": "HD (720p)",
+          "full_hd": "Full HD (1080p)",
+          "2k": "2K",
+          "medium": "Mellem",
+          "high": "Høj",
+          "low": "Lav",
+          "highest": "Højest"
+        }
+      },
+      "camera_streaming_quality_experimental": {
+        "name": "Streamingkvalitet (eksperimentel)",
+        "state": {
+          "auto": "Automatisk",
+          "hd": "HD (720p)",
+          "full_hd": "Full HD (1080p)",
+          "2k": "2K",
+          "medium": "Mellem",
+          "high": "Høj",
+          "low": "Lav",
+          "highest": "Højest",
+          "3k": "3K"
+        }
+      },
+      "camera_night_vision": {
+        "name": "Night vision",
+        "state": {
+          "off": "Fra",
+          "colour": "Farve",
+          "infrared": "Infrarød",
+          "infrared_on": "Infrarød slået til",
+          "spotlight": "Spotlys",
+          "standard": "Standard",
+          "auto_infrared": "Automatisk infrarød",
+          "auto_night_vision": "Automatisk nattesyn"
+        }
+      },
+      "camera_sound_type": {
+        "name": "Lyddetektionstype",
+        "state": {
+          "all_sound": "Al lyd",
+          "crying": "Gråd"
+        }
+      },
+      "camera_recording_quality": {
+        "name": "Optagekvalitet",
+        "state": {
+          "medium": "Mellem",
+          "high": "Høj"
+        }
+      },
+      "camera_watermark": {
+        "name": "Vandmærke",
+        "state": {
+          "off": "Fra",
+          "timestamp": "Tidsstempel",
+          "timestamp_logo": "Tidsstempel og logo"
+        }
+      },
+      "nvr_camera_view": {
+        "name": "Kameravisning",
+        "state": {
+          "fixed": "Fast",
+          "movable": "Bevægelig",
+          "both": "Begge",
+          "wide": "Vidvinkel",
+          "telephoto": "Telefoto"
+        }
+      },
+      "nvr_multiview_lens": {
+        "name": "Linse i multivisning",
+        "state": {
+          "fixed": "Fast",
+          "movable": "Bevægelig"
+        }
+      },
+      "nvr_layout": {
+        "name": "Layout",
+        "state": {
+          "auto": "Automatisk",
+          "single": "Ét kamera",
+          "stacked_2": "To over hinanden",
+          "stacked_3": "Tre over hinanden",
+          "grid_2x2": "2x2-gitter",
+          "grid_3x3": "3x3-gitter"
+        }
+      },
+      "nvr_layout_cell": {
+        "name": "I layout",
+        "state": {
+          "off": "Fra",
+          "on": "Til",
+          "fixed": "Fast",
+          "movable": "Bevægelig"
+        }
+      }
+    },
+    "sensor": {
+      "last_recognized_person": {
+        "name": "Sidste genkendte person"
+      },
+      "backup_battery": {
+        "name": "AA-reservebatteri"
+      },
+      "battery": {
+        "name": "Batteri"
+      },
+      "keypad_lockout": {
+        "name": "Seneste tastaturspærring"
+      },
+      "battery_health": {
+        "name": "Batteri helbred"
+      },
+      "battery_temperature": {
+        "name": "Batteri temperatur"
+      },
+      "days_since_last_charging": {
+        "name": "Dage siden sidste opladning"
+      },
+      "last_seen": {
+        "name": "Sidst set"
+      },
+      "signal_strength": {
+        "name": "Signalstyrke"
+      },
+      "eufy_guard_mode_sensor": {
+        "name": "Beskyttelsestilstand",
+        "state": {
+          "away": "Ude",
+          "home": "Hjemme",
+          "schedule": "Skema",
+          "custom_1": "Tilpasset 1",
+          "custom_2": "Tilpasset 2",
+          "custom_3": "Tilpasset 3",
+          "geofencing": "Geofencing",
+          "disarmed": "Frakoblet"
+        }
+      },
+      "eufy_effective_mode_sensor": {
+        "name": "Effektiv tilstand",
+        "state": {
+          "away": "Ude",
+          "home": "Hjemme",
+          "schedule": "Schedule",
+          "custom_1": "Tilpasset 1",
+          "custom_2": "Tilpasset 2",
+          "custom_3": "Tilpasset 3",
+          "geofencing": "Geofencing",
+          "disarmed": "Frakoblet"
+        }
+      },
+      "storage_total": {
+        "name": "{medium} total"
+      },
+      "storage_free": {
+        "name": "{medium} fri"
+      },
+      "storage_status": {
+        "name": "{medium} status",
+        "state": {
+          "not_present": "Ikke tilstede",
+          "normal": "Normal",
+          "non_original": "Uoriginal opbevaring",
+          "mount_failed": "Montering fejlede",
+          "format_failed": "Formatering fejlede",
+          "removed": "Fjernet",
+          "formatting": "Formatterer",
+          "busy": "Optaget",
+          "repairing": "Gen-parring",
+          "io_error": "I/O fejl",
+          "at_risk": "I fare",
+          "mounting": "Monterer",
+          "reported": "Reporteret"
+        }
+      }
+    },
+    "switch": {
+      "doorbell_homebase_chime": {
+        "name": "Dørklokkelyd på HomeBase"
+      },
+      "lock_auto_lock": {
+        "name": "Automatisk lås"
+      },
+      "lock_notifications": {
+        "name": "Notifikationer"
+      },
+      "lock_locked_notifications": {
+        "name": "Notifikationer ved låsning"
+      },
+      "lock_unlocked_notifications": {
+        "name": "Notifikationer ved oplåsning"
+      },
+      "camera_continuous_recording": {
+        "name": "Kontinuerlig optagelse"
+      },
+      "camera_rtsp_publication": {
+        "name": "RTSP-publicering"
+      },
+      "camera_sound_round_look": {
+        "name": "Lydrundkig"
+      },
+      "camera_enhance_lighting": {
+        "name": "Forbedret belysning"
+      },
+      "camera_enabled_experimental": {
+        "name": "Kamera aktiveret (eksperimentelt)"
+      },
+      "camera_enabled": {
+        "name": "Kamera tilsluttet"
+      },
+      "camera_motion_detection": {
+        "name": "Bevægelses detektering"
+      },
+      "camera_audio_recording": {
+        "name": "Lydoptagelse"
+      },
+      "camera_audio_recording_experimental": {
+        "name": "Lydoptagelse (eksperimentel)"
+      },
+      "camera_live_audio": {
+        "name": "Live lyd"
+      },
+      "camera_live_audio_experimental": {
+        "name": "Live lyd (eksperimentel)"
+      },
+      "nvr_multiview_doorbell": {
+        "name": "Dørklokke i multivisning"
+      },
+      "auto_night_vision": {
+        "name": "Auto night vision"
+      },
+      "camera_microphone": {
+        "name": "Mikrofon"
+      },
+      "camera_speaker": {
+        "name": "Højttaler"
+      },
+      "camera_image_flipped": {
+        "name": "Rotér billede 180°"
+      },
+      "camera_pre_recording": {
+        "name": "Foroptagelse"
+      },
+      "camera_status_led": {
+        "name": "Statuslys"
+      },
+      "camera_sound_detection": {
+        "name": "Lyddetektion"
+      }
+    },
+    "siren": {
+      "camera_siren": {
+        "name": "Sirene"
+      },
+      "homebase_siren": {
+        "name": "Sirene"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Forbind til gatewayappen Eufy Mega Security",
+        "description": "Installér og start gatewayappen Eufy Mega Security, og log på i appen. I Home Assistant OS finder du appen under Indstillinger → Apps → Appbutik. Brug derefter kortet for den fundne integration. Med Home Assistant Container kører du gatewayen separat og indtaster dens forbindelsesoplysninger herunder.",
+        "data": {
+          "url": "Gatewayappens URL",
+          "api_token": "Gatewayens API-nøgle"
+        },
+        "data_description": {
+          "url": "Gatewayappens adresse, f.eks. http://192.168.1.20:3218.",
+          "api_token": "Brug gatewayens API-nøgle. Automatisk registrering udfylder den for dig."
+        }
+      },
+      "reconfigure": {
+        "title": "Genkonfigurer Eufy Mega Security",
+        "description": "Opdater addresse eller API nøgle til gateway.",
+        "data": {
+          "url": "Gateway URL",
+          "api_token": "API nøgle"
+        },
+        "data_description": {
+          "url": "For den lokale app, brug adressen leveret af Supervisor discovery. Manuelle installationer bruger normalt http://127.0.0.1:3218.",
+          "api_token": "Brug den samme nøgle som er konfigureteret i Eufy Mega Security appen."
+        }
+      },
+      "hassio_confirm": {
+        "title": "Forbind til Eufy Mega Security appen",
+        "description": "Home Assistant fandt den lokale Eufy Mega Security app. Tilføj for at oprette kamera og detektions entiteter."
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke forbinde til gateway",
+      "invalid_auth": "Gatewayen afviste API nøglen"
+    },
+    "abort": {
+      "already_configured": "Denne gateway er allerede konfigureret",
+      "reconfigure_successful": "Gateway forbindelsen er opdateret",
+      "hassio_connected": "Integrationen er nu forbundet med den lokale Eufy Mega Security app",
+      "invalid_discovery": "Appen leverede ugyldige forbindelses detaljer"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Testindstillinger for afspilning",
+        "description": "Eksperimentelle indstillinger gælder for denne integration. Når du gemmer, genindlæses kameraerne.",
+        "data": {
+          "h264_compatibility": "H.264-kompatibilitetstilstand (langsommere)",
+          "experimental_fast_native_hls": "Hurtigere opstart af livevisning",
+          "experimental_planned_hls_handover": "Prøv planlagt overdragelse af livevideo",
+          "experimental_short_hls_idle": "Prøv en HLS-inaktivitetstimeout på 60 sekunder"
+        },
+        "data_description": {
+          "h264_compatibility": "Slået fra for nye installationer. Installationer fra før denne indstilling beholder den video, de havde: slået til, medmindre native kameravideo var aktiveret. Når den er slået fra, sender kameraer deres egen video til Home Assistant i det format, de bruger, hvilket åbner og skifter hurtigst. Slå dette til, hvis en enhed ikke kan afspille det format. Alle kameraer bruger så H.264-konvertering, som lægger op til to sekunder til hver visning.",
+          "experimental_fast_native_hls": "Automatisk bruger kortere segmenter for S4 og S3 Pro på HomeBase S1 og for 2C på HomeBase 2 eller 3 med kompatibel video uden lyd. Til aktiverer det også for andre originale videostrømme. Vælg Fra, hvis afspilningen bliver ustabil.",
+          "experimental_planned_hls_handover": "Slået fra som standard. Forsøger at holde aktiv livevideo fra E330 Professional og C31 på HomeBase 3 kørende, når kamerasessionen udløber.",
+          "experimental_short_hls_idle": "Slået fra som standard. Afslutter ubrugt livevisning i HA tidligere baseret på seerforespørgsler. Slå kameraets forudindlæsning fra under testen. Optagelser beholder deres egen timeout. Ved meget langsom opstart kan det være nødvendigt at slå indstillingen fra igen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "fast_native_hls": {
+      "options": {
+        "automatic": "Automatisk",
+        "on": "Til",
+        "off": "Fra"
+      }
+    }
+  }
+}

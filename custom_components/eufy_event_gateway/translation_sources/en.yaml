@@ -1,0 +1,419 @@
+title: Eufy Mega Security
+entity:
+  light:
+    spotlight:
+      name: Spotlight
+    spotlight_experimental:
+      name: Spotlight (experimental)
+    manual_floodlight:
+      name: Manual floodlight
+  camera:
+    main_lens_experimental:
+      name: Main lens (Experimental)
+    shared_fixed:
+      name: Fixed lens
+    multiview:
+      name: Multi-view
+    nvr_layout:
+      name: Layout
+    shared_movable:
+      name: Movable lens
+    event_image:
+      name: Event image
+  image:
+    event_image:
+      name: Last event image
+  button:
+    quick_response_experimental:
+      name: "Play reply {reply} (experimental)"
+    compatibility_report:
+      name: Help test this device
+    camera_light_on:
+      name: Turn camera light on
+    camera_light_off:
+      name: Turn camera light off
+    camera_light_on_experimental:
+      name: Turn camera light on (experimental)
+    camera_light_off_experimental:
+      name: Turn camera light off (experimental)
+    camera_preset:
+      name: Go to preset {number}
+    camera_preset_default:
+      name: Go to default preset
+    camera_ai_tracking_on:
+      name: Enable AI tracking
+    camera_ai_tracking_off:
+      name: Disable AI tracking
+    camera_ai_tracking_on_experimental:
+      name: Enable AI tracking (Experimental)
+    camera_ai_tracking_off_experimental:
+      name: Disable AI tracking (Experimental)
+    camera_auto_cruise_on:
+      name: Start automatic cruise
+    camera_auto_cruise_off:
+      name: Stop automatic cruise
+    nvr_left:
+      name: Pan left
+    nvr_right:
+      name: Pan right
+    nvr_up:
+      name: Pan up
+    nvr_down:
+      name: Pan down
+    nvr_zoom_1:
+      name: Optical zoom 1x
+    nvr_zoom_2:
+      name: Optical zoom 2x
+    nvr_zoom_3:
+      name: Optical zoom 3x
+  alarm_control_panel:
+    eufy_home_base_alarm:
+      name: Alarm
+    eufy_standalone_camera_alarm:
+      name: Camera alarm
+  binary_sensor:
+    reported_lock_state:
+      name: Reported lock state
+    motion_detection:
+      name: Motion
+    person_detection:
+      name: Person
+    doorbell_press:
+      name: Doorbell
+    stranger_detection:
+      name: Stranger
+    pet_detection:
+      name: Pet
+    vehicle_detection:
+      name: Vehicle
+    dog_detection:
+      name: Dog
+    crying_detection:
+      name: Crying
+    sound_detection:
+      name: Sound
+    package_delivered:
+      name: Package delivered
+    package_taken:
+      name: Package taken
+    package_stranded:
+      name: Package stranded
+    battery_charging:
+      name: Battery charging
+    contact_sensor:
+      name: Contact
+    eufy_station_connection:
+      name: Connection
+    sensor_connection:
+      name: Connection
+    sensor_battery_low:
+      name: Battery low
+    eufy_station_camera_route:
+      name: Camera route
+  number:
+    camera_motion_sensitivity:
+      name: Motion sensitivity
+    camera_motion_sensitivity_experimental:
+      name: Motion sensitivity (experimental)
+    camera_light_brightness:
+      name: Light brightness
+    camera_notification_interval:
+      name: Notification interval
+    eufy_station_alarm_volume_experimental:
+      name: Alarm volume (experimental)
+    eufy_station_alarm_volume:
+      name: Alarm volume
+    eufy_station_prompt_volume_experimental:
+      name: Prompt volume (experimental)
+    eufy_station_prompt_volume:
+      name: Prompt volume
+    camera_sound_sensitivity:
+      name: Sound sensitivity
+    camera_speaker_volume:
+      name: Speaker volume
+  select:
+    lock_auto_lock_delay:
+      name: Auto-lock delay
+      state:
+        "30": "30 seconds"
+        "60": "60 seconds"
+        "90": "90 seconds"
+        "120": "120 seconds"
+        "150": "150 seconds"
+        "180": "180 seconds"
+        "300": "300 seconds"
+    lock_volume:
+      name: Lock volume
+      state:
+        low: Low
+        medium: Medium
+        high: High
+    eufy_guard_mode_select:
+      name: Guard mode
+      state:
+        away: Away
+        home: Home
+        schedule: Schedule
+        custom_1: Custom 1
+        custom_2: Custom 2
+        custom_3: Custom 3
+        geofencing: Geofencing
+        disarmed: Disarmed
+    eufy_alarm_tone_select:
+      name: Alarm tone
+      state:
+        alarm_sound_1: Alarm sound 1
+        alarm_sound_2: Alarm sound 2
+    camera_streaming_quality:
+      name: Streaming quality
+      state:
+        auto: Auto
+        hd: HD (720p)
+        full_hd: Full HD (1080p)
+        2k: 2K
+        medium: Medium
+        high: High
+        low: Low
+        highest: Highest
+    camera_streaming_quality_experimental:
+      name: "Streaming quality (experimental)"
+      state:
+        "auto": "Auto"
+        "hd": "HD (720p)"
+        "full_hd": "Full HD (1080p)"
+        "2k": "2K"
+        "medium": "Medium"
+        "high": "High"
+        "low": "Low"
+        "highest": "Highest"
+        "3k": "3K"
+    camera_night_vision:
+      name: Night vision
+      state:
+        off: Off
+        colour: Colour
+        infrared: Infrared
+        infrared_on: Infrared on
+        spotlight: Spotlight
+        standard: Standard
+        auto_infrared: Auto infrared
+        auto_night_vision: Auto night vision
+    camera_sound_type:
+      name: Sound detection type
+      state:
+        all_sound: All sound
+        crying: Crying
+    camera_recording_quality:
+      name: Recording quality
+      state:
+        medium: Medium
+        high: High
+    camera_watermark:
+      name: Watermark
+      state:
+        off: Off
+        timestamp: Timestamp
+        timestamp_logo: Timestamp and logo
+    nvr_camera_view:
+      name: Camera view
+      state:
+        fixed: Fixed
+        movable: Movable
+        both: Both
+        wide: Wide
+        telephoto: Telephoto
+    nvr_multiview_lens:
+      name: Multi-view lens
+      state:
+        fixed: Fixed
+        movable: Movable
+    nvr_layout:
+      name: Layout
+      state:
+        auto: Auto
+        single: Single camera
+        stacked_2: Two stacked
+        stacked_3: Three stacked
+        grid_2x2: 2x2 grid
+        grid_3x3: 3x3 grid
+    nvr_layout_cell:
+      name: In layout
+      state:
+        "off": "Off"
+        "on": "On"
+        fixed: Fixed
+        movable: Movable
+  sensor:
+    last_recognized_person:
+      name: Last recognized person
+    backup_battery:
+      name: Backup AA battery
+    battery:
+      name: Battery
+    keypad_lockout:
+      name: Last keypad lockout
+    battery_health:
+      name: Battery health
+    battery_temperature:
+      name: Battery temperature
+    days_since_last_charging:
+      name: Days since last charging
+    last_seen:
+      name: Last seen
+    signal_strength:
+      name: Signal strength
+    eufy_guard_mode_sensor:
+      name: Guard mode
+      state:
+        away: Away
+        home: Home
+        schedule: Schedule
+        custom_1: Custom 1
+        custom_2: Custom 2
+        custom_3: Custom 3
+        geofencing: Geofencing
+        disarmed: Disarmed
+    eufy_effective_mode_sensor:
+      name: Effective mode
+      state:
+        away: Away
+        home: Home
+        schedule: Schedule
+        custom_1: Custom 1
+        custom_2: Custom 2
+        custom_3: Custom 3
+        geofencing: Geofencing
+        disarmed: Disarmed
+    storage_total:
+      name: "{medium} total"
+    storage_free:
+      name: "{medium} free"
+    storage_status:
+      name: "{medium} status"
+      state:
+        not_present: Not present
+        normal: Normal
+        non_original: Non-original storage
+        mount_failed: Mount failed
+        format_failed: Format failed
+        removed: Removed
+        formatting: Formatting
+        busy: Busy
+        repairing: Repairing
+        io_error: I/O error
+        at_risk: At risk
+        mounting: Mounting
+        reported: Reported
+  switch:
+    doorbell_homebase_chime:
+      name: HomeBase doorbell chime
+    lock_auto_lock:
+      name: Auto-lock
+    lock_notifications:
+      name: Notifications
+    lock_locked_notifications:
+      name: Locked notifications
+    lock_unlocked_notifications:
+      name: Unlocked notifications
+    camera_continuous_recording:
+      name: Continuous recording
+    camera_rtsp_publication:
+      name: RTSP publication
+    camera_sound_round_look:
+      name: Sound round-look
+    camera_enhance_lighting:
+      name: Enhanced lighting
+    camera_enabled_experimental:
+      name: Camera enabled (experimental)
+    camera_enabled:
+      name: Camera enabled
+    camera_motion_detection:
+      name: Motion detection
+    camera_audio_recording:
+      name: Audio recording
+    camera_audio_recording_experimental:
+      name: Audio recording (Experimental)
+    camera_live_audio:
+      name: Live audio
+    camera_live_audio_experimental:
+      name: Live audio (Experimental)
+    nvr_multiview_doorbell:
+      name: Multi-view doorbell
+    auto_night_vision:
+      name: Auto night vision
+    camera_microphone:
+      name: Microphone
+    camera_speaker:
+      name: Speaker
+    camera_image_flipped:
+      name: Rotate image 180°
+    camera_pre_recording:
+      name: Pre-recording
+    camera_status_led:
+      name: Status LED
+    camera_sound_detection:
+      name: Sound detection
+  siren:
+    camera_siren:
+      name: Siren
+    homebase_siren:
+      name: Siren
+config:
+  step:
+    user:
+      title: Connect to the Eufy Mega Security gateway app
+      description: >-
+        Install and start the Eufy Mega Security gateway app, then sign in there.
+        On Home Assistant OS, install it from Settings → Apps → App Store and use
+        the discovered integration card. With Home Assistant Container, run the
+        gateway separately and enter its connection details below.
+      data:
+        url: Gateway app URL
+        api_token: Gateway API token
+      data_description:
+        url: Address of the software gateway, for example http://192.168.1.20:3218.
+        api_token: Use the token configured in the gateway. Discovery supplies it automatically.
+    reconfigure:
+      title: Reconfigure Eufy Mega Security
+      description: Update the address or API token used to reach the gateway.
+      data:
+        url: Gateway URL
+        api_token: API token
+      data_description:
+        url: For the local app, use the address supplied by Supervisor discovery. Manual
+          installs usually use http://127.0.0.1:3218.
+        api_token: Use the same token configured in the Eufy Mega Security app.
+    hassio_confirm:
+      title: Connect to the Eufy Mega Security app
+      description: Home Assistant discovered the local Eufy Mega Security app. Submit
+        to create its camera and detection entities.
+  error:
+    cannot_connect: Could not connect to the gateway
+    invalid_auth: The gateway rejected the API token
+  abort:
+    already_configured: This gateway is already configured
+    reconfigure_successful: The gateway connection was updated
+    hassio_connected: The integration is now connected to the local Eufy Mega Security app
+    invalid_discovery: The app supplied invalid connection details
+options:
+  step:
+    init:
+      title: Playback test options
+      description: Experimental options apply to this integration. Saving reloads its cameras.
+      data:
+        h264_compatibility: H.264 compatibility mode (slower)
+        experimental_fast_native_hls: Faster live view startup
+        experimental_planned_hls_handover: Try planned live video handover
+        experimental_short_hls_idle: Try a 60-second HLS idle timeout
+      data_description:
+        h264_compatibility: "Off for new installations. Installations from before this option keep the video they had: on, unless native camera video was enabled. When off, cameras send Home Assistant their own video in whatever format they use, which opens and switches fastest. Turn this on if a device cannot play that format. Every camera then uses H.264 conversion, which adds up to two seconds to each view."
+        experimental_fast_native_hls: Automatic uses shorter segments for S4 and S3 Pro on HomeBase S1 and for compatible, video-only 2C streams on HomeBase 2 or 3. On enables this for other native feeds too. Choose Off if playback becomes unstable.
+        experimental_planned_hls_handover: Off by default. Tries to keep watched E330 Professional and C31 streams on HomeBase 3 playing across the camera session limit.
+        experimental_short_hls_idle: Off by default. Stops unused HA live-view output sooner, using viewer requests. Turn off camera preload for this test. Recordings keep their own timeout. Very slow initial streams may need this option switched off again.
+
+selector:
+  fast_native_hls:
+    options:
+      automatic: Automatic
+      on: On
+      off: Off

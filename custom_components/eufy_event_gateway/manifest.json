@@ -1,0 +1,21 @@
+{
+  "domain": "eufy_event_gateway",
+  "name": "Eufy Mega Security",
+  "after_dependencies": [
+    "stream",
+    "media_source"
+  ],
+  "codeowners": [
+    "@mscodemonkey"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/mscodemonkey/eufy-mega-security",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/mscodemonkey/eufy-mega-security/issues",
+  "version": "0.1.331"
+}

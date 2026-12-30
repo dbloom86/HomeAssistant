@@ -1,0 +1,159 @@
+capture_snapshot:
+  name: Capture fresh snapshot
+  description: Wake a supported Eufy camera, wait for a new frame, and save it to a Home Assistant allowlisted path.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    filename:
+      name: Filename
+      description: Templateable path and filename for the JPEG image.
+      required: true
+      example: /media/eufy/front_gate_{{ now().strftime('%Y%m%d-%H%M%S') }}.jpg
+      selector:
+        text:
+
+record_clip:
+  name: Record clip
+  description: Wake a supported Eufy camera and record an on-demand video clip.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    filename:
+      name: Filename
+      description: Templateable path and filename for the MP4 video.
+      required: true
+      example: /media/eufy/front_gate_{{ now().strftime('%Y%m%d-%H%M%S') }}.mp4
+      selector:
+        text:
+    duration:
+      name: Duration
+      description: Recording duration in seconds.
+      required: true
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 120
+          unit_of_measurement: seconds
+          mode: box
+
+get_stream_url:
+  name: Get temporary stream URL
+  description: Start Home Assistant's HLS stream for a supported Eufy camera and return a temporary URL for an automation or local player.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+
+play_audio:
+  name: Play camera speaker audio
+  description: Play an AAC-LC 16 kHz mono file, up to 20 seconds long, through a supported camera speaker.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    filename:
+      name: Filename
+      description: Home Assistant allowlisted path to the AAC file.
+      required: true
+      example: /media/eufy/announcement.aac
+      selector:
+        text:
+
+list_saved_event_history:
+  name: List saved event history
+  description: Read today's saved event times for an owned Indoor Cam E30 (T8417) attached to HomeBase S1 (T9000). Requires experimental NVR live and a gateway API token.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    page:
+      name: Page
+      description: Page number, starting at one. Each call reads the station again.
+      selector:
+        number:
+          min: 1
+          max: 2000
+          mode: box
+    page_size:
+      name: Page size
+      description: Maximum events on this page. Defaults to 100 when omitted.
+      selector:
+        number:
+          min: 1
+          max: 500
+          mode: box
+list_cloud_recordings:
+  name: List cloud recording metadata
+  description: Read activity times for one day. Returns metadata only, without playable media.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    day:
+      name: Day
+      description: Calendar day in Home Assistant's configured time zone.
+      required: true
+      example: "2026-10-18"
+      selector:
+        text:
+get_cloud_recording_dates:
+  name: Get cloud recording dates
+  description: Read day hints only. Requires experimental_cloud_recordings on the gateway. Hints cannot play a clip.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    month:
+      name: Month
+      description: Calendar month in Home Assistant's configured time zone.
+      required: true
+      example: "2026-10"
+      selector:
+        text:
+
+set_nvr_layout:
+  name: Set NVR layout
+  description: Choose the cameras an NVR's Layout camera shows, and optionally the layout. Returns the cell map. Every viewer sees the new picture; nothing is started on the NVR until the camera is watched.
+  target:
+    entity:
+      integration: eufy_event_gateway
+      domain: camera
+  fields:
+    cameras:
+      name: Cameras
+      description: One to nine cameras on this NVR. They take cells in channel order.
+      required: true
+      selector:
+        entity:
+          integration: eufy_event_gateway
+          domain: camera
+          multiple: true
+    layout:
+      name: Layout
+      description: auto picks the layout with the fewest cells for the cameras. A layout with too few cells is refused. Left out, the current choice is kept.
+      required: false
+      selector:
+        select:
+          options:
+            - auto
+            - single
+            - stacked_2
+            - stacked_3
+            - grid_2x2
+            - grid_3x3
+    lenses:
+      name: Lenses
+      description: The lens an S4 shows, by camera, fixed or movable. Fixed when left out.
+      required: false
+      example: '{"camera.s4": "movable"}'
+      selector:
+        object:
