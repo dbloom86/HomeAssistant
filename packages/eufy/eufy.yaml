@@ -12,7 +12,7 @@ automation:
     trigger:
       - platform: state
         entity_id:
-          - binary_sensor.deurbel_ringing
+          - binary_sensor.oprit_deurbel_doorbell
         to: "on"
     condition: []
     action:
@@ -111,7 +111,7 @@ automation:
   - alias: Doorbell battery low
     trigger:
     - platform: numeric_state
-      entity_id: sensor.deurbel_battery_percentage
+      entity_id: sensor.oprit_deurbel_battery
       below: 10
     action:
       service: notify.mobile_app_telefoon_duncan

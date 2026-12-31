@@ -39,4 +39,10 @@ toggle_verwarming_vakantiemodus:
     - action: automation.toggle
       target: 
         entity_id: automation.vacuum_kitchen_and_living
+    - action: select.select_option
+      target:
+        entity_id: select.woonkamer_homebase_guard_mode
+      data:
+        option: >
+         {% if states('select.woonkamer_homebase_guard_mode') == 'home' %} away {% else %} home {% endif %}
   mode: single
